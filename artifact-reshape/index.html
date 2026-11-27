@@ -1,0 +1,1126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101f29">
+  <meta name="description" content="用逐手动画理解原神启圣之尘的后置保底，精确比较新件均分、过线概率与保留旧件后的收益。">
+  <title>启圣之尘 · 重塑实验室</title>
+  <style>:root {
+  color-scheme: dark;
+  --night:#101f29; --panel:#152832; --well:#10232c; --edge:#34505b;
+  --ink:#edf1ec; --muted:#b4c3c6; --dim:#9cafb4; --gold:#ecc88b; --aqua:#8ed6c7;
+  --serif:"STZhongsong","Songti SC","Noto Serif CJK SC","SimSun",Georgia,serif;
+  --sans:Inter,"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  --mono:"IBM Plex Mono","Cascadia Mono",Consolas,monospace;
+  font-family:var(--sans); color:var(--ink); background:var(--night);
+  scroll-behavior:smooth; scroll-padding-top:5.4rem;
+}
+*{box-sizing:border-box}
+body{margin:0;line-height:1.65;font-size:1rem;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit} button,select,input[type=range],summary{cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #68c7bc;outline-offset:4px}
+button[disabled],input[disabled]{opacity:.5;cursor:default}
+[hidden]{display:none!important}
+h1,h2,h3,h4,p,figure{margin:0}
+button{touch-action:manipulation}
+.wrap{width:min(1152px,calc(100% - 88px));margin-inline:auto}
+.skip{position:absolute;z-index:10;left:1rem;top:-5rem;background:var(--gold);color:var(--night);padding:.6rem 1rem}
+.skip:focus{top:.4rem}
+.topbar{position:sticky;top:0;z-index:8;background:#10212af7;border-bottom:1px solid #364852;backdrop-filter:blur(12px)}
+.navinner{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:.65rem;font-size:1.08rem;font-family:var(--serif);font-weight:700;letter-spacing:.06em;text-decoration:none;color:#f2e4c9}
+.brandmark{width:28px;height:28px;display:grid;place-content:center;color:var(--gold);border:1px solid #927e55;transform:rotate(45deg);font:1.45rem/1 Georgia,serif}
+.topbar nav{display:flex;align-items:center;gap:clamp(1.1rem,3.5vw,2.6rem)}
+.topbar nav a{padding:.75rem 0;font-size:.91rem;color:#cbd7d8;text-decoration:none;border-bottom:1px solid transparent}
+.topbar nav a:hover,.topbar nav a.active{color:var(--gold);border-color:var(--gold)}
+.night{background:radial-gradient(ellipse 55% 550px at 77% 5%,#1d3a42 0%,transparent 81%),linear-gradient(155deg,#142833 0%,#101f29 24%,#11252e 79%,#11232d 100%)}
+.hero{display:grid;grid-template-columns:1fr 1.08fr;gap:1.5rem;align-items:center;min-height:520px;padding-block:2.2rem 2.1rem;position:relative}
+.overline{display:flex;align-items:center;gap:.65rem;letter-spacing:.13em;font-size:.83rem;font-weight:650;color:var(--gold)}
+.overline i{display:block;width:25px;height:1px;background:currentColor;position:relative}
+.overline i::after{content:"";position:absolute;right:-1px;top:-2px;width:5px;height:5px;transform:rotate(45deg);background:currentColor}
+h1,h2,h3,h4{font-family:var(--serif);line-height:1.25}
+h1{font-size:clamp(3.8rem,6.2vw,5.55rem);letter-spacing:.035em;margin:1.05rem 0 1.15rem;font-weight:700;color:#f5efdf}
+h1 span{color:var(--gold);display:block}
+.herolead{max-width:29em;line-height:1.85;color:#c1cfd0;font-size:clamp(1.02rem,1.45vw,1.16rem)}
+.herolead strong{color:#f4e7c9;font-weight:600}
+.heroactions,.controlrow,.panelcontrols,.legend,.inline-fields{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem}
+.heroactions{margin-top:1.65rem;gap:.8rem}
+.herolink,.tie-proof-link,.lab-rule a,.proof-crosslink a{text-decoration:underline;text-underline-offset:.25em}
+.herolink,.tie-proof-link{color:var(--aqua);font-size:.92rem}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:.56rem;min-height:44px;padding:.56rem 1.05rem;border:1px solid #47616b;border-radius:6px;color:#e1edeb;background:#1c343e;text-decoration:none;font-size:.96rem;font-weight:550;line-height:1.35;white-space:nowrap}
+.button:hover:not(:disabled){background:#28434c;border-color:#78919a}
+.button.gold{border-color:var(--gold);background:var(--gold);color:#272b27}.button.gold:hover:not(:disabled){background:#f6d9a4;border-color:#f5dcae}
+.button.hollow,.button.ghost{background:transparent}
+.button.small{min-height:37px;font-size:.9rem;padding:.45rem .82rem}
+.play-icon{border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid currentColor;display:inline-block}
+.textbtn{border:0;background:transparent;color:var(--aqua);min-height:36px;padding:.27rem .18rem;font-size:.88rem;text-underline-offset:.22em}
+.textbtn:hover{text-decoration:underline}
+.herofigure{position:relative;min-width:0;text-align:center}
+canvas{display:block;width:100%;max-width:100%}
+#hero-canvas{height:clamp(315px,34vw,425px)}
+.herofigure figcaption{font-size:.83rem;color:#b1c7c8;letter-spacing:.09em;margin-top:-.1rem}
+.sky-pause{display:block;margin:.35rem auto 0;border:0;background:transparent;color:#a3b9bd;font-size:.78rem;text-decoration:underline;text-underline-offset:3px}
+.herofigure figcaption{position:relative;pointer-events:none;order:1}
+.herofigure{display:flex;flex-direction:column}.herofigure .sky-pause{order:2}
+.section{padding-block:4.1rem 1.75rem;border-top:1px solid #354b54}
+.section+.section{margin-top:2.65rem}
+.sectionhead,.paperhead{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.82fr);align-items:end;gap:clamp(1.5rem,5vw,5.5rem);margin-bottom:1.7rem}
+.sectionhead h2,.paperhead h2{font-size:clamp(2.1rem,3.6vw,3rem);margin-top:.5rem;letter-spacing:.025em;color:#f2eddf}
+.sectionhead>p,.paperhead>p{color:var(--muted);font-size:1rem;line-height:1.85}
+.sectionhead strong{color:#ead5ae}
+.experiment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem}
+.experiment,.duelpanel,.labpanel{background:linear-gradient(130deg,#1a3039,#142832);border:1px solid #39505a;border-radius:12px}
+.experiment{padding:1.25rem 1.45rem;display:flex;flex-direction:column;align-items:stretch}
+.cardhead{display:flex;gap:.65rem;align-items:center;margin-bottom:.5rem}
+.glyph{font-family:Georgia,serif;color:var(--gold);font-size:1.55rem;width:1.6rem;line-height:1}
+h3{font-size:1.57rem;letter-spacing:.02em;color:#f0eadc}
+.experiment>p,.settingsbody>p{color:var(--muted);max-width:44em;font-size:1rem;line-height:1.75}
+.mini{height:155px;margin:.55rem 0}
+.short{height:108px;margin:.4rem 0 .7rem}
+.cardfoot{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:.6rem;margin-top:auto}
+.cardfoot output,.lineout{color:#c4d8d8;font-size:.91rem}
+.lineout{display:block;min-height:1.6em;margin-top:.6rem}
+select,.numberfield input,.inputtable input{border:1px solid #49626b;background-color:#12252e;border-radius:5px;padding:.32rem .56rem;color:#edf2ed;min-height:35px}
+select{appearance:none;padding-right:1.8rem;background-image:linear-gradient(45deg,transparent 50%,#bfccc6 50%),linear-gradient(135deg,#bfccc6 50%,transparent 50%);background-position:calc(100% - 13px) 51%,calc(100% - 9px) 51%;background-size:4px 4px;background-repeat:no-repeat}
+.inline-fields{margin-top:.82rem;gap:.7rem 1rem;color:#c7d8d8;font-size:.92rem}
+input[type=range]{accent-color:var(--aqua);min-width:0}
+.range-line{display:flex;align-items:center;gap:.85rem;color:#c7d8d8;font-size:.92rem;margin-top:.85rem;min-height:35px}
+.range-line input{flex:1}.range-line output{min-width:3.6em;text-align:right}
+.goldtext{color:var(--gold)}.aquatext{color:var(--aqua)}
+.duelpanel,.labpanel{overflow:hidden}
+.panelhead,.panelcontrols,.duel-caption,.settings,.labsummary,.labdata,.plotnote{padding-inline:clamp(1rem,2.5vw,1.9rem)}
+.panelhead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.85rem;padding-block:1.15rem;border-bottom:1px solid #344d56}
+.panelhead label{color:var(--muted);font-size:.9rem}.panelhead h3{font-size:1.48rem}
+#duel-canvas{height:294px;background:#11242e}
+.duel-caption{display:flex;align-items:baseline;gap:.8rem;padding-block:.85rem;min-height:3.1rem;border-top:1px solid #344d56;color:#d5e4e2;font-size:.98rem}
+.stepcount{font:600 .93rem var(--mono);color:var(--gold);white-space:nowrap}
+.panelcontrols{border-top:1px solid #344d56;justify-content:space-between;padding-block:.82rem}
+.legend{gap:1rem;color:var(--muted);font-size:.84rem}.legend span{display:inline-flex;align-items:center;gap:.38rem}
+.legend i{width:.58rem;height:.58rem;border-radius:50%;background:var(--aqua)}.legend i.forced{background:var(--gold);border-radius:0;transform:rotate(45deg)}
+.aside-note{font-size:.9rem;color:#adc0c3;margin:.8rem .15rem 0;max-width:71em}
+.duel-insight{margin-top:1.25rem;padding:.3rem 0 .3rem 1.12rem;border-left:2px solid var(--gold)}
+.duel-insight h3{font-size:1.24rem;color:var(--gold);margin-bottom:.22rem}.duel-insight p{max-width:64em;color:#c9d8d9}.duel-insight strong{color:#f3e3c3}
+.lab-intro{padding:.9rem clamp(1rem,2.5vw,1.9rem) 0;color:#d2dfde;line-height:1.85}
+.ties{padding-bottom:4.7rem}.order{height:198px;margin:.55rem 0}
+.labpanel{margin-top:1.3rem}.labpanel .panelhead{align-items:end}.labpanel .panelhead h3{margin-top:.25rem;font-size:1.82rem}
+.goaltabs{display:flex;flex-wrap:wrap;gap:.42rem;padding:1.1rem clamp(1rem,2.5vw,1.9rem) .55rem}
+.goaltabs button{border:1px solid #526771;color:var(--muted);background:transparent;border-radius:5px;padding:.47rem .84rem;font-size:.92rem;min-height:39px}
+.goaltabs button[aria-pressed=true]{color:#142b2c;background:var(--aqua);border-color:var(--aqua);font-weight:650}
+.threshold-control{display:flex;align-items:center;gap:1rem;padding:.65rem clamp(1rem,2.5vw,1.9rem);color:#d8e4e4}
+.threshold-control>input{flex:1;max-width:450px}.numberfield{flex-shrink:0}.numberfield input{width:5.3rem;font-family:var(--mono)}
+details>summary{width:fit-content;cursor:pointer;text-underline-offset:.22rem}details>summary:hover{text-decoration:underline}
+details>summary::marker{color:currentColor}
+.settings,.labdata{padding-block:.55rem;color:var(--aqua);font-size:.93rem}
+.settingsbody{padding-block:.35rem .85rem}
+.settingsbody>p{margin-block:.5rem;font-size:.9rem}
+.inputtable{max-width:530px}.inputtable input{width:min(8rem,100%);min-width:0}
+.labsummary{display:flex;align-items:baseline;gap:.6rem 1rem;flex-wrap:wrap;margin-top:1rem}
+.labsummary>span:first-child{color:var(--muted);font-size:.9rem}.labsummary strong{color:var(--gold);font-family:var(--serif);font-size:1.65rem}
+#lab-best-value{font-family:var(--mono);color:var(--aqua);font-size:1rem}
+#rank-canvas{height:242px}.plotnote{color:#c3d5d6;font-size:.92rem;margin-bottom:.45rem}
+.labdata{padding-bottom:1.1rem}#lab-invalid{color:#ffbf94}
+.lab-rule{padding:.25rem clamp(1rem,2.5vw,1.9rem);font-size:.93rem;color:#c9d8d8;display:flex;gap:.25rem .7rem;flex-wrap:wrap}
+.lab-rule a{color:var(--aqua)}
+.tie-board{background:linear-gradient(135deg,#1a3039,#132831);border:1px solid #39535c;border-radius:12px;overflow:hidden}
+.tie-stages{display:flex;flex-wrap:wrap;gap:.4rem;padding:.8rem clamp(.75rem,2vw,1.55rem);border-bottom:1px solid #354f59}
+.tie-stages button{background:transparent;border:1px solid transparent;color:#bed0d2;padding:.42rem .8rem;min-height:38px;border-radius:5px;font-size:.93rem}
+.tie-stages button:hover{border-color:#5a737b}.tie-stages button[aria-pressed=true]{background:#ecd19a;border-color:#ecd19a;color:#242e2c;font-weight:650}
+.tie-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.tie-lane{min-width:0;padding:1.2rem clamp(.85rem,2.2vw,1.8rem) .9rem;display:flex;flex-direction:column}
+.tie-lane+.tie-lane{border-left:1px solid #3b535e}
+.tie-head{display:flex;align-items:baseline;justify-content:space-between;flex-direction:row-reverse;gap:.2rem .75rem;flex-wrap:wrap}
+.tie-head p{font-size:.87rem;color:var(--muted)}.tie-head h3{font-size:clamp(1.25rem,2.5vw,1.8rem);color:var(--aqua)}
+.tie-lane+.tie-lane h3{color:var(--gold)}
+.tie-lane canvas{height:189px;margin:.55rem 0 .25rem;background:#10242d;border-radius:7px}
+.tie-lane figcaption{color:#ccdcdb;font-size:.97rem;line-height:1.7}
+.tie-story{padding:.85rem clamp(.8rem,2.3vw,1.7rem);border-top:1px solid #38515a;color:#e4e9db;line-height:1.75}
+.tie-threshold{display:flex;align-items:center;gap:.55rem 1rem;flex-wrap:wrap;padding:.6rem clamp(.8rem,2.3vw,1.7rem);border-top:1px solid #38515a}
+.tie-threshold input{flex:1;min-width:75px;max-width:420px}.tie-threshold output{min-width:4.25rem}
+.tie-board .panelcontrols{min-height:56px}
+.paper{color-scheme:light;background:#f4f5ef;color:#202e32;--muted:#46595d;--gold:#80612b;--aqua:#216d68;padding:4.6rem 0 3.4rem;border-top:4px solid #b89e6d}
+.paperhead{margin-bottom:2.1rem}.paperhead h2{color:#1e343a}.paperhead>p{color:#43575b}
+.papergrid{display:grid;grid-template-columns:184px minmax(0,1fr);gap:clamp(1.5rem,5.2vw,5rem);align-items:start}
+.toc{position:sticky;top:6rem;border-top:2px solid #59716d;padding-top:.7rem}
+.toc p{font-weight:700;color:#29413f;margin-bottom:.52rem}.toc a{display:block;text-decoration:none;font-size:.91rem;color:#4c6363;padding:.35rem 0}
+.toc a:hover{text-decoration:underline}.derivations{min-width:0}
+.derivations article{padding-bottom:1.75rem;margin-bottom:1.65rem;border-bottom:1px solid #cad2ca;scroll-margin-top:5.6rem}
+.derivations h3,.original h3,.sources h3{color:#213a3d}.derivations h3{font-size:clamp(1.55rem,2.6vw,2.02rem);margin-bottom:.63rem}
+.derivations p{margin:.6rem 0;color:#34494c;font-size:1.01rem;line-height:1.95}
+var,.eq{font-family:"Cambria Math","STIX Two Text","Times New Roman","Microsoft YaHei",serif}
+.derivations var{font-size:1.05em;color:#203d40}
+.eq{background:#e6ede7;border-left:3px solid #57847a;border-radius:0 4px 4px 0;margin:.9rem 0;padding:1rem clamp(.65rem,2vw,1.45rem);font-size:clamp(1.04rem,2vw,1.36rem);overflow-x:auto;line-height:1.65}
+.eq math{font-family:"Cambria Math","STIX Two Math",math;display:block;text-align:left;width:max-content;max-width:none}
+.eq math[display=block]{margin:0}.secondaryeq{background:#ecf0e9}
+.casebox,.stacked{display:flex;align-items:center;gap:.55rem}.casebox>div,.stacked{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem}
+.brace{line-height:1.05;font-size:2.8em;color:#557a72}
+.proof{margin:1rem 0;padding:.8rem 1rem;background:#eaeee7;border:1px solid #c7d3c8;border-radius:6px}
+.proof summary{font-weight:650;color:#315a52}.proof ol{margin:.7rem 0 .12rem;padding-left:1.55rem}.proof li{padding-left:.18rem;margin:.35rem 0}
+.criterion-table{margin:1rem 0}.criterion-table td,.criterion-table thead th{text-align:left}
+.criterion-table tbody th{width:62%;font-weight:500}.criterion-table thead{background:#e4ece4}
+.theorem-part{border-top:1px solid #becdc2;margin-top:1.3rem;padding-top:1.1rem;scroll-margin-top:5.3rem}
+.theorem-part h4{font-size:1.55rem;color:#2c524b}.theorem-part h5{font-size:1.06rem;color:#2d4946;margin:.95rem 0 .18rem;line-height:1.55}
+.proof-list{padding-left:1.5rem;line-height:1.85;color:#34494c}.proof-list li{margin:.55rem 0}
+.proof-crosslink a{color:#2d655a}
+.paperfigure{margin:1.35rem 0;background:#fcfcf7;border:1px solid #c6d1c8;border-radius:10px;padding:1.05rem clamp(.75rem,2vw,1.45rem)}
+.paperfigure h4{font-size:1.35rem;color:#294743}.paperfigure p{font-size:.93rem;line-height:1.75}
+#curve-canvas{height:245px}.curvecontrols{display:flex;align-items:center;gap:.7rem 1rem;flex-wrap:wrap}.curvecontrols label{display:flex;align-items:center;gap:.6rem;flex:1}.curvecontrols input{flex:1;min-width:50px;accent-color:#2b766c}.curvecontrols output{min-width:3.9em}
+.paper .button{background:#e5ece7;border-color:#9bb2a8;color:#204942}.paper .button:hover{background:#d2e3da}.paper .lineout{color:#3a5b55}
+.tablebox{overflow-x:auto;margin:.75rem 0 .25rem}table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.55}
+th,td{padding:.52rem .55rem;border-bottom:1px solid #46616a;text-align:right}
+th:first-child,td:first-child{text-align:left}th{font-weight:650}caption{text-align:left;color:#48615a;padding-bottom:.45rem;font-size:.88rem}
+.paper th,.paper td{border-color:#ccd6cc}.paper th{color:#2c5049}.labdata table,.inputtable{color:#d4e3df}
+.original,.sources{border-top:1px solid #bfcbbf;padding:1.25rem 0 0;margin-top:1.1rem}.original>summary{font-family:var(--serif);font-size:1.3rem;font-weight:700;color:#2c4c46}
+.originalbody{max-width:66em}.original h3,.sources h3{font-size:1.17rem;margin:.9rem 0 .45rem}
+blockquote{margin:.6rem 0 1rem;padding:.2rem 1rem;border-left:2px solid #a8baad;color:#374e50;line-height:1.95;overflow-wrap:anywhere}
+.sources{color:#52625f;font-size:.91rem}.sources p{margin:.45rem 0}.sources>div{display:flex;flex-wrap:wrap;gap:.4rem 1.35rem}
+.sources a{color:#2d6056;text-underline-offset:.2rem}
+footer{background:#10212a;color:#bccacd;font-size:.88rem;padding:1.15rem 0}footer .wrap{display:flex;justify-content:space-between;gap:1rem;align-items:center}footer a{text-underline-offset:.2rem}
+@media (max-width:880px){
+  .wrap{width:calc(100% - 48px)}.hero{gap:.4rem;min-height:455px}.herofigure figcaption{letter-spacing:0}
+  .sectionhead,.paperhead{gap:1.8rem}.papergrid{grid-template-columns:1fr}.toc{position:static;display:flex;flex-wrap:wrap;gap:.3rem 1.05rem;padding:.55rem 0;border-bottom:1px solid #c7d2c8}.toc p{display:none}.papergrid{gap:1.3rem}
+  .experiment{padding:1.05rem}.experiment-grid{gap:.9rem}
+}
+@media (max-width:680px){
+  :root{scroll-padding-top:5.5rem}.wrap{width:calc(100% - 34px)}.topbar nav{gap:.7rem}.navinner{min-height:53px;gap:.75rem}.topbar nav a{font-size:.8rem}.brand{font-size:.92rem;gap:.45rem}.brandmark{height:20px;width:20px;font-size:1.1rem}
+  .hero{grid-template-columns:1fr;min-height:0;padding-top:2.5rem;padding-bottom:1.8rem;gap:.4rem}.herocopy{max-width:520px}.herolead{max-width:33em}.heroactions{margin-top:1.15rem}
+  h1{font-size:clamp(3.15rem,11.8vw,4.15rem);line-height:1.13;margin:.75rem 0 .85rem}h1 span{display:inline}h1 span::before{content:"";display:block}.herofigure{width:min(100%,460px);justify-self:center}#hero-canvas{height:clamp(243px,57vw,320px)}
+  .section{padding-top:2.1rem}.section+.section{margin-top:1.4rem}.sectionhead,.paperhead{grid-template-columns:1fr;gap:.55rem;margin-bottom:1rem}.sectionhead h2,.paperhead h2{font-size:clamp(1.75rem,6.5vw,2.4rem)}
+  .experiment-grid{grid-template-columns:1fr}.mini{height:145px}.sectionhead>p,.paperhead>p{font-size:.96rem}.ties{padding-bottom:2.45rem}
+  .tie-head{align-items:flex-start;flex-direction:column}.tie-lane{padding:.75rem .48rem}.tie-lane canvas{height:182px}
+  .tie-lane figcaption{font-size:.88rem;line-height:1.65}.tie-stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:.45rem;gap:.2rem}
+  .tie-stages button{padding:.38rem .2rem}.criterion-table thead th,.criterion-table tbody th,.criterion-table td{white-space:normal}
+  .duel-caption{align-items:flex-start;flex-direction:column;gap:.2rem}.panelcontrols{align-items:flex-start;gap:.65rem}.threshold-control{gap:.55rem;flex-wrap:wrap}.threshold-control>label:first-child{flex-basis:100%}
+  .labsummary{gap:.25rem .65rem}.paper{padding-top:2.5rem}.paperhead{margin-bottom:1rem}.derivations article{scroll-margin-top:4.8rem}
+  .paper .tablebox table{min-width:425px}.order{height:184px}#duel-canvas{height:276px}.tablebox th,.tablebox td{white-space:nowrap}
+}
+@media(max-width:400px){.wrap{width:calc(100% - 26px)}.brand{letter-spacing:0}.topbar nav{gap:.49rem}.topbar nav a{font-size:.76rem}.navinner{gap:.4rem}.button{padding:.48rem .8rem}.heroactions{gap:.5rem}.goaltabs{gap:.3rem}.goaltabs button{font-size:.81rem;padding:.4rem .45rem}.casebox{font-size:.94rem}.labsummary strong{font-size:1.4rem}}
+@media(max-width:360px){
+  .navinner{display:grid;grid-template-columns:1fr;padding:.38rem 0 .2rem;gap:0}
+  .brand,.topbar nav a{white-space:nowrap}.topbar nav{justify-content:space-between}
+  .topbar nav a{padding:.25rem 0}.brandmark{margin-inline:.18rem}
+}
+@media (pointer:coarse){.button.small,.textbtn,select,.goaltabs button,summary{min-height:43px}.sky-pause{min-height:32px}.controlrow{row-gap:.35rem}}
+@media (prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+@media print{
+  .topbar,.heroactions,.sky-pause,.panelcontrols,.controlrow,.goaltabs,.curvecontrols,.toc,footer{display:none}
+  .night,.experiment,.duelpanel,.labpanel,.paper{background:white!important;color:#17282a!important}.wrap{width:100%}.hero{min-height:0}
+  .section,.paper{padding:1rem 0}.papergrid{display:block}.eq,figure,.paperfigure{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#mechanism">跳至重塑演示</a>
+<header class="topbar">
+  <div class="wrap navinner">
+    <a class="brand" href="#top"><span class="brandmark" aria-hidden="true">✧</span>提瓦特研究手记</a>
+    <nav aria-label="页内导航"><a href="#mechanism">看机制</a><a href="#goals">比目标</a><a href="#math">读证明</a><a href="#question">研究问题</a></nav>
+  </div>
+</header>
+<main id="top">
+<div class="night">
+  <section class="hero wrap">
+    <div class="herocopy">
+      <p class="overline"><i></i>原神 · 圣遗物重塑</p>
+      <h1>启圣之尘<span>重塑实验室</span></h1>
+      <p class="herolead">手里已经有一件 <strong>8 分</strong>的圣遗物。为什么给<strong>零分词条</strong>一个保底名额，有时反而更容易换到更好的？</p>
+      <div class="heroactions"><a class="button gold" href="#duel" id="start-duel"><span class="play-icon" aria-hidden="true"></span>播放两种锁法</a><a class="button hollow" href="#math">查看数学模型</a><a class="herolink" href="#tie-compare">最高两条同分时</a></div>
+    </div>
+    <figure class="herofigure">
+      <canvas id="hero-canvas" role="img" aria-label="启圣之尘位于星盘中心，周围是四个等概率的副词条"></canvas>
+      <button id="sky-pause" class="sky-pause" type="button" aria-pressed="false">暂停星盘</button>
+      <figcaption>一次普通强化有四个等概率的去向</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap section mechanics" id="mechanism" aria-labelledby="mech-title">
+    <div class="sectionhead"><div><p class="overline"><i></i>直观演示</p><h2 id="mech-title">每一手，究竟在抽什么？</h2></div>
+    <p>胚子上的四条属性固定。初始三词条的圣遗物在补齐第四条后有 <strong>4</strong> 次可重分配，初始四词条则有 <strong>5</strong> 次。</p></div>
+    <div class="experiment-grid">
+      <article class="experiment"><div class="cardhead"><span class="glyph" aria-hidden="true">◴</span><h3>抽词条</h3></div>
+        <p>普通强化从已有四项中等概率抽一项，每条的机会都是四分之一。</p>
+        <canvas id="wheel-canvas" class="mini" role="img" aria-label="四等分词条转盘"></canvas>
+        <div class="cardfoot"><button class="button small" id="spin-stat" type="button">抽一次词条</button><output id="stat-out" aria-live="polite">当前指向 a · 暴击率</output></div>
+      </article>
+      <article class="experiment"><div class="cardhead"><span class="glyph" aria-hidden="true">▥</span><h3>抽强化档位</h3></div>
+        <p>命中词条后独立抽数值。假设满档暴击伤害为 7.77%，四个档位的机会也都相同。</p>
+        <canvas id="tier-canvas" class="mini" role="img" aria-label="四个等概率强化档位的高度比较"></canvas>
+        <div class="cardfoot"><button class="button small" id="spin-tier" type="button">抽一次档位</button><output id="tier-out" aria-live="polite">90% 档 · 暴伤约 +6.99%</output></div>
+      </article>
+      <article class="experiment"><div class="cardhead"><span class="glyph" aria-hidden="true">◎</span><h3>什么时候才补保底？</h3></div>
+        <p>两条所选词条共用最低命中次数。试着一直往组外抽，看哪一手会被改到组内。</p>
+        <div class="inline-fields"><label>可强化 <select id="quota-n"><option>4</option><option selected>5</option></select> 次</label>
+        <label>保底 <select id="quota-k"><option selected>2</option><option>3</option><option>4</option></select> 次</label></div>
+        <canvas id="quota-canvas" class="short" role="img" aria-label="剩余手数和还欠的命中数并排变化"></canvas>
+        <div class="controlrow"><button class="button small" id="quota-miss" type="button">试抽组外</button><button class="button ghost small" id="quota-hit" type="button">试抽组内</button><button class="textbtn" id="quota-reset" type="button">重置</button></div>
+        <output class="lineout" id="quota-out" aria-live="polite"></output>
+      </article>
+      <article class="experiment"><div class="cardhead"><span class="glyph" aria-hidden="true">⊣</span><h3>碰到属性上限</h3></div>
+        <p>把距暴击率或充能目标的余量想成空杯，超出杯口的部分不再加分。每按一次，加入 0.7 个满档。</p>
+        <label class="range-line">计分余量 <input id="cap-room" type="range" min="0" max="3" step=".1" value="1"><output id="cap-room-label">1.0 档</output></label>
+        <canvas id="cap-canvas" class="short" role="img" aria-label="强化量超过余量时，溢出部分停止计分"></canvas>
+        <div class="controlrow"><button class="button small" id="cap-add" type="button">加入 0.7 档</button><button class="textbtn" id="cap-reset" type="button">清空</button></div>
+        <output class="lineout" id="cap-out" aria-live="polite"></output>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap section" id="duel" aria-labelledby="duel-title">
+    <div class="sectionhead"><div><p class="overline"><i></i>同一路径对照</p><h2 id="duel-title">给零分词条留一个位置</h2></div>
+      <p>固定五手、保底两手。满档 <b class="goldtext">a</b> 值 4 分，<b class="aquatext">b</b> 值 1 分，c、d 均为 0 分。上下两行共用原抽词条和档位。</p></div>
+    <article class="duelpanel">
+      <div class="panelhead"><h3>逐手重塑</h3><label>抽签路径 <select id="duel-mode"><option value="show">连续抽到 b · 全满档</option><option value="mixed">四档混合示例</option><option value="random">随机一轮</option></select></label></div>
+      <canvas id="duel-canvas" role="img" aria-label="锁 a、b 与锁 a、c 在同一串原抽下逐手比较"></canvas>
+      <div class="duel-caption"><span class="stepcount" id="duel-step"></span><output id="duel-out" aria-live="polite"></output></div>
+      <div class="panelcontrols"><div class="controlrow"><button class="button gold small" id="duel-play" type="button">播放</button><button class="button small" id="duel-back" type="button">上一步</button><button class="button small" id="duel-next" type="button">下一步</button><button class="textbtn" id="duel-restart" type="button">从头看</button><button class="textbtn" id="duel-random" type="button" hidden>再抽一轮</button></div>
+      <div class="legend"><span><i class="natural"></i>普通抽取</span><span><i class="forced"></i>强制组内</span></div></div>
+    </article>
+    <div class="duel-insight"><h3>零分的 c 帮了什么忙？</h3><p>锁 ac 后，<strong>b 的 1 分照拿，也不会占掉组内命中名额</strong>。示例里先抽到三次 b，剩下两手就必须抽 a 或 c。你承担抽到零分 c 的风险，也得到额外追高分 a 的机会。</p></div>
+    <p class="aside-note">这条示例路径特意让两次保底都落到 a，用来展示一种可能。真实强制命中时，组内两条各有一半机会。下方实验会计入所有可能的结果。</p>
+  </section>
+
+  <section class="wrap section goals" id="goals" aria-labelledby="goal-title">
+    <div class="sectionhead"><div><p class="overline"><i></i>怎样才算赢</p><h2 id="goal-title">你最后带走的是哪一件？</h2></div>
+      <p>桌上已有 8 分。新件从 3 分变成 7 分，两次你都带走旧件；新件到了 11 分，你才能带走多出来的 3 分。</p></div>
+    <div class="experiment-grid">
+      <article class="experiment"><div class="cardhead"><span class="glyph" aria-hidden="true">◇</span><h3>翻牌，留下更好的</h3></div>
+        <p>旧件和另一件候选里，得分更高的就是桌上的牌。选一个新分数，看看它能为你多挣几分。</p>
+        <label class="inline-fields">桌上最好 <select id="keep-bar"><option value="8">8 分</option><option value="9">9 分</option></select></label>
+        <canvas id="keep-canvas" class="mini" role="img" aria-label="旧件和新件比较后留下较高分数"></canvas>
+        <div class="controlrow" id="keep-choices"><button class="button small" type="button" data-score="3">翻出 3 分</button><button class="button small" type="button" data-score="7">翻出 7 分</button><button class="button small" type="button" data-score="11">翻出 11 分</button></div>
+        <output class="lineout" id="keep-out" aria-live="polite"></output>
+      </article>
+      <article class="experiment"><div class="cardhead"><span class="glyph" aria-hidden="true">⋈</span><h3>先保留，还是先平均？</h3></div>
+        <p>新件一半机会 5 分，一半机会 11 分，桌上已有 8 分。把「挑较高」放到求平均的前后，各算一次。</p>
+        <canvas id="order-canvas" class="order" role="img" aria-label="先取更高得到 9.5 分，先平均得到 8 分"></canvas>
+        <div class="controlrow"><button class="button small" id="order-play" type="button">播放两条算式</button><button class="textbtn" id="order-next" type="button">逐步看</button></div>
+        <output class="lineout" id="order-out" aria-live="polite"></output>
+      </article>
+    </div>
+    <article class="labpanel" id="lab">
+      <div class="panelhead"><div><p class="overline"><i></i>六组精确比较</p><h3>换个目标，再选保底</h3></div><button class="textbtn" id="lab-reset" type="button">恢复 8 分示例</button></div>
+      <p class="lab-intro">试着切换下面的目标。默认例子里，只看新件均分，锁 ab 最好；手里已有 8 分、想让最后带走的那件平均更好，锁 ac 或 ad 最好。</p>
+      <div class="goaltabs" role="group" aria-label="比较目标"><button type="button" data-goal="mean" aria-pressed="false">新件平均几分</button><button type="button" data-goal="probability" aria-pressed="false">多常超过旧件</button><button type="button" data-goal="kept" aria-pressed="true">最后平均带走几分</button></div>
+      <div class="threshold-control"><label for="lab-bar">桌上的最好分数</label><input id="lab-bar" type="range" min="0" max="20" step=".01" value="8"><label class="numberfield"><input type="number" id="lab-bar-num" min="0" max="10000" step=".01" value="8" aria-label="精确输入门槛分数"> 分</label></div>
+      <details class="settings"><summary>调整词条权重、封顶和保底阶段</summary><div class="settingsbody">
+        <div class="inline-fields"><label>强化次数 <select id="lab-n"><option>4</option><option selected>5</option></select></label><label>合计保底 <select id="lab-k"><option selected>2</option><option>3</option><option>4</option></select></label></div>
+        <p>满档分值按一次最高档强化折算。剩余容量以满档为单位，留空为不限。权重和余量支持两位小数。</p>
+        <table class="inputtable"><thead><tr><th>属性</th><th>满档分值</th><th>剩余容量</th></tr></thead><tbody id="weight-rows"></tbody></table>
+        <output id="lab-invalid" role="status"></output>
+      </div></details>
+      <div class="labsummary"><span>当前最优</span><strong id="lab-best"></strong><span id="lab-best-value"></span></div>
+      <canvas id="rank-canvas" role="img" aria-label="六种保底组合的目标得分比较"></canvas>
+      <p id="lab-note" class="plotnote" aria-live="polite"></p>
+      <p class="lab-rule"><a href="#criterion">保留分的跨门槛判据</a><span id="lab-criterion"></span></p>
+      <details class="labdata"><summary>查看六组数值</summary><div class="tablebox"><table><thead><tr><th>保底</th><th>新件均分</th><th>严格过线概率</th><th>期望保留分</th></tr></thead><tbody id="lab-table"></tbody></table></div></details>
+    </article>
+  </section>
+  <section class="wrap section ties" id="tie-compare" aria-labelledby="tie-title">
+    <div class="sectionhead"><div><p class="overline"><i></i>最高两条同分</p><h2 id="tie-title">多歪一手，谁能反超？</h2></div>
+      <p>同一个胚子强化五次，<strong>a、b 满档都值 3 分</strong>，c 值 2 分，d 值 1 分。桌上已有 <strong>13 分</strong>。图里的「高」代表 a 或 b，「歪」指落到所锁两条之外。</p></div>
+    <div class="tie-board">
+      <div class="tie-stages" role="group" aria-label="选择并排演示的步骤">
+        <button type="button" data-tie-step="0" aria-pressed="true">保底能救几分</button>
+        <button type="button" data-tie-step="1" aria-pressed="false">对齐最差一手</button>
+        <button type="button" data-tie-step="2" aria-pressed="false">数四高配 c</button>
+        <button type="button" data-tie-step="3" aria-pressed="false">比较保留分</button>
+      </div>
+      <div class="tie-columns">
+        <figure class="tie-lane">
+          <div class="tie-head"><p>五手保四</p><h3>最多歪一手</h3></div>
+          <canvas id="tie-one-canvas" role="img" aria-label="五手保四的演示" aria-describedby="tie-one-caption"></canvas>
+          <figcaption id="tie-one-caption">锁 ab 补到四个高分后，单独那手即使歪到 c，满档仍有 14 分。</figcaption>
+        </figure>
+        <figure class="tie-lane">
+          <div class="tie-head"><p>五手保三</p><h3>最多歪两手</h3></div>
+          <canvas id="tie-two-canvas" role="img" aria-label="五手保三的演示" aria-describedby="tie-two-caption"></canvas>
+          <figcaption id="tie-two-caption">锁 ab 补到三个高分后，两手都歪到 c，满档也只到 13 分。</figcaption>
+        </figure>
+      </div>
+      <div class="tie-threshold" id="tie-min-controls" hidden>
+        <label for="tie-min">把最差一手对齐为</label>
+        <select id="tie-min"><option value="2" selected>c · 2 分</option><option value="1">d · 1 分</option><option value="3">高 · 3 分</option></select>
+      </div>
+      <div class="tie-threshold" id="tie-threshold-controls" hidden>
+        <label for="tie-threshold">桌上的分数</label><input id="tie-threshold" type="range" min="0" max="15" step=".1" value="13"><output id="tie-threshold-value" for="tie-threshold">13.0 分</output>
+        <button class="textbtn" id="tie-threshold-reset" type="button">回到 13 分</button>
+      </div>
+      <p class="tie-story" id="tie-story" role="status" aria-live="polite">先挑出原抽不够保底、需要补救的那些结果。补完恰好达到保底手数。两边沿用同一把满档分值尺。</p>
+      <div class="panelcontrols"><div class="controlrow">
+        <button class="button gold small" id="tie-play" type="button">播放对照</button>
+        <button class="button small" id="tie-prev" type="button" disabled>上一步</button>
+        <button class="button small" id="tie-next" type="button">下一步</button>
+      </div><a class="tie-proof-link" href="#criterion">查看完整判据与证明</a></div>
+    </div>
+  </section>
+</div>
+
+<section class="paper" id="math" aria-labelledby="math-title"><div class="wrap">
+  <div class="paperhead"><div><p class="overline"><i></i>数学建模与证明</p><h2 id="math-title">从抽签规则到最优策略</h2></div><p>以下分数与门槛均扣除当前胚子的同一份固定底分。若比较另一件圣遗物，先在同一套总评分下取较高者，再减去这份底分。</p></div>
+  <div class="papergrid"><aside class="toc" aria-label="推导目录"><p>推导目录</p><a href="#law">后置保底的分布</a><a href="#mean">为什么均分选 ab</a><a href="#relu">保留权与 ReLU</a><a href="#reverse">策略反转的区间</a><a href="#criterion">完整充要判据</a><a href="#necessary">必要性证明</a><a href="#sufficient">充分性证明</a><a href="#capped">封顶与精确计算</a></aside>
+  <div class="derivations">
+    <article id="law"><h3>后置保底的分布</h3><p>选择一对词条 <var>G</var>。总次数 <var>n</var> 取 4 或 5，保底 <var>k</var> 取 2、3 或 4。第 <var>t</var> 手开始时，剩余 <var>r=n−t+1</var> 手，已经命中 <var>h</var> 手。词条 <var>Iₜ</var> 的条件分布为</p>
+    <div class="eq casebox"><span>Pr(Iₜ = i | 历史) =</span><span class="brace">{</span><div><span>½ · 𝟙{i ∈ G}，当 r = k − h</span><span>¼，其他情况</span></div></div>
+    <p>每次强化独立抽取 <var>Rₜ ∈ {0.7, 0.8, 0.9, 1}</var>，各档概率均为 ¼，并与词条选择独立。若预先抽取全部普通词条，保留前 <var>n−k</var> 次组外结果，将多出的组外结果改为组内等概率抽取。最终组内命中数可写成</p>
+    <div class="eq"><math display="block"><mrow><mi>B</mi><mo>∼</mo><mi>Bin</mi><mo>(</mo><mi>n</mi><mo>,</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>)</mo><mo>,</mo><mspace width="1em"/><mi>H</mi><mo>=</mo><mi>max</mi><mo>(</mo><mi>B</mi><mo>,</mo><mi>k</mi><mo>)</mo></mrow></math></div>
+    <p>当 <var>j&gt;k</var>，有 <var>Pr(H=j)=Pr(B=j)</var>。当 <var>j=k</var>，所有不足保底的质量汇入该点，即 <var>Pr(H=k)=Pr(B≤k)</var>。给定 <var>H</var>，组内各手独立二选一，组外各手也独立二选一。这足以计算累计得分。</p></article>
+
+    <article id="mean"><h3>为什么新件均分总是选 ab？</h3><p>设一次满档强化的分值为 <var>a≥b≥c≥d≥0</var>。若从单位属性权重出发，需要乘上该属性的满档基准值。记四项权重和为 <var>W</var>、组内权重和为 <var>W<sub>G</sub></var>、<var>μ=E[H]</var>。每手平均档位为 0.85。</p>
+    <div class="eq"><math display="block"><mrow><mi>𝔼</mi><mo>[</mo><msub><mi>S</mi><mi>G</mi></msub><mo>]</mo><mo>=</mo><mfrac><mn>0.85</mn><mn>2</mn></mfrac><mo>[</mo><mi>μ</mi><msub><mi>W</mi><mi>G</mi></msub><mo>+</mo><mo>(</mo><mi>n</mi><mo>−</mo><mi>μ</mi><mo>)</mo><mo>(</mo><mi>W</mi><mo>−</mo><msub><mi>W</mi><mi>G</mi></msub><mo>)</mo><mo>]</mo></mrow></math></div>
+    <p>因为 <var>μ=n/2+E[(k−B)<sub>+</sub>]&gt;n/2</var>，期望随 <var>W<sub>G</sub></var> 严格增加。于是锁 <strong>a、b</strong> 最大化新件均分。若第二名权重并列，最优组合也可以并列。</p></article>
+
+    <article id="relu"><h3>保留权与 ReLU</h3><p>令 <var>T=max(旧件分，另一件候选分)</var>。只比较旧件时取旧件分。记 <var>x<sub>+</sub>=max(x,0)</var>。保留较好结果后的期望为</p>
+    <div class="eq"><math display="block"><mrow><msub><mi>V</mi><mi>G</mi></msub><mo>(</mo><mi>T</mi><mo>)</mo><mo>=</mo><mi>T</mi><mo>+</mo><mi>𝔼</mi><mo>[</mo><msub><mrow><mo>(</mo><msub><mi>S</mi><mi>G</mi></msub><mo>−</mo><mi>T</mi><mo>)</mo></mrow><mo>+</mo></msub><mo>]</mo></mrow></math></div>
+    <div class="eq secondaryeq"><math display="block"><mrow><mi>𝔼</mi><mo>[</mo><msub><mrow><mo>(</mo><mi>S</mi><mo>−</mo><mi>T</mi><mo>)</mo></mrow><mo>+</mo></msub><mo>]</mo><mo>=</mo><msubsup><mo>∫</mo><mi>T</mi><mi>∞</mi></msubsup><mi>Pr</mi><mo>(</mo><mi>S</mi><mo>&gt;</mo><mi>x</mi><mo>)</mo><mspace width=".2em"/><mi>d</mi><mi>x</mi><mo>≥</mo><msub><mrow><mo>(</mo><mi>𝔼</mi><mo>[</mo><mi>S</mi><mo>]</mo><mo>−</mo><mi>T</mi><mo>)</mo></mrow><mo>+</mo></msub></mrow></math></div>
+    <p>最后一步是凸函数的 Jensen 不等式。<strong>严格不等当且仅当门槛两侧都各有正概率</strong>，即 <var>Pr(S&lt;T)&gt;0</var> 且 <var>Pr(S&gt;T)&gt;0</var>。门槛上的概率质量不影响这一判据。非线性允许策略排名反转，是否真的反转取决于两种策略从门槛向上的尾概率积分。</p>
+    <p>单独最大化 <var>Pr(S&gt;T)</var> 又是另一个目标。取下面的固定例子、门槛 4 分，ab 比 ac 更常过线（73.22% 对 67.58%），ac 的期望保留分却略高（6.16099 对 6.15080）。</p></article>
+
+    <article id="reverse"><h3>在哪些门槛下，ac 一定胜过 ab？</h3><p>令 <var>m=n−k&gt;0</var>，且 <var>a&gt;b&gt;c≥d</var>。对下列区间内的每个门槛，ac 都严格胜过 ab，同时提高期望保留分与严格过线概率。</p>
+    <div class="eq stacked"><span>L = max{ka + mc, (k − 1)a + (m + 1)b}</span><span>U = ka + mb，　L ≤ T &lt; U</span></div>
+    <details class="proof" open><summary>区间为何成立</summary><ol>
+      <li>锁 ab 时，被改动的路径最终恰好 <var>k</var> 次组内，得分至多 <var>ka+mc</var>；原路径的得分也在这个上界内。门槛达到此上界后，这些改动对高于门槛的收益贡献为零。</li>
+      <li>锁 ac 时，原来不够保底的路径至多 <var>k−1</var> 次组内，原分至多 <var>(k−1)a+(m+1)b</var>。在所给区间内，原本过线的路径都保住了。</li>
+      <li>另有正概率出现原抽全 b、各手满档、末尾补足的 <var>k</var> 次全中 a。此时可达 <var>U</var>，严格高于门槛。两端之差是 <var>min{m(b−c), a−b}&gt;0</var>，左端也是可实现的旧件分数。</li>
+    </ol></details>
+    <p>该区间是充分条件。门槛达到 <var>U</var> 后，ab 与 ac 在这段高分尾部重新打平。若 <var>n=k</var>，所有手数都抽组内。将相同比特用于两组排序后的二选一，并共用档位，ab 每一手得分都至少一样高，所以它对任何随总分非降的效用都最优（常数权重）。</p>
+    <div class="paperfigure"><h4>固定反例的门槛曲线</h4><p>五次保二，权重 (4, 1, 0, 0)。纵轴是锁 ac 相对锁 ab 多出的期望保留分，零线上方由 ac 领先。每个可达分数之间均按精确的线性函数连接。</p>
+      <canvas id="curve-canvas" role="img" aria-label="门槛曲线，约 3.768 分时 ac 反超，11 分起两者打平"></canvas>
+      <div class="curvecontrols"><label>门槛 <input id="curve-t" type="range" min="0" max="20" step=".1" value="8"><output id="curve-t-label">8.0 分</output></label><button class="button small" id="curve-play" type="button">扫过门槛</button></div>
+      <output id="curve-out" class="lineout" aria-live="polite"></output></div>
+    <div class="tablebox"><table><caption>固定反例的精确枚举结果（显示值已四舍五入）</caption><thead><tr><th>保底组合</th><th>新件均分</th><th>超过 8 分</th><th>保留 8 分旧件</th><th>另有 9 分候选</th></tr></thead><tbody id="fixed-table"></tbody></table></div>
+    <p>两次满档 a 加三次零分可以产生 8 分旧件。门槛为 8 或 9 分时，ac 和 ad 在六组中并列最优。随门槛连续变化，ac 相对 ab 在约 <strong>3.767696</strong> 分开始反超，直到 <strong>11</strong> 分重新并列。</p></article>
+
+    <article id="criterion"><h3>严格反转的完整充要判据</h3>
+      <p>固定无封顶的常数满档权重 <var>a≥b≥c≥d≥0</var> 与本页的后置保底规则。新件得分为 <var>S<sub>G</sub>=∑ₜ w<sub>Iₜ</sub>Rₜ</var>，<var>m=n−k</var> 为允许的最大组外手数。「严格反转」指存在一个可作为旧件分数的门槛 <var>T</var>，以及一组锁法 <var>G</var>，使 <var>V<sub>G</sub>(T)&gt;V<sub>ab</sub>(T)</var>。在指定门槛上并列，仍算 ab 最优。</p>
+      <table class="criterion-table"><caption>严格反转存在的充要条件</caption><thead><tr><th>满档分值的排列</th><th>允许的组外手数</th></tr></thead><tbody>
+        <tr><th scope="row">至多两种不同分值</th><td>任何手数都无法严格反转</td></tr>
+        <tr><th scope="row">最高分独占，至少三种分值<br><var>a&gt;b，b&gt;d</var></th><td><var>m≥1</var></td></tr>
+        <tr><th scope="row">最高两项并列，下面两项分出高低<br><var>a=b&gt;c&gt;d</var></th><td><var>m≥2</var></td></tr>
+      </tbody></table>
+      <p>下述充分性证明构造的门槛还能同时提高严格过线概率。必要性则证明，在表中无法反转的情形下，ab 对每个门槛都具有一阶随机占优，即 <var>Pr(S<sub>ab</sub>&gt;t)≥Pr(S<sub>G</sub>&gt;t)</var> 对所有 <var>t</var> 都成立。</p>
+
+      <section class="theorem-part" id="necessary" aria-labelledby="necessary-title">
+        <h4 id="necessary-title">必要性证明</h4>
+        <h5>全程保底或仅有两种分值</h5>
+        <p>若 <var>m=0</var>，每手只抽组内。各组将两项从高到低排列，用同一枚硬币选位置、同一档位计分，ab 逐手都至少同分。若四项同分，六组也有相同的得分分布。</p>
+        <p>若恰有高、低两种分值，设四项中有 <var>r∈{1,2,3}</var> 个高分词条，所选两项含其中 <var>j</var> 个。组内抽中高分的概率为 <var>j/2</var>，组外为 <var>(r−j)/2</var>。ab 取最大的 <var>j=min(r,2)</var>，前一个概率至少和后一个一样大。每次后置保底把组外改到组内，都可共用一个均匀随机数判断是否抽中高分，使 ab 的得分逐手不低于普通抽取。其他组若含同样多的高分则同分布。若含更少，便有 <var>j/2≤(r−j)/2</var>，逐手得分可耦合为至多等于普通抽取。由此得到 ab 的随机占优。</p>
+        <h5>最高同分且只允许歪一手</h5>
+        <p>令 <var>A=a=b&gt;c&gt;d</var>、<var>m=1</var>，记 <var>M<sub>G</sub></var> 为最终 <var>n</var> 个<strong>满档权重</strong>中的最小值。先比较 ab 与 ac。锁 ab 时，只有 <var>H=n</var> 才会全高，其概率为 <var>2<sup>−n</sup></var>。锁 ac 时，组内和组外各有一个高分词条，给定组内外位置，全高的概率也为 <var>2<sup>−n</sup></var>。两种锁法都把 d 留在组外，只有恰好一手组外时才可能出 d，概率都是 <var>(1−2<sup>−n</sup>)/2</var>。余下的概率对应 c，两者的最小权重有<strong>完全相同的分布</strong>。</p>
+        <div class="eq stacked"><span>Pr(M = A) = 2<sup>−n</sup></span><span>Pr(M = c) = Pr(M = d) = (1 − 2<sup>−n</sup>) / 2</span></div>
+        <p>先让两组共用这个 <var>M</var>，再从各自「给定最小值」的分布中抽取其余权重。按从高到低排序，ab 的向量必为 <var>(A,…,A,M)</var>，ac 的末位同为 <var>M</var>，前 <var>n−1</var> 位均不超过 <var>A</var>。给排序后的对应位置乘同一串非负档位 <var>R₁,…,Rₙ</var>。档位与词条独立，这种配对保留两边真实的总分分布，并使 <var>S<sub>ab</sub>≥S<sub>ac</sub></var> 逐个结果成立。交换同分的 a、b，结论也覆盖 bc。</p>
+        <p>其余三组同样被 ab 占优。锁 ad 或 bd 时，组外按权重为 <var>(A,c)</var>，改到组内后为 <var>(A,d)</var>，可配成高对高、低对低。锁 cd 时，组外两项全是 <var>A</var>。这三组的纠偏得分都可以逐手不高于普通抽取，而 ab 的纠偏只会提高或保持原分。六组至此穷尽。</p>
+      </section>
+
+      <section class="theorem-part" id="sufficient" aria-labelledby="sufficient-title">
+        <h4 id="sufficient-title">充分性证明</h4>
+        <h5>最高分独占，至少允许歪一手</h5>
+        <p>设 <var>a&gt;b</var>、<var>b&gt;d</var>、<var>m≥1</var>。比较 ab 与 ad。记普通抽取选中组的次数为 <var>B</var>，其二项概率为 <var>pⱼ</var>。给定恰好 <var>j</var> 手组内，记平均超额收益为 <var>F<sub>G,j</sub>(T)=E[(S−T)₊ | B=j]</var>。后置保底把所有 <var>j&lt;k</var> 的质量移到 <var>k</var>。给定手数的组内外二选一和档位分布保持相同。若 <var>V<sub>普</sub></var> 表示普通抽取后也可以保留旧件的期望分，则</p>
+        <div class="eq"><math display="block" aria-label="保底相对普通抽取的收益等于所有不足保底的概率乘上该条件下的收益差之和"><mrow>
+          <msub><mi>V</mi><mi>G</mi></msub><mo>(</mo><mi>T</mi><mo>)</mo><mo>−</mo><msub><mi>V</mi><mtext>普</mtext></msub><mo>(</mo><mi>T</mi><mo>)</mo><mo>=</mo>
+          <munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></munderover>
+          <msub><mi>p</mi><mi>j</mi></msub><mo>[</mo><msub><mi>F</mi><mrow><mi>G</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>(</mo><mi>T</mi><mo>)</mo><mo>−</mo><msub><mi>F</mi><mrow><mi>G</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>(</mo><mi>T</mi><mo>)</mo><mo>]</mo>
+        </mrow></math></div>
+        <p>令 <var>U=ka+mb</var>、<var>L₀=(k−1)a+(m+1)b&lt;U</var>。两种锁法都含 a，故 <var>j&lt;k</var> 的普通结果最多得 <var>L₀</var>。锁 ad 恰好命中 <var>k</var> 手时，组内全 a、组外全 b、全部满档可达 <var>U</var>。</p>
+        <ul class="proof-list">
+          <li><strong>若 b&gt;c</strong>，ab 补到 <var>k</var> 手后至多 <var>ka+mc&lt;U</var>。取 <var>T=max{L₀,ka+mc}</var>，这是一个全满档的可达分数。上式中两组的减项均为零，ad 的加项严格为正，ab 的加项为零。</li>
+          <li><strong>若 b=c&gt;d</strong>，两组条件上界都为 <var>U</var>。取普通抽取可达分数中严格小于 <var>U</var> 的最大者为 <var>T</var>。分数集合有限且含 <var>L₀</var>，所以 <var>L₀≤T&lt;U</var>。在恰好 <var>k</var> 手组内的条件下，超过它只能打出 <var>U</var>。两组都须各手满档、组内全 a。ad 的组外两项都值 b 分，而 ab 的组外只允许 c。达到 <var>U</var> 的条件概率因此分别为 <var>4<sup>−n</sup>2<sup>−k</sup></var> 和 <var>4<sup>−n</sup>2<sup>−n</sup></var>，前者严格更大。</li>
+        </ul>
+        <p>两种情形都有 <var>Pr(B&lt;k)&gt;0</var>，故 <var>V<sub>ad</sub>(T)&gt;V<sub>ab</sub>(T)</var>。把超额收益换成严格过线的指示函数，同一门槛上的比较仍严格成立。</p>
+        <h5>最高两项同分，至少允许歪两手</h5>
+        <p>令 <var>A=a=b&gt;c&gt;d</var>、<var>m≥2</var>。将门槛取在下列区间。左端是两个可达满档分数的较高者，区间宽度为 <var>min{c−d,A−c}&gt;0</var>。</p>
+        <div class="eq stacked"><span>T₀ = max{(n − 1)A + d, (n − 2)A + 2c}</span><span>T₀ ≤ T &lt; (n − 1)A + c</span></div>
+        <p>在这段门槛内，只有两种满档权重组合可能过线，即全 <var>n</var> 手最高，或事件 <var>E</var>「<var>n−1</var> 手最高加一手 c」。两组全高的概率同为 <var>2<sup>−n</sup></var>。任一给定组合内部的档位分布也相同，故只需比较事件 <var>E</var> 的概率。</p>
+        <ol class="proof-list"><li><strong>锁 ab。</strong>事件 <var>E</var> 要求 <var>H=n−1</var>。由于至少允许歪两手，<var>n−1&gt;k</var>，补到 <var>k</var> 的路径够不到这一档。自然出现一手组外的概率为 <var>n/2<sup>n</sup></var>，这手抽中 c 的概率为一半。</li>
+        <li><strong>锁 ac。</strong>给定 <var>H=h</var>，唯一的 c 可以落在 <var>h</var> 个组内位置中的任意一个，其他组内手都抽 a，组外手都抽 b。每一种指定的组内外选择概率为 <var>2<sup>−n</sup></var>，合计 <var>h/2<sup>n</sup></var>。再对 <var>H</var> 求平均。</li></ol>
+        <div class="eq stacked"><span>Pr<sub>ab</sub>(E) = (n/2) / 2<sup>n</sup></span><span>Pr<sub>ac</sub>(E) = 𝔼[H] / 2<sup>n</sup> &gt; Pr<sub>ab</sub>(E)</span></div>
+        <p>严格性来自 <var>𝔼[H]=n/2+𝔼[(k−B)₊]&gt;n/2</var>。事件 <var>E</var> 内，全部取满档有正概率，且能严格超过门槛。因此 ac 的过线概率和期望保留分都严格更高。以上两个构造配合必要性证明，覆盖了四条常数权重的全部排序与并列情形。</p>
+        <p><strong>代回五手的动画。</strong>保四时，ab 的「四高配 c」就是「最差为 c」，占 496/1024。保三时只由自然四高路径贡献，占 80/1024。ac 两种阶段分别有 <var>𝔼[H]=129/32</var> 和 <var>103/32</var>，所以相应概率为 129/1024 和 103/1024。全高在两种锁法、两个阶段的概率均为 32/1024。</p>
+        <p class="proof-crosslink"><a href="#tie-compare">回到五手保四与五手保三的并排演示</a></p>
+      </section>
+    </article>
+
+    <article id="capped"><h3>有封顶时，怎样精确计算？</h3><p>若属性 <var>i</var> 的有效剩余容量为 <var>Cᵢ≥0</var>，以满档为单位，令 <var>Yᵢ</var> 为这条属性累计抽到的档位量。超出上限后边际加分为零。</p>
+    <div class="eq stacked"><span>fᵢ(y) = wᵢ min(y, Cᵢ) = wᵢ [y − (y − Cᵢ)₊]</span><span>S<sub>G</sub> = ∑ᵢ fᵢ(Yᵢ)</span></div>
+    <p>对可按词条相加的新件均分，计算 <var>Δᵢ=E[fᵢ(Y<sub>选中</sub>)]−E[fᵢ(Y<sub>未选中</sub>)]</var>。由于各词条标签对称，单条词条的这两种边际分布与搭档无关，选最大的两个 <var>Δᵢ</var> 即最优。已经封顶的属性有 <var>Δᵢ=0</var>。</p>
+    <p>对保留收益或过线概率，使用完整联合分布。计算器先固定 <var>H=h</var>，给组内 <var>h</var> 手与组外 <var>n−h</var> 手分别枚举「两项之一 × 四档之一」，再按 <var>H</var> 分布混合。每对词条的整数频数之和为 <var>16ⁿ</var>。最后在每个联合结果上先应用封顶，再算过线或保留收益。页面的排名使用这套精确枚举。</p></article>
+  </div></div>
+  <details class="original" id="question"><summary>研究问题</summary><div class="originalbody">
+    <ol class="proof-list">
+      <li>常数满档权重下，如何选择两项保底，使重塑后的新件平均分最高？</li>
+      <li>已有一件或多件候选圣遗物时，比较门槛如何改变最终保留分数和严格过线概率？</li>
+      <li>保留旧件带来的正部收益，什么时候可以与求期望交换顺序？</li>
+      <li>哪些权重排列和保底次数允许其他锁法严格胜过锁定最高两项？</li>
+      <li>属性有剩余有效容量时，如何精确比较六组锁法？</li>
+    </ol></div></details>
+  <div class="sources"><h3>规则来源与模型约定</h3><p>官方图解说明两条合计保底、重塑后可保留旧件。末段补足、强制时两条各半及独立四档按本页的模型假设计算。道具图为《原神》游戏美术，版权归 HoYoverse。</p><div><a href="https://www.taptap.cn/moment/682956817386439654" target="_blank" rel="noopener noreferrer">《原神》官方机制图解</a><a href="https://ohmysubstats.win/?lang=en" target="_blank" rel="noopener noreferrer">社区计算器的后置保底假设</a><a href="https://gi.yatta.moe/assets/UI/UI_ItemIcon_TrainingIteration.png" target="_blank" rel="noopener noreferrer">启圣之尘图标来源</a></div></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>提瓦特研究手记 · 启圣之尘</span><a href="#top">回到页首</a></div></footer>
+<noscript><p>开启 JavaScript 可播放动画和运行计算器。数学模型与证明可直接阅读。</p></noscript>
+<img id="dust-art" hidden alt="" src="data:image/png;base64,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">
+<script>const Reshape = (() => {
+  "use strict";
+  const unit = 10000;
+  const letters = ["a", "b", "c", "d"];
+  const pairs = [[0,1], [0,2], [0,3], [1,2], [1,3], [2,3]];
+  const pools = new Map();
+  const states = new Map();
+
+  function choose(n, r) {
+    let result = 1;
+    for (let i = 1; i <= r; i++) result = result * (n - i + 1) / i;
+    return result;
+  }
+
+  // Each coordinate uses tenths of a full roll. A base of 64 covers all five rolls.
+  function groupOutcomes(count) {
+    if (pools.has(count)) return pools.get(count);
+    let ways = new Map([[0, 1]]);
+    for (let step = 0; step < count; step++) {
+      const next = new Map();
+      for (const [encoded, mass] of ways) {
+        for (const tier of [7,8,9,10]) {
+          for (const offset of [tier * 64, tier]) {
+            const key = encoded + offset;
+            next.set(key, (next.get(key) || 0) + mass);
+          }
+        }
+      }
+      ways = next;
+    }
+    const rows = Array.from(ways, ([key, mass]) => [Math.floor(key / 64), key % 64, mass]);
+    pools.set(count, rows);
+    return rows;
+  }
+
+  function groupHitMasses(n, k) {
+    const buckets = Array(n + 1).fill(0);
+    for (let b = 0; b <= n; b++) buckets[Math.max(k, b)] += choose(n, b);
+    return buckets;
+  }
+
+  // For a=b>c>d, count label patterns before the independent tier rolls.
+  function tiedTopPatterns(n, k) {
+    const buckets = groupHitMasses(n, k);
+    const coinWays = 2 ** n;
+    return {
+      total: coinWays * coinWays,
+      allHighAB: buckets[n] * coinWays,
+      allHighAC: coinWays,
+      noD: buckets.reduce((sum, mass, h) => sum + mass * 2 ** h, 0),
+      oneCAB: buckets[n - 1] * coinWays / 2,
+      oneCAC: buckets.reduce((sum, mass, h) => sum + h * mass, 0)
+    };
+  }
+
+  function joint(n, k) {
+    const key = n + "/" + k;
+    if (states.has(key)) return states.get(key);
+    const buckets = groupHitMasses(n, k);
+    const rows = [];
+    for (let h = k; h <= n; h++) {
+      for (const [a, b, inside] of groupOutcomes(h)) {
+        for (const [c, d, outside] of groupOutcomes(n - h)) {
+          rows.push([a, b, c, d, buckets[h] * inside * outside]);
+        }
+      }
+    }
+    states.set(key, rows);
+    return rows;
+  }
+
+  // Inputs have two decimal places. Frequencies and all scored outcomes stay integer.
+  function distributions(n, k, weights, caps) {
+    const outcomes = joint(n, k);
+    const points = weights.map((weight, i) => {
+      const w = Math.round(weight * 100);
+      const limit = Number.isFinite(caps[i]) ? Math.round(caps[i] * 100) : n * 100;
+      return Array.from({length: n * 10 + 1}, (_, q) => w * Math.min(q * 10, limit));
+    });
+    return pairs.map(pair => {
+      const order = [...pair, ...[0,1,2,3].filter(i => !pair.includes(i))];
+      const [pa,pb,pc,pd] = order.map(i => points[i]);
+      const massByScore = new Map();
+      for (const [a,b,c,d,mass] of outcomes) {
+        const score = pa[a] + pb[b] + pc[c] + pd[d];
+        massByScore.set(score, (massByScore.get(score) || 0) + mass);
+      }
+      const scores = Array.from(massByScore.keys()).sort((a,b) => a-b);
+      const counts = Array(scores.length + 1).fill(0);
+      const sums = Array(scores.length + 1).fill(0);
+      for (let i = scores.length - 1; i >= 0; i--) {
+        const mass = massByScore.get(scores[i]);
+        counts[i] = counts[i+1] + mass;
+        sums[i] = sums[i+1] + mass * scores[i];
+      }
+      if (counts[0] !== 16 ** n) throw new Error("概率总和异常");
+      return { pair, name: pair.map(i => letters[i]).join(""), scores, counts, sums };
+    });
+  }
+
+  function metrics(dist, threshold) {
+    const t = Math.round(threshold * unit);
+    let lo = 0, hi = dist.scores.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (dist.scores[mid] <= t) lo = mid + 1;
+      else hi = mid;
+    }
+    const den = dist.counts[0], wins = dist.counts[lo];
+    const extra = dist.sums[lo] - t * wins;
+    const gain = extra / (den * unit);
+    return { mean: dist.sums[0] / (den * unit), probability: wins / den,
+      gain, kept: t / unit + gain, wins, extra, total: den, sum: dist.sums[0] };
+  }
+
+  function path(pair, draws, k, weights) {
+    let hits = 0, score = 0;
+    return draws.map((draw, i) => {
+      const forced = draws.length - i === k - hits;
+      const chosen = forced && !pair.includes(draw.natural) ? pair[draw.inCoin] : draw.natural;
+      const isHit = pair.includes(chosen);
+      hits += Number(isHit);
+      score += weights[chosen] * draw.tier / 10;
+      return {chosen, forced, isHit, hits, score, tier: draw.tier};
+    });
+  }
+
+  return {unit, letters, pairs, joint, tiedTopPatterns, distributions, metrics, path};
+})();
+</script>
+<script>const Sketch = (() => {
+  "use strict";
+  const P = {text:"#f0eee2",muted:"#bdd0d0",dim:"#90a9af",edge:"#405b63",well:"#10232c",
+    aqua:"#98dbca",gold:"#efd092",pale:"#ecf2e7",blue:"#a9bfdd",rose:"#d4afbb",dark:"#173439"};
+  const colors=[P.gold,P.aqua,P.blue,P.rose];
+  const names=["暴击率","暴击伤害","百分比攻击","百分比生命"];
+  const font='Inter,"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif';
+  const mono='"Cascadia Mono",Consolas,"Microsoft YaHei",monospace';
+  const TAU=Math.PI*2;
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+  const mix=(a,b,p)=>a+(b-a)*p;
+  const ease=t=>1-(1-clamp(t))**3;
+  const letters=["a","b","c","d"];
+  function words(c,s,x,y,size=14,color=P.text,align="left",weight=450,family=font){
+    c.font=weight+" "+size+"px "+family;c.textAlign=align;c.textBaseline="middle";c.fillStyle=color;c.fillText(s,x,y);
+  }
+  function line(c,x1,y1,x2,y2,color,width=1,dash=[]){
+    c.save();c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.restore();
+  }
+  function rect(c,x,y,w,h,r,fill,stroke){
+    c.beginPath();c.roundRect(x,y,Math.max(0,w),Math.max(0,h),Math.max(0,Math.min(r,w/2,h/2)));
+    if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=1;c.stroke();}
+  }
+  function circle(c,x,y,r,fill,stroke,width=1){
+    c.beginPath();c.arc(x,y,r,0,TAU);if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke();}
+  }
+  function jewel(c,x,y,r,fill,stroke){
+    c.beginPath();c.moveTo(x,y-r);c.lineTo(x+r,y);c.lineTo(x,y+r);c.lineTo(x-r,y);c.closePath();
+    if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.lineWidth=1.4;c.strokeStyle=stroke;c.stroke();}
+  }
+  function star(c,x,y,r,color){
+    c.beginPath();for(let i=0;i<8;i++){const a=-Math.PI/2+i*Math.PI/4,q=i%2?r*.24:r;
+      if(i)c.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q);else c.moveTo(x+Math.cos(a)*q,y+Math.sin(a)*q);}
+    c.closePath();c.fillStyle=color;c.fill();
+  }
+  function mount(id,draw,loop=()=>false){
+    const canvas=document.getElementById(id),c=canvas.getContext("2d");
+    let w=0,h=0,dpr=1,start=0,duration=0,handle=0,visible=false;
+    function paint(now){
+      handle=0;if(!visible||document.hidden||!w||!h)return;
+      const p=duration?clamp((now-start)/duration):1;
+      c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);c.save();
+      draw(c,w,h,ease(p),now);c.restore();
+      if((p<1&&!reduced.matches)||loop())handle=requestAnimationFrame(paint);
+    }
+    function schedule(){if(!handle&&visible&&!document.hidden)handle=requestAnimationFrame(paint);}
+    function resize(){const box=canvas.getBoundingClientRect();w=box.width;h=box.height;
+      dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);schedule();}
+    new ResizeObserver(resize).observe(canvas);
+    new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)schedule();}).observe(canvas);
+    document.addEventListener("visibilitychange",schedule);reduced.addEventListener("change",schedule);
+    return {update(ms=0){start=performance.now();duration=reduced.matches?0:ms;schedule();}};
+  }
+  function hero(c,w,h,clock,art){
+    const cx=w*.50,cy=h*.50,R=Math.min(w*.31,h*.365),phase=clock*.00025;
+    const glow=c.createRadialGradient(cx,cy,0,cx,cy,R*1.4);
+    glow.addColorStop(0,"rgba(90,155,141,.26)");glow.addColorStop(.55,"rgba(63,122,116,.12)");glow.addColorStop(1,"rgba(42,81,85,0)");
+    c.fillStyle=glow;c.fillRect(0,0,w,h);
+    for(let i=0;i<55;i++){const x=((i*131+49)%577)/577*w,y=((i*i*27+i*97+11)%521)/521*h;
+      c.globalAlpha=.32+.24*Math.sin(i+phase);if(i%11===0)star(c,x,y,3,P.gold);else circle(c,x,y,i%4===0?1:.65,P.muted);}
+    c.globalAlpha=1;
+    [1.18,1.09,.89,.74].forEach((q,i)=>circle(c,cx,cy,R*q,null,i===1?"#718377":"#38575b",i===1?1.1:.7));
+    for(let i=0;i<72;i++){const a=(i/72)*TAU,ma=i%6===0,len=ma ? .052 : .023;
+      line(c,cx+Math.cos(a)*R*1.10,cy+Math.sin(a)*R*1.10,cx+Math.cos(a)*R*(1.10+len),cy+Math.sin(a)*R*(1.10+len),ma?"#a6a27c":"#526b6b",ma?1.2:.7);}
+    c.save();c.translate(cx,cy);c.rotate(-.38);c.beginPath();c.ellipse(0,0,R*1.42,R*.57,0,0,TAU);
+    c.strokeStyle="#62837b";c.lineWidth=1;c.stroke();c.restore();
+    const anchor=[-2.55,-.61,.61,2.55],scale=w<370 ? .92 : 1;
+    anchor.forEach((a,i)=>{const x=cx+Math.cos(a)*R*1.10,y=cy+Math.sin(a)*R*1.10,d=i===0||i===3?-1:1;
+      line(c,x,y,x+d*11,y-5,colors[i],1);jewel(c,x,y,3.4,colors[i]);
+      const compact=(d<0?x-5:w-x-5)<82;
+      const align=compact?(d<0?"left":"right"):(d<0?"right":"left");
+      const lx=compact?(d<0?3:w-3):x+d*14,ly=compact?y+(i<2?-22:21):y-10;
+      words(c,letters[i]+" · "+names[i],lx,ly,Math.max(11,13*scale),colors[i],align,500);
+    });
+    const a=phase-1.2,xx=cx+Math.cos(a)*R*.89,yy=cy+Math.sin(a)*R*.89;
+    star(c,xx,yy,5.3,P.gold);circle(c,xx,yy,8,null,"#d8bf7340");
+    if(art.complete&&art.naturalWidth){const side=R*1.5,dy=Math.sin(phase*1.5)*2.4;
+      c.save();c.shadowBlur=18;c.shadowColor="rgba(219,199,145,.20)";c.drawImage(art,cx-side/2,cy-side/2+dy,side,side);c.restore();}
+  }
+  function wheel(c,w,h,angle){
+    const cx=w*.25,cy=h*.50,r=Math.min(62,h*.40,w*.186);
+    for(let i=0;i<4;i++){
+      const mid=-Math.PI/2+i*Math.PI/2;
+      c.beginPath();c.moveTo(cx,cy);c.arc(cx,cy,r,mid-Math.PI/4+.025,mid+Math.PI/4-.025);c.closePath();
+      c.fillStyle=colors[i]+"30";c.fill();c.strokeStyle=colors[i]+"bb";c.lineWidth=1;c.stroke();
+      words(c,letters[i],cx+Math.cos(mid)*r*.69,cy+Math.sin(mid)*r*.69,17,colors[i],"center",650,mono);
+    }
+    const a=angle-Math.PI/2;
+    line(c,cx,cy,cx+Math.cos(a)*r*.89,cy+Math.sin(a)*r*.89,P.pale,2.6);circle(c,cx,cy,5,P.gold,P.well);
+    const x=w*.51,yr=h/2-44;
+    names.forEach((s,i)=>{const y=yr+i*29;circle(c,x,y,3.2,colors[i]);words(c,s,x+10,y,14,P.muted);
+      words(c,"25%",w-5,y,14,colors[i],"right",500,mono);});
+  }
+  function tiers(c,w,h,current,prev,p){
+    const left=9,base=h-28,slot=(w-left*2)/4,bw=Math.min(63,slot*.56);
+    line(c,left,base,w-left,base,P.edge);
+    for(let i=0;i<4;i++){const x=left+slot*(i+.5),height=(h-65)*(i+7)/10;
+      const mark=(current===i?p:0)+(prev===i&&prev!==current?1-p:0);
+      const grad=c.createLinearGradient(0,base-height,0,base);grad.addColorStop(0,mark>.25?P.gold:"#75a9a0");grad.addColorStop(1,mark>.25?"#887448":"#375d60");
+      rect(c,x-bw/2,base-height,bw,height,3,grad);
+      if(mark>.02){c.globalAlpha=mark;jewel(c,x,base-height-11,3.8,P.gold);c.globalAlpha=1;}
+      words(c,((i+7)/10).toFixed(1)+" 倍",x,base+16,13,i===current?P.gold:P.muted,"center",500);
+    }
+  }
+  function quota(c,w,h,data,p){
+    const left=w<350?87:105,end=w-26,step=(end-left)/data.n,bw=Math.min(38,step*.76);
+    const rows=[["剩余手数",data.remaining,data.fromRemaining,P.aqua],["还欠命中",data.need,data.fromNeed,P.gold]];
+    rows.forEach(([label,value,from,color],j)=>{const y=h*(j ? .70 : .30);
+      words(c,label,0,y,14,P.muted);for(let i=0;i<data.n;i++){const x=left+step*i;
+        rect(c,x,y-6,bw,12,3,"#30454d");const amount=clamp(mix(from,value,p)-i);
+        if(amount>0)rect(c,x,y-6,bw*amount,12,3,color);}
+      words(c,String(value),w-1,y,16,color,"right",650,mono);});
+  }
+  function cap(c,w,h,capacity,raw){
+    const left=8,right=w-9,span=Math.max(2.8,capacity+.35,raw+.3),len=right-left;
+    const toX=v=>left+len*v/span, y=h*.54,cut=toX(capacity);
+    rect(c,left,y-9,len,18,5,"#304650");
+    if(Math.min(raw,capacity)>0)rect(c,left,y-9,toX(Math.min(raw,capacity))-left,18,4,P.aqua);
+    if(raw>capacity){const bw=toX(raw)-cut;rect(c,cut,y-9,bw,18,2,"#997c4e");
+      c.save();c.beginPath();c.rect(cut,y-9,bw,18);c.clip();for(let x=cut-14;x<cut+bw;x+=9)line(c,x,y+10,x+13,y-11,"#ead398",1);c.restore();}
+    line(c,cut,y-18,cut,y+15,P.gold,1.5);words(c,"计分上限",clamp(cut,30,w-32),y-29,13,P.gold,"center");
+    words(c,"已计入 "+Math.min(raw,capacity).toFixed(1)+" 档",left,y+30,13,P.aqua);
+    words(c,"溢出 "+Math.max(raw-capacity,0).toFixed(1)+" 档",right,y+30,13,P.gold,"right");
+  }
+  function duel(c,w,h,draws,paths,step,p){
+    const pad=w<500?14:27,inner=w-pad*2,slot=inner/5,xs=draws.map((_,i)=>pad+slot*(i+.5));
+    const header=52,section=(h-header)/2;
+    words(c,"原抽路径",pad,12,12,P.dim);
+    draws.forEach((r,i)=>words(c,letters[r.natural]+" ×"+(r.tier/10).toFixed(1),xs[i],34,w<400?12:14,P.muted,"center",500,mono));
+    line(c,pad,header-1,w-pad,header-1,P.edge);
+    paths.forEach((path,j)=>{
+      const top=header+j*section,mid=top+section*.54,sc=step?path[step-1].score:0;
+      words(c,j===0?"锁 a、b":"锁 a、c",pad,top+18,w<430?15:17,j===0?P.aqua:P.gold,"left",650);
+      const hits=step?path[step-1].hits:0;
+      words(c,"组内 "+hits+" 次  ·  "+Number(sc.toFixed(1))+" 分",w-pad,top+18,14,P.text,"right",550);
+      line(c,xs[0],mid,xs[4],mid,P.edge,1.5);
+      path.forEach((roll,i)=>{const done=i<step,latest=i===step-1, y=mid-(latest?(1-p)*10:0),r=w<440?14:17,col=roll.forced?P.gold:P.aqua;
+        if(done){
+          if(roll.forced)jewel(c,xs[i],y,r*1.18,"#453e2e",col);else circle(c,xs[i],y,r,"#21413f",col,1.2);
+          words(c,letters[roll.chosen],xs[i],y,17,col,"center",650,mono);
+          words(c,(roll.forced?"保底":"普通")+" "+(roll.tier/10).toFixed(1),xs[i],mid+r+17,w<380?11:12,col,"center");
+        }else{circle(c,xs[i],mid,r,P.well,P.edge);words(c,String(i+1),xs[i],mid,13,P.dim,"center",450,mono);}
+      });
+      if(!j)line(c,pad,top+section-1,w-pad,top+section-1,P.edge);
+    });
+  }
+  function keep(c,w,h,T,score,p){
+    const xs=[w*.16,w*.50,w*.84],cy=h*.51,cw=Math.min(w*.245,95),ch=68;
+    function card(x,y,v,col,label){rect(c,x-cw/2,y-ch/2,cw,ch,6,"#1a333e",col);
+      words(c,label,x,y-13,13,P.muted,"center");words(c,String(v)+" 分",x,y+12,w<350?18:21,col,"center",650);}
+    line(c,xs[0],cy,xs[2],cy,P.edge,1,[3,4]);card(xs[0],cy,T,P.aqua,"桌上");card(xs[1],cy,score,P.blue,"新件");
+    card(xs[2],cy,Math.max(T,score),P.gold,"留下");
+    if(p<.99){const x=mix(score>T?xs[1]:xs[0],xs[2],p),y=cy-ch*.61-Math.sin(Math.PI*p)*15;
+      jewel(c,x,y,5,P.gold);}
+    words(c,score>T?"新件替换旧件":"保留桌上的牌",w*.5,cy+ch*.5+23,14,P.gold,"center",550);
+  }
+  function order(c,w,h,phase,p){
+    const xx=[w*.15,w*.52,w*.86],box=Math.min(w*.23,93),hh=33;
+    [["先逐次选高，再平均","5 / 11","8 / 11","9.5 分"],["先求平均，再选高","5 / 11","8","8 分"]].forEach((row,j)=>{
+      const top=j*h*.5,y=top+h*.30,color=j===0?P.gold:P.aqua;words(c,row[0],2,top+15,14,color,"left",600);
+      line(c,xx[0],y,xx[2],y,P.edge,1.5);
+      for(let i=0;i<3;i++){const ready=i<=phase,active=phase===i;
+        rect(c,xx[i]-box/2,y-hh/2,box,hh,4,ready?"#233e47":P.well,ready?color:P.edge);
+        words(c,ready?row[i+1]:"…",xx[i],y,15,ready?P.text:P.dim,"center",550,mono);
+        if(active&&i>0&&p<1)circle(c,mix(xx[i-1]+box/2,xx[i]-box/2,p),y,3,color);}
+    });
+  }
+  function rank(c,w,h,rows,old,goal,p){
+    const left=w<420?52:77,right=w-(w<420?95:134),top=12,slot=(h-top-8)/6;
+    rows.forEach((row,i)=>{const y=top+slot*(i+.5),len=Math.max(0,right-left),frac=mix(old[i]??row.fraction,row.fraction,p);
+      words(c,row.name,left-11,y,17,row.best?P.gold:P.text,"right",row.best?700:500,mono);
+      rect(c,left,y-5,len,10,4,"#2a444d");if(frac>0)rect(c,left,y-5,len*clamp(frac),10,4,row.best?P.gold:"#77b4aa");
+      const txt=goal==="probability"?(row.value*100).toFixed(3)+"%":row.value.toFixed(5);
+      words(c,txt,w-(w<420?12:26),y,14,row.best?P.gold:P.muted,"right",row.best?650:500,mono);
+    });
+  }
+  function curve(c,w,h,rows,T){
+    const l=49,r=w-14,top=22,b=h-40;
+    const X=x=>l+(r-l)*x/20,Y=y=>b-(b-top)*(y+.2)/.265;
+    words(c,"期望保留分差（分）",l,10,12,"#4d605d");
+    [-.2,-.1,0,.05].forEach(v=>{line(c,l,Y(v),r,Y(v),v===0?"#7c9287":"#d9e0d7",v===0?1.25:1);
+      words(c,v===0?"0":v.toFixed(2),l-6,Y(v),12,"#53635c","right",450,mono);});
+    (w<440?[0,5,10,15,20]:[0,4,8,12,16,20]).forEach(v=>{line(c,X(v),b,X(v),b+4,"#84968b");words(c,String(v),X(v),b+14,12,"#53635c","center",450,mono);});
+    words(c,"桌上门槛（分）",(l+r)/2,h-5,12,"#4d605d","center");
+    c.beginPath();rows.forEach(([x,y],i)=>i?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y)));
+    c.lineWidth=2.6;c.strokeStyle="#276f65";c.lineJoin="round";c.stroke();
+    const index=clamp(Math.round(T*10),0,rows.length-1),delta=rows[index][1];
+    line(c,X(T),top+4,X(T),b,"#977039",1,[4,4]);circle(c,X(T),Y(delta),4.5,"#ba8645","#393a31",1);
+  }
+  function tieComparison(c,w,h,panel,stage,p){
+    const pad = w < 230 ? 7 : 16;
+    const right = w - pad, span = right - pad, small = w < 230;
+    const rowY = [h * .32, h * .70];
+    const labelSize = small ? 12 : 14;
+    const headings = ["锁 ab 的补救结果", "对齐最差一手", "四高配 c 的机会", "平均能带走几分"];
+    words(c,headings[stage],pad,16,labelSize,P.muted,"left",550);
+
+    if (stage <= 1) {
+      const gap = span / 5, rad = Math.min(gap * .39,17);
+      const rows = stage === 0 ? panel.rescued : panel.sameMinimum;
+      rows.forEach(({label,values},row) => {
+        const y = rowY[row], chipY = y + 14;
+        words(c,label,pad,y-15,labelSize,P.muted);
+        words(c,values.reduce((sum,v)=>sum+v,0)+" 分",right,y-15,labelSize,P.text,"right",600);
+        line(c,pad+gap/2,chipY,right-gap/2,chipY,P.edge);
+        values.forEach((v,i) => {
+          const x = pad + (i+.5)*gap;
+          const arrival = clamp(p * 1.65 - i * .12);
+          const posY = chipY - (1-arrival)*10;
+          const col = v===3 ? P.gold : v===2 ? P.aqua : P.rose;
+          c.save(); c.globalAlpha = .3 + .7 * arrival;
+          if (v===3) jewel(c,x,posY,rad*1.08,"#413c2f",col);
+          else circle(c,x,posY,rad,"#233b43",col,1.3);
+          words(c,v===3?"高":v===2?"c":"d",x,posY,labelSize,col,"center",600);
+          c.restore();
+          if(stage===1 && i===4)line(c,x-rad,posY+rad+4,x+rad,posY+rad+4,P.aqua,2);
+          if(stage===1 && row===1 && i===3 && rows[0].values[i]!==v && p<1)circle(c,x,posY,rad+3+p*3,null,P.gold,1.5);
+        });
+      });
+      if(stage===1 && panel.k===4 && rows[0].values[3]!==rows[1].values[3] && p>0 && p<1){
+        const x=pad+3.5*gap, y=mix(rowY[0],rowY[1],p)+14;
+        circle(c,x,y,rad*.69,"#526357",P.gold);
+        words(c,p<.55?"c":"高",x,y,labelSize-1,P.pale,"center",600);
+      }
+      return;
+    }
+
+    const labelY = [h*.27,h*.55];
+    const counts = [panel.patterns.oneCAB,panel.patterns.oneCAC];
+    const labels = ["ab","ac"];
+    labels.forEach((label,i) => {
+      const y = labelY[i], color = i===0 ? P.aqua : P.gold;
+      let fraction, number;
+      if(stage===2){
+        fraction = counts[i] / (panel.patterns.total / 2);
+        number = counts[i]+"/"+panel.patterns.total;
+      }else{
+        fraction = mix(panel.previousFractions[i],panel.fractions[i],p);
+        number = panel.metrics[i].kept.toFixed(6);
+      }
+      words(c,label,pad,y,labelSize,color,"left",650,mono);
+      words(c,number,right,y,labelSize,P.text,"right",550,mono);
+      rect(c,pad,y+11,span,8,4,"#304952");
+      if(stage===2){
+        const ordinary=panel.ordinaryOneC/(panel.patterns.total/2), baseWidth=span*ordinary;
+        rect(c,pad,y+11,baseWidth*clamp(2*p),8,4,"#9badb1");
+        const extraWidth=span*(fraction-ordinary)*clamp(2*p-1);
+        if(extraWidth>0) rect(c,pad+baseWidth,y+11,extraWidth,8,3,color);
+      }else if(fraction>0) rect(c,pad,y+11,span*clamp(fraction),8,4,color);
+    });
+    if(stage===2){
+      words(c,"五手全高",pad,h-31,labelSize,P.muted);
+      words(c,"两组 "+panel.patterns.allHighAB+"/"+panel.patterns.total,small?pad:right,small?h-13:h-31,labelSize,P.text,small?"left":"right");
+    }else{
+      const diff = panel.metrics[1].extra-panel.metrics[0].extra;
+      const winner = diff>0 ? "ac 领先" : diff<0 ? "ab 领先" : "两组打平";
+      words(c,winner,pad,h-22,small?14:17,diff>0?P.gold:diff<0?P.aqua:P.text,"left",650);
+    }
+  }
+  return {mount,hero,wheel,tiers,quota,cap,duel,keep,order,rank,curve,tieComparison,reduced,TAU,names};
+})();
+</script>
+<script>(() => {
+  "use strict";
+  const $=id=>document.getElementById(id);
+  const on=(id,event,fn)=>$(id).addEventListener(event,fn);
+  const out=(id,value)=>{$(id).textContent=value;};
+  const dec=(x,n=5)=>x.toLocaleString("zh-CN",{minimumFractionDigits:n,maximumFractionDigits:n,useGrouping:false});
+  const brief=x=>Number(x.toFixed(2)).toString();
+  const sample=n=>Math.floor(Math.random()*n);
+  const {letters,distributions,metrics,path}=Reshape;
+  const artwork=$("dust-art");
+  let skyOn=!Sketch.reduced.matches,skyElapsed=0,skyStart=performance.now();
+  const sky=Sketch.mount("hero-canvas",(c,w,h,p,t)=>Sketch.hero(c,w,h,skyElapsed+(skyOn?t-skyStart:0),artwork),()=>skyOn);
+  function skyButton(){out("sky-pause",skyOn?"暂停星盘":"启动星盘");$("sky-pause").setAttribute("aria-pressed",String(!skyOn));}
+  on("sky-pause","click",()=>{const now=performance.now();if(skyOn)skyElapsed+=now-skyStart;else skyStart=now;skyOn=!skyOn;skyButton();sky.update();});
+  artwork.addEventListener("load",()=>sky.update());skyButton();
+  Sketch.reduced.addEventListener("change",()=>{if(Sketch.reduced.matches&&skyOn){skyElapsed+=performance.now()-skyStart;skyOn=false;skyButton();sky.update();}});
+
+  let wheelFrom=0,wheelTo=0;
+  const wheel=Sketch.mount("wheel-canvas",(c,w,h,p)=>Sketch.wheel(c,w,h,wheelFrom+(wheelTo-wheelFrom)*p));
+  on("spin-stat","click",()=>{const i=sample(4);wheelFrom=wheelTo;wheelTo=(Math.ceil(wheelFrom/Sketch.TAU)+1+i/4)*Sketch.TAU;
+    out("stat-out","抽中 "+letters[i]+" · "+Sketch.names[i]);$("wheel-canvas").setAttribute("aria-label",$("stat-out").textContent);wheel.update(680);});
+  let tier=2,prevTier=2;
+  const tierView=Sketch.mount("tier-canvas",(c,w,h,p)=>Sketch.tiers(c,w,h,tier,prevTier,p));
+  on("spin-tier","click",()=>{prevTier=tier;tier=sample(4);const q=(7+tier)/10;
+    out("tier-out",Math.round(q*100)+"% 档 · 暴伤约 +"+(q*7.77).toFixed(2)+"%");$("tier-canvas").setAttribute("aria-label",$("tier-out").textContent);tierView.update(540);});
+
+  const q={n:5,k:2,remaining:5,need:2,fromRemaining:5,fromNeed:2,hits:0};
+  const quotaView=Sketch.mount("quota-canvas",(c,w,h,p)=>Sketch.quota(c,w,h,q,p));
+  function showQuota(prefix=""){
+    const next=q.remaining===0?"已走完，最终组内命中 "+q.hits+" 次。":
+      q.remaining===q.need?"剩下 "+q.remaining+" 手，刚好还欠 "+q.need+" 次。下一手必须进组内。":
+      q.need===0?"保底已满足，剩下 "+q.remaining+" 手都正常抽。":"还剩 "+q.remaining+" 手，欠 "+q.need+" 次，最多还能歪 "+(q.remaining-q.need)+" 次。";
+    out("quota-out",prefix+next);$("quota-canvas").setAttribute("aria-label",next);
+    $("quota-miss").disabled=$("quota-hit").disabled=q.remaining===0;quotaView.update(390);
+  }
+  function resetQuota(){q.n=Number($("quota-n").value);q.k=Number($("quota-k").value);
+    q.remaining=q.fromRemaining=q.n;q.need=q.fromNeed=q.k;q.hits=0;showQuota();}
+  function advanceQuota(attemptHit){if(!q.remaining)return;const forced=q.remaining===q.need,hit=attemptHit||forced;
+    q.fromRemaining=q.remaining;q.fromNeed=q.need;q.remaining--;q.hits+=Number(hit);q.need=Math.max(0,q.k-q.hits);
+    showQuota(forced?"本手触发保底，落到组内。":hit?"本手自然命中。":"本手落在组外。");}
+  on("quota-miss","click",()=>advanceQuota(false));on("quota-hit","click",()=>advanceQuota(true));on("quota-reset","click",resetQuota);
+  on("quota-n","change",resetQuota);on("quota-k","change",resetQuota);resetQuota();
+  let raw=7,rawFrom=7,cap=1;
+  const capView=Sketch.mount("cap-canvas",(c,w,h,p)=>Sketch.cap(c,w,h,cap,(rawFrom+(raw-rawFrom)*p)/10));
+  function showCap(ms){out("cap-room-label",cap.toFixed(1)+" 档");
+    const used=Math.min(raw/10,cap),overflow=Math.max(0,raw/10-cap);
+    out("cap-out","共抽到 "+(raw/10).toFixed(1)+" 档，计入 "+used.toFixed(1)+" 档，溢出 "+overflow.toFixed(1)+" 档。");
+    $("cap-canvas").setAttribute("aria-label",$("cap-out").textContent);capView.update(ms);}
+  on("cap-room","input",()=>{cap=Number($("cap-room").value);rawFrom=raw;showCap(0);});
+  on("cap-add","click",()=>{rawFrom=raw;raw+=7;showCap(480);});
+  on("cap-reset","click",()=>{rawFrom=raw;raw=0;showCap(300);});showCap(0);
+
+  const weights=[4,1,0,0],free=[Infinity,Infinity,Infinity,Infinity];
+  function ticketSet(mode){
+    if(mode==="show")return Array.from({length:5},()=>({natural:1,inCoin:0,tier:10}));
+    if(mode==="mixed")return [[2,7],[3,8],[1,9],[3,10],[0,8]].map(([natural,tier],i)=>({natural,tier,inCoin:i%2}));
+    return Array.from({length:5},()=>({natural:sample(4),inCoin:sample(2),tier:7+sample(4)}));
+  }
+  let tickets=ticketSet("show"),paths=[[0,1],[0,2]].map(g=>path(g,tickets,2,weights)),step=3,duelTimer=0;
+  const duel=Sketch.mount("duel-canvas",(c,w,h,p)=>Sketch.duel(c,w,h,tickets,paths,step,p));
+  function stopDuel(){clearInterval(duelTimer);duelTimer=0;out("duel-play","播放");}
+  function drawDuel(animate=false){
+    out("duel-step","第 "+step+" / 5 手");$("duel-back").disabled=step===0;$("duel-next").disabled=step===5;
+    $("duel-random").hidden=$("duel-mode").value!=="random";
+    let msg;
+    if(!step)msg="同一串原抽已经排好。先看每条锁法的组内命中数。";
+    else if($("duel-mode").value==="show"){
+      msg=["","同一手 b 都值 1 分。上排用掉一次组内命中，下排的保底仍在。","上排已凑够两次；下排落到两次 b，仍能再歪一次。",
+        "下排前三手都给了 b，得到 3 分。还剩两手，刚好还欠两次组内命中。","第四手原抽仍是 b。下排触发保底，这条示例路径抽中 a，累计 7 分。",
+        "上排五次 b 共 5 分；下排三次 b 加两次满档 a 共 11 分。桌上已有 8 分时，分别带走 8 分和 11 分。"][step];
+    }else{
+      const r=tickets[step-1],describe=(s)=> (s.forced?"强制组内":"普通抽取")+"得 "+letters[s.chosen]+"，累计 "+brief(s.score)+" 分";
+      msg="原抽 "+letters[r.natural]+"，档位 "+(r.tier/10).toFixed(1)+"。锁 ab "+describe(paths[0][step-1])+"；锁 ac "+describe(paths[1][step-1])+"。";
+    }
+    out("duel-out",msg);$("duel-canvas").setAttribute("aria-label","第 "+step+" 手。"+msg);duel.update(animate?440:0);
+    if(step===5)stopDuel();
+  }
+  function selectTickets(){stopDuel();tickets=ticketSet($("duel-mode").value);paths=[[0,1],[0,2]].map(g=>path(g,tickets,2,weights));step=0;drawDuel();}
+  function playDuel(restart=false){stopDuel();if(restart||step===5)step=0;drawDuel();out("duel-play","暂停");
+    duelTimer=setInterval(()=>{if(step<5)step++;drawDuel(true);},1150);}
+  on("duel-play","click",()=>duelTimer?stopDuel():playDuel());on("duel-back","click",()=>{stopDuel();step=Math.max(0,step-1);drawDuel();});
+  on("duel-next","click",()=>{stopDuel();step=Math.min(5,step+1);drawDuel(true);});on("duel-restart","click",()=>{stopDuel();step=0;drawDuel();});
+  on("duel-mode","change",selectTickets);on("duel-random","click",selectTickets);
+  on("start-duel","click",()=>{$("duel-mode").value="show";selectTickets();playDuel(true);});drawDuel();
+
+  let keepT=8,newScore=7;
+  const keep=Sketch.mount("keep-canvas",(c,w,h,p)=>Sketch.keep(c,w,h,keepT,newScore,p));
+  function updateKeep(ms){const chosen=Math.max(keepT,newScore);out("keep-out","桌上 "+keepT+" 分，新件 "+newScore+" 分。带走 "+chosen+" 分，多得 "+(chosen-keepT)+" 分。");
+    $("keep-canvas").setAttribute("aria-label",$("keep-out").textContent);document.querySelectorAll("#keep-choices button").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.score)===newScore)));keep.update(ms);}
+  $("keep-choices").addEventListener("click",e=>{const b=e.target.closest("[data-score]");if(b){newScore=Number(b.dataset.score);updateKeep(700);}});
+  on("keep-bar","change",()=>{keepT=Number($("keep-bar").value);updateKeep(500);});updateKeep(0);
+  let phase=0,orderTimer=0;
+  const order=Sketch.mount("order-canvas",(c,w,h,p)=>Sketch.order(c,w,h,phase,p));
+  function stopOrder(){clearInterval(orderTimer);orderTimer=0;out("order-play","播放两条算式");}
+  function advanceOrder(ms){out("order-out",["起点相同，两张新牌分别是 5 分和 11 分，各占一半。","上排先把 5 分换回旧件 8 分；下排先把 5 与 11 平均为 8。","上排平均带走 9.5 分，下排算出 8 分。保留旧件的选择在这个例子里值 1.5 分。"][phase]);order.update(ms);if(phase===2)stopOrder();}
+  on("order-play","click",()=>{if(orderTimer){stopOrder();return;}phase=0;advanceOrder(0);out("order-play","暂停");
+    orderTimer=setInterval(()=>{phase++;advanceOrder(540);},1150);});
+  on("order-next","click",()=>{stopOrder();phase=(phase+1)%3;advanceOrder(450);});advanceOrder(0);
+
+  const fixed=distributions(5,2,weights,free);
+  let current=fixed,T=8,goal="kept",bars=[],oldBars=[],maxScore=20;
+  const rank=Sketch.mount("rank-canvas",(c,w,h,p)=>Sketch.rank(c,w,h,bars,oldBars,goal,p));
+  const rowsDiv=$("weight-rows");
+  letters.forEach((l,i)=>{
+    const row=document.createElement("tr"),th=document.createElement("th");th.scope="row";th.textContent=l;row.append(th);
+    ["w","c"].forEach(kind=>{const td=document.createElement("td"),input=document.createElement("input");
+      input.type="number";input.min="0";input.max=kind==="w"?"9999.99":"99999";input.step=".01";input.id="lab-"+kind+i;
+      input.setAttribute("aria-label","词条 "+l+(kind==="w"?" 的满档分值":" 的剩余有效容量"));if(kind==="w")input.value=String(weights[i]);else input.placeholder="不限";
+      td.append(input);row.append(td);});rowsDiv.append(row);
+  });
+  function tableRow(names,stats){return "<tr><th scope='row'>"+names+"</th>"+stats.map(v=>"<td>"+v+"</td>").join("")+"</tr>";}
+  function updateLab(ms=450){
+    const metricRows=current.map(d=>metrics(d,T)),key={mean:"sum",probability:"wins",kept:"extra"}[goal];
+    const best=Math.max(...metricRows.map(r=>r[key]));
+    const next=metricRows.map((r,i)=>({name:current[i].name,value:r[goal],best:r[key]===best,fraction:best?r[key]/best:0}));
+    oldBars=bars.map(r=>r.fraction);bars=next;
+    const winners=next.filter(r=>r.best),value=winners[0].value;
+    out("lab-best",winners.length===6?"六组并列":winners.map(r=>r.name).join(" / "));
+    out("lab-best-value",goal==="probability"?dec(value*100,3)+"%":dec(value)+" 分");
+    const note={kept:"条长表示超出桌上分数的平均增益，右侧是最终期望保留分。",mean:"条长与右侧数字都表示重塑后新件的平均分。",probability:"条长与右侧数字都表示严格超过桌上分数的概率，打平算作保留原件。"}[goal];
+    out("lab-note",note);$("rank-canvas").setAttribute("aria-label",note+"最优为"+$("lab-best").textContent+"，"+$("lab-best-value").textContent+"。完整值见下方数据表。");
+    $("lab-table").innerHTML=metricRows.map((r,i)=>tableRow(current[i].name,[dec(r.mean),dec(r.probability*100,4)+"%",dec(r.kept)])).join("");
+    document.querySelectorAll("[data-goal]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.goal===goal)));rank.update(ms);
+  }
+  function syncThreshold(){const slider=$("lab-bar");slider.max=String(Math.max(1,Math.ceil(maxScore),T));slider.value=String(T);$("lab-bar-num").value=String(T);}
+  function describeCriterion(n,k,ws,caps){
+    if (ws.some((weight,i) => weight>0 && caps[i]<n)) {
+      return "有词条可能封顶。当前门槛的六组排名已按封顶后的联合分布计算。";
+    }
+    const order = [0,1,2,3].sort((a,b) => ws[b]-ws[a]);
+    const top = order.slice(0,2).sort((a,b)=>a-b).map(i=>letters[i]).join("");
+    const slack = n-k, tied = ws[order[0]]===ws[order[1]];
+    if (new Set(ws).size<=2) return "至多两种满档分值，"+top+" 对每个门槛都最优。";
+    if (!slack) return "所有手数都保底，"+top+" 对每个门槛都最优。";
+    if (tied && slack===1) return "最高两项并列且只能歪一手，"+top+" 对每个门槛都最优。";
+    return (tied?"最高两项并列，":"最高分独占，")+"可以歪 "+slack+" 手。有可达的旧分能让其他锁法严格胜过 "+top+"。";
+  }
+  function applySettings(){
+    const n=Number($("lab-n").value),k=Number($("lab-k").value),ws=[],caps=[];
+    for(let i=0;i<4;i++){const wf=$("lab-w"+i),cf=$("lab-c"+i);
+      if(wf.value===""||!wf.validity.valid||!cf.validity.valid){out("lab-invalid","请填写非负数，最多两位小数。满档分值上限为 9999.99。");return;}
+      ws.push(wf.valueAsNumber);caps.push(cf.value===""?Infinity:cf.valueAsNumber);
+    }
+    out("lab-invalid","");out("lab-criterion",describeCriterion(n,k,ws,caps));current=distributions(n,k,ws,caps);
+    maxScore=Math.max(...current.map(d=>d.scores.at(-1)/Reshape.unit));syncThreshold();updateLab();
+  }
+  rowsDiv.addEventListener("input",applySettings);on("lab-n","change",applySettings);on("lab-k","change",applySettings);
+  on("lab-bar","input",()=>{T=Number($("lab-bar").value);$("lab-bar-num").value=String(T);updateLab(70);});
+  on("lab-bar-num","input",()=>{const el=$("lab-bar-num");if(el.value!==""&&el.validity.valid){T=el.valueAsNumber;syncThreshold();updateLab(110);}});
+  on("lab-bar-num","blur",syncThreshold);
+  document.querySelectorAll("[data-goal]").forEach(b=>b.addEventListener("click",()=>{goal=b.dataset.goal;updateLab();}));
+  on("lab-reset","click",()=>{$("lab-n").value="5";$("lab-k").value="2";weights.forEach((val,i)=>{$("lab-w"+i).value=String(val);$("lab-c"+i).value="";});
+    T=8;goal="kept";applySettings();});out("lab-criterion",describeCriterion(5,2,weights,free));syncThreshold();updateLab(0);
+
+  const tieWeights=[3,3,2,1];
+  const ordinaryOneC=Reshape.tiedTopPatterns(5,0).oneCAB;
+  let tieStage=0, tieThreshold=13, minimum=2, tieTimer=0;
+  const tiePanels=[4,3].map((k,i)=>{
+    const column=i===0?"one":"two";
+    const bestOutside=[...Array(k).fill(3),...Array(5-k).fill(2)];
+    const oneD=bestOutside.slice();oneD[4]=1;
+    return {k,column,ordinaryOneC,patterns:Reshape.tiedTopPatterns(5,k),
+      distributions:distributions(5,k,tieWeights,free).slice(0,2),
+      rescued:[{label:"组外全 c",values:bestOutside},{label:"末手换 d",values:oneD}],
+      sameMinimum:[],metrics:[],fractions:[0,0],previousFractions:[0,0]};
+  });
+  for(const panel of tiePanels){
+    panel.canvas=$("tie-"+panel.column+"-canvas");
+    panel.view=Sketch.mount(panel.canvas.id,(c,w,h,p)=>Sketch.tieComparison(c,w,h,panel,tieStage,p));
+  }
+  function setMinimum(){
+    const allHigh=Array(5).fill(3);
+    const threeHigh=minimum===3?allHigh:[3,3,3,2,minimum];
+    const fourHigh=minimum===3?allHigh:[3,3,3,3,minimum];
+    for(const panel of tiePanels){
+      panel.sameMinimum=[
+        {label:"锁 ac",values:panel.k===4?threeHigh:fourHigh},
+        {label:"锁 ab",values:panel.k===4?fourHigh:threeHigh}
+      ];
+    }
+  }
+  function updateTieMetrics(entering){
+    for(const panel of tiePanels) panel.metrics=panel.distributions.map(d=>metrics(d,tieThreshold));
+    const scale=Math.max(...tiePanels.flatMap(panel=>panel.metrics.map(r=>r.extra)));
+    for(const panel of tiePanels){
+      panel.previousFractions=entering?[0,0]:panel.fractions;
+      panel.fractions=panel.metrics.map(r=>scale?r.extra/scale:0);
+    }
+  }
+  function tieCaption(panel){
+    const {k,patterns}=panel;
+    if(tieStage===0) return k===4
+      ?"ab 补到四个高分，组外那手抽到 c，满档能拿 14 分。抽到 d 则只拿 13 分。"
+      :"ab 补到三个高分，就算两手组外全给 c，满档也只能打平 13 分旧件。";
+    if(tieStage===1){
+      const count=minimum===3?patterns.allHighAB:minimum===2?patterns.noD-patterns.allHighAB:patterns.total-patterns.noD;
+      const label=minimum===3?"高":minimum===2?"c":"d";
+      const prefix="两组最差为 "+label+" 的机会都占 "+count+"/"+patterns.total+"。";
+      if(minimum===3) return prefix+"最差都已是最高分，五手全部同值。";
+      return prefix+(k===4?"留住这手，把其余四手抬到最高，就能配出 ab 的结果。":"同样留住这手，ab 的倒数第二手还可以是 c，ac 却可能拿高分。");
+    }
+    if(tieStage===2) return "四高配 c 在 ab 中占 "+patterns.oneCAB+"/"+patterns.total+"，在 ac 中占 "+patterns.oneCAC+"/"+patterns.total+"。"+
+      "和普通抽签相比，ab 净增 "+(patterns.oneCAB-ordinaryOneC)+" 份，ac 净增 "+(patterns.oneCAC-ordinaryOneC)+" 份。";
+    const [ab,ac]=panel.metrics;
+    return "ab 平均带走 "+dec(ab.kept,6)+" 分，ac 带走 "+dec(ac.kept,6)+" 分。严格过线概率分别为 "+dec(ab.probability*100,3)+"% 和 "+dec(ac.probability*100,3)+"%。";
+  }
+  function paintTies(ms){
+    const notes=[
+      "先看原抽不够保底、需要补救的结果。锁 ab 时，补完恰好有保底规定的高分手数。图中先假定全满档，看看这批结果最多能救到哪里。",
+      "按每件最差的那一手把结果配对。左边 ab 的其余四手一定最高，所以在任何门槛下，ac 最多与 ab 打平。右边还要看倒数第二手。图中是同一最差类别下各自能出现的例子。",
+      "五手全高的机会相同。其余能赢过 13 分的结果都得是四高配 c，且档位足够高。共计 1024 份词条概率，灰段是普通抽签已有的 80 份，彩段是保底净增的份数。两边满条都代表 512 份。",
+      "现在让每一手抽四种档位，并保留较好的那件。数字是平均带走的分数，条长是平均多拿的分，两边共用刻度。拖动门槛可以检查谁在这个分数领先。"
+    ];
+    for(const panel of tiePanels){
+      const caption=tieCaption(panel);
+      out("tie-"+panel.column+"-caption",caption);
+      panel.canvas.setAttribute("aria-label","五手保"+panel.k+"。"+caption);
+      panel.view.update(ms);
+    }
+    out("tie-story",notes[tieStage]);
+    $("tie-min-controls").hidden=tieStage!==1;
+    $("tie-threshold-controls").hidden=tieStage!==3;
+    out("tie-threshold-value",dec(tieThreshold,1)+" 分");
+    $("tie-prev").disabled=tieStage===0;$("tie-next").disabled=tieStage===3;
+    document.querySelectorAll("[data-tie-step]").forEach(btn=>btn.setAttribute("aria-pressed",String(Number(btn.dataset.tieStep)===tieStage)));
+    out("tie-play",tieTimer?"暂停":tieStage===3?"重播对照":"播放对照");
+  }
+  function stopTies(){clearInterval(tieTimer);tieTimer=0;}
+  function goTieStage(stage,fromPlayer=false){
+    if(!fromPlayer||stage===3)stopTies();
+    tieStage=stage;
+    if(stage===3)updateTieMetrics(true);
+    paintTies(700);
+  }
+  on("tie-play","click",()=>{
+    if(tieTimer){stopTies();paintTies(0);return;}
+    if(tieStage===3)goTieStage(0);
+    tieTimer=setInterval(()=>goTieStage(Math.min(3,tieStage+1),true),4600);
+    paintTies(600);
+  });
+  on("tie-prev","click",()=>goTieStage(Math.max(0,tieStage-1)));
+  on("tie-next","click",()=>goTieStage(Math.min(3,tieStage+1)));
+  document.querySelectorAll("[data-tie-step]").forEach(btn=>btn.addEventListener("click",()=>goTieStage(Number(btn.dataset.tieStep))));
+  on("tie-min","change",()=>{stopTies();minimum=Number($("tie-min").value);setMinimum();paintTies(600);});
+  function setTieThreshold(t){
+    tieThreshold=t;$("tie-threshold").value=String(t);updateTieMetrics(false);paintTies(180);
+  }
+  on("tie-threshold","input",()=>setTieThreshold(Number($("tie-threshold").value)));
+  on("tie-threshold-reset","click",()=>setTieThreshold(13));
+  setMinimum();updateTieMetrics(true);paintTies(0);
+
+  const fixedLabels=[["ab",0],["ac / ad",1],["bc / bd",3],["cd",5]];
+  $("fixed-table").innerHTML=fixedLabels.map(([name,i])=>{const s=metrics(fixed[i],8),other=metrics(fixed[i],9);
+    return tableRow(name,[dec(s.mean),dec(s.probability*100,4)+"%",dec(s.kept),dec(other.kept)]);}).join("");
+  const curves=Array.from({length:201},(_,i)=>{const t=i/10,ab=metrics(fixed[0],t),ac=metrics(fixed[1],t);
+    return [t,(ac.extra-ab.extra)/(Reshape.unit*ab.total)];});
+  let curveT=8,curveTimer=0;
+  const curve=Sketch.mount("curve-canvas",(c,w,h)=>Sketch.curve(c,w,h,curves,curveT));
+  function showCurve(){const d=curves[Math.round(curveT*10)][1];$("curve-t").value=String(curveT);out("curve-t-label",curveT.toFixed(1)+" 分");
+    out("curve-out","门槛 "+curveT.toFixed(1)+" 分时，"+(d===0?"ab 与 ac 的期望保留分相同。":(d>0?"ac 比 ab":"ab 比 ac")+" 平均多保留 "+dec(Math.abs(d),6)+" 分。"));curve.update();}
+  function stopCurve(){clearInterval(curveTimer);curveTimer=0;out("curve-play","扫过门槛");}
+  on("curve-t","input",()=>{stopCurve();curveT=Number($("curve-t").value);showCurve();});
+  on("curve-play","click",()=>{if(curveTimer){stopCurve();return;}curveT=0;showCurve();out("curve-play","暂停扫描");
+    curveTimer=setInterval(()=>{curveT=Math.min(20,Math.round(curveT*10+2)/10);showCurve();if(curveT===20)stopCurve();},85);});showCurve();
+
+  function openQuestion(){if(location.hash==="#question")$("question").open=true;}
+  document.querySelectorAll('a[href="#question"]').forEach(a=>a.addEventListener("click",()=>{$("question").open=true;}));
+  window.addEventListener("hashchange",openQuestion);openQuestion();
+})();
+</script>
+</body></html>
