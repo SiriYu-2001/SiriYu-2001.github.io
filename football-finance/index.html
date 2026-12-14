@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-vUwkH+BhEKcnFkYwNkjxCseiDMobnmzjCVCrW61TZQs='; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#093b32">
+<meta name="description" content="皇马、巴萨与英超 Big Six 的 30 个赛季。比较收入、支出、净利润、资产负债和现金流，查阅各赛季财报来源，下载 CSV。">
+<title>球会账本 · 欧洲豪门财务全景</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%2309795d'/%3E%3Cpath d='M7 29V19H13V29ZM17 29V14H23V29ZM27 29V8H33V29Z' fill='white'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#142622;--muted:#697974;--green:#007a58;--accent:#008464;--hair:#e2e9e6;--bg:#f3f6f5;--wash:#e9f6ef;--nav:#06362d;--gap:20px;--radius:16px}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}a{text-decoration:none;color:var(--green)}
+button,select,input{font:inherit;color:inherit;cursor:pointer}button{background:none;border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;line-height:1.4;transition:background .16s,color .16s,box-shadow .16s,transform .16s}button:active:not(:disabled){transform:translateY(1px)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #35bd9a;outline-offset:3px}
+button:disabled{opacity:.5;cursor:default}select{appearance:none;-webkit-appearance:none;border:0;background:transparent}option{background:white;color:var(--ink)}svg{display:block;flex:none;overflow:visible}svg.ico{width:18px;height:18px}
+[hidden]{display:none!important}.wrap{width:min(1320px,91.2%);margin-inline:auto}
+#header{background:#fff;position:relative;z-index:3}
+.navline,.brand,.tools,nav,.hero,.heroline,.headline p,#control,.frost,.paneltop,.charttitle,.chart-tools,.seg,.timeline,.rankline,.rankclub,.tabletitle,#tableOptions,.choicer,.flex,.breaklabel,footer,footer>div,.tiny{display:flex;align-items:center}
+.navline{height:72px;gap:clamp(24px,5.4vw,96px)}
+.brand{color:#0d3027;letter-spacing:-1px;font-size:23px;font-weight:900;white-space:nowrap;gap:9px}
+nav{height:100%;gap:clamp(19px,2.45vw,44px)}
+nav button{color:#52605c;font-size:15px;position:relative;height:100%;font-weight:500}
+nav button.on{font-weight:700;color:var(--green)}
+nav button.on:after{content:"";height:3px;border-radius:3px 3px 0 0;background:var(--accent);position:absolute;bottom:0;inset-inline:1px}
+.tools{margin-left:auto;gap:24px;font-size:14px;font-weight:550}
+.explain{color:#4c5c58}.explain:hover,footer button:hover,nav button:hover{color:var(--accent)}
+.primary{background:#007b59;color:white;padding:11px 17px;border-radius:9px;font-size:14px;font-weight:600}
+.primary:hover,#play:hover{background:#005e47}.primary .ico{width:17px;height:17px}
+#hero{background:linear-gradient(103deg,#052e28 0%,#074639 50%,#06392f 95%);color:white;position:relative;overflow:hidden;isolation:isolate}
+#ground{position:absolute;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 61% 84%,#0a7e5a55,transparent 55%)}
+#ground svg{position:absolute;width:1040px;left:54%;top:-11px;transform:translateX(-50%);mask-image:linear-gradient(90deg,transparent 6%,#0008 25%,black 50%,#000b 74%,transparent 96%)}
+.heroline{position:relative;justify-content:space-between;min-height:194px;padding:31px 0 91px}
+h1{font-size:clamp(28px,2.36vw,36px);line-height:1.28;font-weight:750;letter-spacing:.035em}
+.headline p{color:#c5ddd5;gap:14px;font-size:14px;letter-spacing:.025em;margin-top:9px}
+.headline i{display:inline-block;width:1px;height:12px;background:#79a196;opacity:.7}
+#control{gap:12px}
+.frost,.choicer{position:relative;border-radius:9px;cursor:pointer;font-size:14px;font-weight:550}
+.frost{border:1px solid #ffffff45;background:#ffffff10;backdrop-filter:blur(12px);height:42px;transition:.2s}
+.frost:hover{background:#ffffff20;border-color:#ffffff88}
+.frost select,.choicer select{height:100%;padding:0 36px 0 14px;border-radius:inherit}
+.frost:has([data-ico=calendar]) select{padding-left:41px}
+.frost [data-ico],.choicer [data-ico]{position:absolute;right:12px;pointer-events:none}
+.frost [data-ico=calendar]{left:14px;right:auto}
+[data-ico=down] svg{width:15px;height:15px}
+.content{position:relative;z-index:1;margin-top:-62px}
+.card,#kpis .kpi{background:white;border:1px solid var(--hair);border-radius:var(--radius);box-shadow:0 2px 4px #132e2104,0 2px 4px #112c2603}
+.card{box-shadow:0 2px 5px #122a2204}
+#kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-bottom:var(--gap)}
+#kpis .kpi{position:relative;padding:20px 21px;min-width:0;overflow:hidden;display:block;text-align:left;box-shadow:0 3px 9px #10251e05}
+#kpis .kpi:hover{box-shadow:0 2px 7px #132e2114;border-color:#b5c9c1}
+.kpi .k-label{display:flex;align-items:center;gap:8px;color:#4e625b;font-size:14px;font-weight:550}
+.k-label .kico{color:var(--c);width:19px;height:19px;display:grid;place-items:center}
+.k-label small{font-weight:500;color:var(--muted);margin-left:1px;font-size:12px}
+.k-num{margin:10px 0 9px;display:flex;align-items:baseline;gap:7px;line-height:1.1;position:relative;z-index:1}
+.k-num b{font-size:clamp(29px,2.5vw,38px);font-family:Arial,sans-serif;letter-spacing:-.04em;font-weight:700;color:#10231e}
+.k-num span{font-size:13px;color:#697b75;font-weight:400}
+.change{display:flex;align-items:center;gap:7px;font-size:13px;color:#71817c;line-height:21px;font-weight:400}
+.delta{display:inline-flex;align-items:center;gap:1px;color:#007c55;line-height:1.35;font-size:13px;font-weight:600;letter-spacing:.01em}
+.delta.loss,.neg{color:#cf4a45}
+.delta svg{width:15px;height:15px;stroke-width:2.3}
+.kpi .micro{position:absolute;right:17px;bottom:20px;width:33%;height:51px}
+#notice{margin:-2px 0 16px;background:#e3f1eb;border:1px solid #cbe4d8;border-radius:10px;padding:11px 16px;font-size:14px;line-height:1.7;color:#255a4a}
+#grid{display:grid;grid-template-columns:minmax(0,2.08fr) minmax(322px,1fr);gap:var(--gap);align-items:stretch}
+.graph,.leaderboard{min-width:0;padding:22px 24px 0;display:flex;flex-direction:column}
+.paneltop{justify-content:space-between;gap:12px;min-height:34px}
+h2{font-size:19px;line-height:1.45;letter-spacing:.01em;font-weight:700}
+.charttitle{gap:7px;position:relative;cursor:pointer}
+.charttitle [data-ico]{border-radius:6px;color:#456158}
+.charttitle:hover{color:var(--green)}.charttitle:focus-within{outline:2px solid var(--green)}
+.charttitle select{position:absolute;inset:0;opacity:0;width:100%;font-size:14px}
+.chart-tools{gap:10px}.seg{border-radius:8px;padding:3px;background:#f1f4f3;gap:1px;font-size:13px;}
+.seg button{min-width:52px;padding:5px 12px;border-radius:6px;font-weight:500;color:#60706b}.seg button.on{background:white;color:#007853;box-shadow:0 1px 4px #223c3024;font-weight:650}.seg button:hover,.square:hover{background:#e5f0ed}
+.square{color:#5e6e68;border:1px solid var(--hair);border-radius:8px;height:34px;width:34px}
+#legend{display:flex;align-items:center;gap:3px clamp(10px,1.33vw,23px);flex-wrap:wrap;margin:16px 0 10px}
+#legend button{color:#384d46;font-size:14px;gap:6px;height:27px;font-weight:500}
+#legend button.off{color:#99a5a0;text-decoration:line-through}
+#legend button.off .swatch{background:#d7dfdc}
+#legend .all{margin-left:auto;color:var(--green);font-size:13px}
+#legend button:hover{color:var(--green)}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+#plot{position:relative;min-height:285px;flex:1;touch-action:pan-y;cursor:crosshair;margin:0 -3px}
+#chart,#cross{position:absolute;inset:0}#cross{pointer-events:none}
+#chart svg,#cross svg{overflow:visible}
+#tip{position:absolute;pointer-events:none;z-index:4;min-width:190px;padding:12px 16px;background:rgba(12,38,31,.96);border:1px solid #ffffff1f;border-radius:11px;color:#fff;box-shadow:0 6px 30px #0d372730;font-size:13px}
+#tip>strong{display:block;padding-bottom:6px;margin-bottom:4px;border-bottom:1px solid #ffffff30}
+#tip p{display:flex;align-items:center;gap:7px;line-height:1.92}#tip b{margin-left:auto;padding-left:12px}
+#tip .swatch{width:8px;height:8px}
+.timeline{border-top:1px solid #ebefee;gap:15px;height:67px;margin-top:10px}
+#play{width:32px;height:32px;border-radius:50%;background:#007b5a;color:white;flex:none}#play svg{width:15px;height:15px}
+#when{font-size:14px;font-weight:650;letter-spacing:.02em;color:#1d362e}
+.track{flex:1;position:relative;display:flex;align-items:center}
+#scrub{margin:0;padding:0;width:100%;appearance:none;height:24px;background:transparent;border:none;--p:96.55%}
+#scrub::-webkit-slider-runnable-track{background:linear-gradient(to right,#008563 var(--p),#dfe8e4 var(--p));height:5px;border-radius:4px}
+#scrub::-moz-range-track{background:linear-gradient(to right,#008563 var(--p),#dfe8e4 var(--p));height:5px;border-radius:4px}
+#scrub::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:100%;border:2.5px solid white;background:#008563;box-shadow:0 0 0 1.4px #008563,0 1px 4px #173b2e50;margin-top:-4.5px}
+#scrub::-moz-range-thumb{height:10px;width:10px;border:2px solid white;border-radius:50%;background:#008563;box-shadow:0 0 0 1px #008563}
+#speed{font-size:13px;font-weight:600;color:#476157;border:1px solid var(--hair);border-radius:7px;min-width:39px;padding:4px}
+#speed:hover{background:var(--bg)}
+.leaderboard{padding-bottom:16px}
+.rankSeason{font-size:14px;font-weight:500;color:#64756e}
+#ranks{margin-top:9px;flex:1;display:grid;grid-template-rows:repeat(var(--rows),minmax(44px,1fr));position:relative;align-content:start;gap:1px}
+.rankline{width:100%;gap:10px;text-align:left;justify-content:flex-start;min-height:45px;position:relative;padding:3px 0}
+.rankline:hover{background:#f6f9f8;box-shadow:7px 0 #f6f9f8,-7px 0 #f6f9f8;border-radius:5px}
+.rankind{width:20px;text-align:center;color:#788581;font-size:14px;font-weight:650}
+.rshirt{width:30px;flex:none;display:grid;place-items:center}.jersey{width:30px;height:30px;filter:drop-shadow(0 1px 1px #162a2720)}
+.rankinfo{flex:1;min-width:0}.rankclub{justify-content:space-between;font-size:14px;color:#253831;font-weight:550;line-height:1.4}
+.rankclub b{font-size:15px;letter-spacing:.005em;font-weight:650}
+.bar{height:5px;display:block;background:#eff3f1;position:relative;border-radius:4px;margin-top:6px}
+.bar i{display:block;position:absolute;top:0;bottom:0;left:0;border-radius:4px;background:var(--c);animation:grow .55s both;transform-origin:left}
+.bar em{display:block;position:absolute;z-index:1;bottom:-2px;top:-2px;border-left:1px solid #899791}
+.rankline.absent .rankclub b{color:#97a59e;font-size:13px;font-weight:400}.rankline.absent .jersey{opacity:.55}
+.rankunit{font-size:12px;color:var(--muted);margin-left:8px;font-weight:400}
+@keyframes grow{from{transform:scaleX(.2)}to{transform:scaleX(1)}}
+body.zoom{overflow:hidden}
+.zoom #trend{position:fixed;inset:3.5%;z-index:30;box-shadow:0 0 0 100vmax #061f1ade}
+.zoom #plot{min-height:120px}
+.zoom #header{z-index:0}
+#tableCard,#secondary>.card{margin-top:var(--gap);overflow:hidden}
+#tableCard>.paneltop,#secondary .paneltop{padding:21px 24px;min-height:74px}
+.tabletitle{gap:13px}
+.tabletitle>span,#tableFoot,.subtle{font-size:13px;color:#6e7f79}
+.choicer{height:35px;color:#435b51;border:1px solid #dce6e2;background:#fff;border-radius:8px}
+.choicer select{font-size:14px;padding:0 30px 0 12px}
+.choicer [data-ico]{right:9px}
+#tableOptions{gap:10px}.textbtn{color:var(--green);font-size:14px;font-weight:600}
+#sheet{overflow:auto;max-height:72vh}
+table{border-collapse:separate;border-spacing:0;text-align:right;width:100%;font-size:14px;white-space:nowrap}
+th,td{padding:13px 15px;border-bottom:1px solid #ebefed}
+th:first-child,td:first-child{padding-left:24px;text-align:left;position:sticky;left:0;z-index:1;background:white}
+th:last-child,td:last-child{padding-right:24px}
+thead th,thead th:first-child{color:#5e7169;background:#f6f9f7;position:sticky;z-index:2;top:0;font-size:13px;font-weight:550}
+thead th:first-child{z-index:3}th button{gap:4px}th .ico{width:14px!important;height:14px!important}
+th button:hover{color:var(--green)}
+tbody tr{cursor:pointer}tbody tr:hover td,tbody tr:hover td:first-child,tbody tr.chosen td{background:#f1f9f5}
+td button{display:flex;gap:10px;justify-content:flex-start;font-weight:600}
+td .jersey{height:24px;width:24px}td .ico{height:16px;width:16px;color:var(--green)}
+#tableFoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 24px}
+footer{justify-content:space-between;color:var(--muted);padding-block:27px 36px;gap:16px;font-size:13px}footer>div{gap:20px}footer b{color:#445951;font-size:15px}
+body.records #tableCard{margin-top:0}
+.empty{display:grid;place-items:center;width:100%;height:100%;color:#70857b;font-size:15px;text-align:center;line-height:1.8}
+#secondary .stacks{display:grid;grid-template-columns:1fr 1fr;gap:17px 40px;padding:0 24px 23px}
+.breakrow{display:flex;gap:12px;align-items:center;min-width:0;font-size:14px;justify-content:flex-start}
+.breakrow b{width:48px;flex:none;text-align:left}.breakrow .jersey{width:24px;height:24px}
+.stack{flex:1;height:24px;display:flex;border-radius:4px;overflow:hidden;min-width:0}.stack i{font-style:normal;text-align:center;color:white;display:block;line-height:24px;font-size:12px;border-right:1px solid white}
+.breaklabel{gap:16px;font-size:13px;color:#41594e}.breaklabel i{margin-right:5px}.endnote{padding:0 24px 20px;color:#657870;font-size:13px}
+
+dialog{border:0;background:white;color:var(--ink);padding:0;width:min(calc(100vw - 30px),700px);border-radius:18px;max-height:91dvh;box-shadow:0 22px 100px #00140f3a;overscroll-behavior:contain}
+dialog::backdrop{background:#041e1b83;backdrop-filter:blur(3px)}
+body:has(dialog[open]){overflow:hidden}.modalhead{background:white;position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px 24px;border-bottom:1px solid var(--hair)}
+.modalhead h2{display:flex;align-items:center;gap:10px;font-size:20px}.modalhead .square{border:0;background:#f2f6f4}.modalinner{padding:20px 24px 26px}
+.modalinner h3{font-size:16px;margin:21px 0 8px}.modalinner h3:first-child{margin-top:0}
+.modalinner p{line-height:1.77;color:#496057;margin-top:7px;font-size:15px}
+.flex{justify-content:space-between;gap:10px}
+.modaltable table{font-size:14px}.modaltable td,.modaltable th{padding:8px 5px}.modaltable tr{cursor:default}
+.source{padding:10px 12px;background:#f3f8f5;border-radius:8px;display:flex;align-items:center;gap:10px;font-size:14px;margin-top:8px;overflow-wrap:anywhere}.source:hover{background:#e7f4eb}.source .ico{margin-left:auto;width:15px}
+.modalinner p.annotation{background:#f3f6f5;border-radius:10px;padding:12px;font-size:14px}
+.exportopt{margin:15px 0;display:flex;align-items:flex-start;padding:14px;border-radius:10px;border:1px solid #dce7e1;cursor:pointer;gap:12px}
+.exportopt:has(:checked){background:#edf9f2;border-color:#50ac84}.exportopt input{margin-top:5px;accent-color:#008560}.exportopt small{display:block;color:#64786e;margin-top:5px}
+#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#143d31;color:#fff;padding:10px 19px;border-radius:24px;font-size:14px;z-index:70;box-shadow:0 5px 20px #17262415;white-space:nowrap}
+@media(min-width:1600px){#plot{min-height:338px}#ranks{gap:5px}.kpi .micro{height:58px}.navline{height:78px}}
+@media(max-width:1210px){
+:root{--gap:16px}.wrap{width:93%}.navline{gap:36px}nav{gap:23px}.tools{gap:19px}
+.graph,.leaderboard{padding-inline:19px}.kpi .micro{width:30%;bottom:18px;right:12px}
+#kpis .kpi{padding:18px}.k-num{gap:5px}.k-num b{font-size:30px}
+#legend{column-gap:14px}#legend button{gap:4px}
+}
+@media(max-width:1080px){
+.navline{gap:27px;height:66px}nav{gap:19px}nav button{font-size:14px}.tools{gap:15px}.primary{padding:10px 13px}.brand{font-size:21px;gap:6px}.brand svg{width:34px}
+#grid{grid-template-columns:minmax(0,1.9fr) minmax(280px,1fr)}.rankline{gap:7px}.rankclub{font-size:14px}.rankclub b{font-size:14px}
+#kpis .kpi{padding:16px 15px}.k-num b{font-size:28px}.kpi .micro{height:37px;bottom:12px;width:28%}.k-num{margin:9px 0 8px}
+#legend{column-gap:10px}#legend button{font-size:13px}.swatch{width:9px;height:9px}
+}
+@media(max-width:920px){
+:root{--radius:13px;--gap:14px}.navline{flex-wrap:wrap;height:auto;justify-content:space-between;gap:0;padding-top:11px}
+nav{order:3;width:100%;height:47px;gap:32px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+#grid{grid-template-columns:1fr}.leaderboard{padding-bottom:19px}#ranks{grid-template-columns:1fr 1fr;grid-template-rows:none;gap:8px 35px}
+.kpi .micro{width:24%;height:29px;bottom:12px;right:8px}.k-num b{font-size:25px}.k-num span{font-size:12px}.kpi .k-label{gap:5px}.change{font-size:12px;gap:4px}
+.kpi .delta{font-size:12px}.k-label .kico svg{width:16px}.heroline{min-height:176px;padding:26px 0 84px}.headline p{font-size:13px;gap:10px}#control{gap:7px}
+#ground svg{width:800px;left:55%;top:-5px}
+#legend{column-gap:16px}#legend button{font-size:14px}#plot{min-height:290px}.graph{padding-top:19px}
+#secondary .stacks{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+#kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi .micro{width:34%;height:44px;bottom:14px;right:14px}.k-num b{font-size:29px}
+#ground svg{top:-2px;left:58%;width:770px}.heroline{padding:23px 0 82px;min-height:auto}
+h1{font-size:25px}.frost{height:39px}.frost select{font-size:14px}
+.frost:has([data-ico=calendar]) select{padding-left:12px}.frost [data-ico=calendar]{display:none}
+#tableCard>.paneltop,#secondary .paneltop{padding:17px 18px}.tabletitle{gap:6px;align-items:flex-start;flex-direction:column}#tableOptions{flex-wrap:wrap;justify-content:flex-end}
+footer>div{flex-direction:column;align-items:flex-start;gap:6px}footer{align-items:flex-start}
+#legend{gap:5px 12px}#tableFoot{padding-inline:17px}
+#secondary .paneltop{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:610px){
+:root{--gap:12px}.wrap{width:calc(100% - 28px)}
+.navline{padding-top:10px}.brand{font-size:20px}.brand svg{width:32px;height:34px}.tools{gap:14px;font-size:13px}.tools .primary{font-size:13px;padding:9px 11px}.tools .ico{width:16px}.tools button{gap:5px}
+nav{gap:0;justify-content:space-between;height:47px;margin-top:2px}nav button{font-size:13px}
+.heroline{align-items:flex-start;flex-direction:column;gap:16px;padding:20px 0 76px}
+.headline p{margin-top:6px;gap:11px;font-size:13px}
+.frost{height:35px;border-radius:7px}.frost:has([data-ico=calendar]) select{padding-left:35px}.frost [data-ico=calendar]{display:block;left:11px}.frost [data-ico=calendar] svg{width:16px}
+.frost select{font-size:13px;padding-right:32px}.frost [data-ico=down]{right:9px}
+#ground svg{left:78%;top:1px;width:820px;opacity:.8}
+#kpis{gap:10px}.kpi .micro{width:29%;height:29px;bottom:11px;right:10px}
+#kpis .kpi{padding:13px 12px}.k-num{margin:7px 0 6px}.k-num b{font-size:26px}
+.kpi .k-label{font-size:13px;gap:5px}.k-label .kico{height:16px;width:16px}
+.k-num span{font-size:12px}.kpi .delta{font-size:12px}.change{line-height:18px}
+.graph,.leaderboard{padding-inline:14px;padding-top:14px}
+.paneltop{gap:5px}.seg button{min-width:38px;font-size:12px;padding:5px 8px}.square{width:30px;height:30px}
+.charttitle{gap:3px}.chart-tools{gap:6px}h2{font-size:17px}
+#legend{display:grid;grid-template-columns:repeat(4,1fr);row-gap:2px;margin:11px 0 7px}
+#legend button{font-size:13px;justify-content:flex-start;gap:6px}#legend .all{grid-column:1/-1;justify-self:start;margin:0}
+#plot{min-height:248px}#tip{min-width:143px;font-size:12px;padding:8px 10px}.timeline{height:56px;gap:10px;margin-top:6px}
+#play{width:29px;height:29px}#when{font-size:13px}.leaderboard{padding-bottom:15px}
+#ranks{grid-template-columns:1fr;gap:3px;margin-top:3px}.rankline{gap:10px}.rankunit{margin-left:5px}
+#tableCard>.paneltop,#secondary .paneltop{padding:15px 14px}
+#tableFoot{padding:12px 14px;font-size:12px}.tabletitle>span{font-size:12px}.choicer select{font-size:13px;padding-left:9px}
+#tableOptions .textbtn{font-size:13px}body.records #tableCard>.paneltop{align-items:flex-start;flex-direction:column;gap:12px}body.records .tabletitle{flex-direction:row;align-items:center}
+th,td{padding:12px 10px;font-size:13px}th:first-child,td:first-child{padding-left:14px}td button{gap:6px}
+footer{font-size:12px;display:grid;gap:10px;padding-block:18px}footer button{justify-self:start}footer b{display:none}
+.modalhead,.modalinner{padding:15px}.modalhead h2{font-size:18px}.modalinner p{font-size:14px}.modaltable td,.modaltable th{font-size:13px;padding:8px 2px}
+#secondary .stacks{padding-inline:14px;gap:12px}.breakrow{gap:7px}.breakrow b{width:44px}.stack i{font-size:11px}
+.zoom #trend{inset:2%}.zoom .chart-tools{flex-wrap:wrap}
+}
+@media(max-width:395px){.wrap{width:calc(100% - 22px)}.tools{gap:11px}.tools .explain .ico{display:none}.chart-tools{gap:4px}.seg button{min-width:32px;padding-inline:6px}
+.kpi .micro{width:23%}#kpis .kpi{padding:12px 10px}.k-num b{font-size:24px}#kpis{gap:8px}.k-label small{font-size:11px}
+h2{font-size:16px}.graph{padding-inline:12px}.charttitle h2{font-size:15px}.brand{font-size:18px}nav button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.kpi .micro{color:var(--c)}
+@media(min-width:921px) and (max-height:810px){.navline{height:64px}.heroline{min-height:174px;padding:23px 0 79px}#kpis .kpi{padding-block:16px}#plot{min-height:252px}.timeline{height:58px}#legend{margin-block:12px 7px}.graph,.leaderboard{padding-top:18px}.rankline{min-height:42px}#ranks{grid-template-rows:repeat(var(--rows),minmax(40px,1fr))}}
+</style>
+</head>
+<body>
+<header id="header"><div class="wrap navline">
+<a class="brand" href="#overview" aria-label="球会账本首页">
+<svg viewBox="0 0 44 44" width="40" height="40" fill="none" aria-hidden="true">
+<path fill="#008361" d="M21.9 1.2c5.5 3.2 12.9 5 18 5.3v14.6c0 10.1-9.4 17.7-18 21.3C13.2 38.8 4 31.2 4 21.1V6.5c5.1-.3 12.3-2.1 17.9-5.3Z"/>
+<path fill="#053d34" d="M22 42.4V1.2c5.5 3.2 12.8 5 17.9 5.3v14.6c0 10.1-9.4 17.7-17.9 21.3Z"/>
+<circle cx="22" cy="20.3" r="12.2" fill="white"/>
+<g fill="#075a47" stroke="#075a47" stroke-linejoin="round" stroke-width="1.3"><path d="m22 15.1 5.1 3.7-1.9 6h-6.4l-1.9-6Z"/><path d="m17.3 10 4.7 1.5 4.6-1.5-4.6-1.4Z M10.2 19l3 1.2.2-5.2-2.2 1.3Z M33.8 19l-3 1.2-.2-5.2 2.2 1.3Z M14.6 29.2l1-2.8 4 3.2-1.3 1.7Z M29.4 29.2l-1-2.8-4 3.2 1.3 1.7Z"/><path d="M22 15.8V11m-5 8-4-1.6m14 1.6 4-1.6M19 24l-2.4 4M25 24l2.4 4" fill="none"/></g>
+</svg>球会账本</a>
+<nav aria-label="财报板块" id="nav"></nav>
+<div class="tools"><button class="explain" data-act="help"><span data-ico="book"></span><span>数据说明</span></button><button class="primary" data-act="export"><span data-ico="download"></span><span>导出数据</span></button></div>
+</div></header>
+<main>
+<section id="hero">
+<div id="ground" aria-hidden="true"></div>
+<div class="wrap heroline"><div class="headline"><h1 id="title">欧洲豪门财务全景</h1>
+<p><span>西甲双雄</span><i></i><span>英超 Big 6</span><i></i><span>1996/97 – 2025/26</span></p></div>
+<div id="control">
+<label class="frost"><span data-ico="calendar"></span><select aria-label="选择赛季" id="season"></select><span data-ico="down"></span></label>
+<label class="frost"><select id="unit" aria-label="显示货币"><option value="EUR">€　欧元</option><option value="GBP">£　英镑</option></select><span data-ico="down"></span></label>
+</div></div></section>
+<div class="wrap content">
+<div id="dashboard">
+<section id="kpis" aria-label="选中俱乐部汇总指标"></section>
+<div id="notice" role="status" hidden></div>
+<div id="grid">
+<section class="card graph" id="trend">
+<div class="paneltop"><div class="charttitle"><h2 id="chartName"></h2><span data-ico="down"></span><select aria-label="选择趋势指标" id="metric"></select></div>
+<div class="chart-tools"><div class="seg" id="period"><button data-range="5">近 5 年</button><button data-range="10">近 10 年</button><button data-range="30">全部</button></div>
+<button id="zoom" data-act="zoom" class="square" aria-label="放大趋势图" title="放大趋势图"></button></div></div>
+<div id="legend"></div>
+<div id="plot" tabindex="0" role="group" aria-label="历史趋势图，用左右方向键查看赛季，回车选中"><div id="chart"></div><div id="cross"></div><div id="tip" hidden></div></div>
+<div class="timeline">
+<button id="play" aria-label="播放赛季" title="播放赛季" data-act="play"></button>
+<strong id="when"></strong>
+<div class="track"><input type="range" min="1997" max="2026" value="2025" id="scrub" aria-label="拖动切换赛季"></div>
+<button id="speed" title="切换播放速度" aria-label="切换播放速度" data-act="speed">1×</button>
+</div></section>
+<section class="card leaderboard"><div class="paneltop"><h2 id="rankName"></h2><span class="rankSeason" id="rankWhen"></span></div>
+<div id="ranks"></div></section>
+</div>
+<div id="secondary"></div>
+</div>
+<section class="card" id="tableCard"><div class="paneltop"><div class="tabletitle"><h2 id="tableName"></h2><span id="tableUnit"></span></div><div id="tableOptions"></div></div>
+<div id="sheet"></div><div id="tableFoot"></div></section>
+</div>
+</main>
+<footer class="wrap"><div><b>球会账本</b><span>俱乐部公开年报 · 德勤足球财富榜 · 英国国家统计局</span></div><button data-act="help">数据来源与计算方法</button></footer>
+<dialog id="dialog"><div id="modalBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>启用 JavaScript 即可查看财务数据和动态图表。</noscript>
+<script>const BOOK = {"teams":{"rma":{"1997":{"net":5.073,"src":[2,3,5],"note":"净盈余 8.44 亿比塞塔，按 1 欧元兑 166.386 比塞塔折算。","dm":73.7,"rank":3},"1998":{"net":5.379,"assets":305.308,"src":[3,5],"note":"按 1 欧元兑 166.386 比塞塔折算。报道的债务总额不作为负债总额。","dm":108.7,"rank":2},"1999":{"pbt":3.665,"net":2.945,"src":[4,6,5],"note":"年度盈余 4.90 亿比塞塔，按 1 欧元兑 166.386 比塞塔折算。","dm":112,"rank":3},"2000":{"rev":118,"cost":150,"pbt":2.425,"net":3.106,"assets":396.052,"equity":30.267,"cash":9.863,"src":[0,7,8,6],"note":"收入取俱乐部 2015/16 历史图，支出取学术汇总。早期收入分类有变，两项不宜直接相减。","dm":165,"rank":2},"2001":{"rev":137.909,"cost":224.45,"pbt":42.52,"net":31.596,"assets":512.339,"equity":61.863,"cash":19.449,"src":[7,22,6],"note":"成本取学术汇总。现金口径含临时金融投资。","dm":138.2,"rank":6},"2002":{"rev":152.191,"cost":471.05,"pbt":11.46,"net":6.088,"assets":475.509,"equity":67.951,"cash":153.387,"src":[7,22,6],"note":"成本取学术汇总，含大额提前摊销。现金含临时金融投资。","dm":152,"rank":6},"2003":{"rev":192.581,"cost":290.43,"net":6.231,"assets":497.717,"equity":74.182,"cash":143.186,"src":[7,22],"note":"成本含提前摊销，人工、税前利润取整至百万欧元。现金含临时金融投资。","pbt":9,"wage":139,"dm":192.6,"rank":4},"2004":{"rev":236.001,"cost":261.507,"wage":123.646,"pbt":8.113,"net":6.065,"assets":538.352,"equity":80.247,"cash":169.431,"src":[7,10],"note":"成本含常规折旧及 63.491 百万欧元提前摊销。现金含临时金融投资。","dm":236,"rank":2},"2005":{"rev":275.653,"cost":293.616,"wage":144.483,"pbt":8.048,"net":6.032,"assets":558.856,"equity":86.281,"cash":160.426,"src":[7],"note":"成本含提前摊销，权益含少数股东权益，现金含临时金融投资。","dm":275.7,"rank":1},"2006":{"rev":292.216,"cost":338.514,"wage":135.945,"pbt":0.449,"net":19.541,"assets":578.095,"equity":105.822,"cash":103.147,"src":[7],"note":"成本含提前摊销，权益含少数股东权益，现金含临时金融投资。税收收益增厚净利润。","dm":292.2,"rank":1},"2007":{"rev":351,"cost":323,"pbt":44,"assets":668,"equity":141,"cash":98,"src":[9,8,0],"note":"各项取整至百万欧元，现金为俱乐部历史图口径。","dm":351,"rank":1},"2008":{"rev":365.847,"cost":351.618,"wage":167.121,"pbt":51.401,"net":35.33,"assets":739.177,"equity":176.397,"cash":84.713,"src":[11],"note":"沿用旧准则，权益含少数股东权益，现金按下年现金流量表期初余额。","dm":365.8,"rank":1},"2009":{"rev":400.267,"cost":390.045,"wage":187.191,"pbt":24.946,"net":21.508,"assets":879.145,"equity":195.861,"cash":111.619,"cfo":46.114,"cfi":-170.708,"cff":151.5,"src":[11,21],"note":"收入取利润表营业额，成本为耗材、人工、其他营业费用及折旧摊销之和。","dm":401.4,"rank":1},"2010":{"rev":429.804,"cost":432.442,"wage":192.263,"pbt":30.989,"net":23.971,"assets":879.603,"equity":219.688,"cash":92.731,"cfo":128.468,"cfi":-157.356,"cff":10,"src":[12,21],"note":"收入取利润表营业额，成本为耗材、人工、其他营业费用及折旧摊销之和。","dm":438.6,"rank":1},"2011":{"rev":475.142,"cost":436.946,"wage":216.099,"pbt":46.845,"net":31.563,"assets":841.028,"equity":251.107,"cash":97.769,"cfo":137.129,"cfi":-112.076,"cff":-20.015,"src":[12,21],"note":"收入取利润表营业额，成本为耗材、人工、其他营业费用及折旧摊销之和。","dm":479.5,"rank":1},"2012":{"rev":512.063,"cost":490.204,"wage":233.946,"pbt":32.262,"net":24.212,"assets":864.804,"equity":275.175,"cash":113.237,"cfo":125.984,"cfi":-107.166,"cff":-3.35,"src":[13,21],"note":"收入取利润表营业额，成本为耗材、人工、其他营业费用及折旧摊销之和。","dm":512.6,"rank":1},"2013":{"rev":517.956,"cost":483.602,"wage":245.997,"pbt":47.697,"net":36.9,"assets":852.525,"equity":311.931,"cash":155.57,"cfo":143.466,"cfi":-75.915,"cff":-25.218,"src":[13,21],"note":"收入取利润表营业额，成本为耗材、人工、其他营业费用及折旧摊销之和。","dm":518.9,"rank":1},"2014":{"rev":545.434,"cost":531.925,"wage":269.597,"pbt":48.215,"net":38.51,"assets":972.427,"equity":370.474,"cash":173.892,"cfo":126.881,"cfi":-85.232,"cff":-23.327,"src":[14,15,21],"note":"收入取利润表营业额，成本为耗材、人工、其他营业费用及折旧摊销之和。","dm":549.5,"rank":1},"2015":{"rev":574.411,"cost":582.344,"wage":289.251,"pbt":55.9,"net":42.018,"assets":1031.69,"equity":412.113,"cash":108.866,"cfo":107.033,"cfi":-155.298,"cff":-7.59,"src":[14,21],"note":"本季起按俱乐部单体报表列示，上季末合并现金与本季期初现金不可直接对接。收入取利润表营业额，成本为耗材、人工、其他营业费用及折旧摊销之和。","dm":577,"rank":1},"2016":{"rev":619.71,"cost":580.544,"wage":306.877,"pbt":43.343,"net":30.28,"assets":1045.119,"equity":442.248,"cash":211.485,"cfo":189.653,"cfi":-87.034,"cff":0,"src":[16,21],"note":"单体报表。收入取利润表营业额，成本为耗材、人工、其他营业费用及折旧摊销之和。","dm":620.1,"rank":3},"2017":{"rev":671.864,"cost":698.695,"wage":406.109,"pbt":26.265,"net":21.372,"assets":1074.662,"equity":463.476,"cash":177.988,"cfo":90.948,"cfi":-124.445,"cff":0,"src":[16,21],"note":"单体报表。收入取利润表营业额，成本为耗材、人工、其他营业费用及折旧摊销之和。","dm":674.6,"rank":2},"2018":{"rev":748.042,"cost":760.349,"wage":430.751,"pbt":42.983,"net":31.174,"assets":1089.025,"equity":494.506,"cash":190.109,"cfo":84.469,"cfi":-50.348,"cff":-22,"src":[17,21],"note":"单体报表。收入取利润表营业额，成本为耗材、人工、其他营业费用及折旧摊销之和。","dm":750.9,"rank":1},"2019":{"rev":755.128,"cost":755.151,"wage":394.221,"pbt":53.482,"net":38.394,"assets":1138.383,"equity":532.756,"cash":155.706,"cfo":76.461,"cfi":-100.864,"cff":-10,"src":[17,21],"note":"单体报表。收入取利润表营业额，成本为耗材、人工、其他营业费用及折旧摊销之和。","dm":757.3,"rank":2},"2020":{"rev":692.546,"cost":841.289,"wage":411.043,"pbt":1.851,"net":0.313,"assets":1433.981,"equity":532.925,"cash":134.945,"cfo":-91.15,"cfi":-184.611,"cff":255,"src":[18,21],"note":"单体报表。收入取利润表营业额，成本为耗材、人工、其他营业费用及折旧摊销之和。","dm":691.8,"rank":2},"2021":{"rev":648.355,"cost":770.244,"wage":402.957,"pbt":1.739,"net":0.874,"assets":1584.873,"equity":533.655,"cash":266.474,"cfo":140.766,"cfi":-234.237,"cff":225,"src":[18,21],"note":"单体报表。收入取利润表营业额，成本为耗材、人工、其他营业费用及折旧摊销之和。","dm":640.7,"rank":2},"2022":{"rev":712.875,"cost":1016.133,"wage":519.03,"pbt":20.199,"net":12.936,"assets":2269.223,"equity":546.447,"cash":773.316,"cfo":52.855,"cfi":31.011,"cff":422.976,"src":[19,21],"note":"本季恢复合并报表。收入取利润表营业额，成本为耗材、人工、其他营业费用及折旧摊销之和。","dm":713.8,"rank":2},"2023":{"rev":804.498,"cost":913.479,"wage":452.701,"pbt":8.577,"net":11.826,"assets":2317.771,"equity":558.129,"cash":253.357,"cfo":-144.543,"cfi":-337.451,"cff":-37.965,"src":[19,21],"note":"收入取利润表营业额，成本为耗材、人工、其他营业费用及折旧摊销之和。","dm":831.4,"rank":1},"2024":{"rev":1043.64,"cost":1064.065,"wage":504.974,"pbt":19.919,"net":15.628,"assets":2684.464,"equity":574.093,"cash":208.265,"cfo":183.367,"cfi":-545.156,"cff":316.697,"src":[20,21],"note":"收入取利润表营业额，成本为耗材、人工、其他营业费用及折旧摊销之和。","dm":1045.5,"rank":1,"tv":316.3,"day":247.6,"biz":481.5},"2025":{"rev":1158.908,"cost":1144.191,"wage":514.23,"pbt":31.353,"net":24.32,"assets":2838.934,"equity":598.253,"cash":175.827,"cfo":200.181,"cfi":-270.568,"cff":37.949,"src":[20,21],"note":"收入取利润表营业额，成本为耗材、人工、其他营业费用及折旧摊销之和。","dm":1161,"rank":1,"tv":334.9,"day":232.5,"biz":593.6},"2026":{"rev":1221.3,"net":26.3,"equity":624.4,"src":[1,21],"note":"本季采用官方摘要中处置资产前的经营总收入，与前期利润表营业额口径不同。现金摘要剔除球场改造项目，未列入。"}},"bar":{"1997":{"rev":84.424,"cost":80.506,"wage":34.292,"pbt":12.07,"net":9.251,"assets":118.485,"equity":59.392,"cash":3.31,"src":[23,44],"note":"按 1 欧元兑 166.386 比塞塔折算。收入取经营收入减球员租借收入。权益取自有资金，递延收入列在权益之外。","dm":78,"rank":2},"1998":{"rev":74.373,"cost":89.868,"wage":43.051,"pbt":3.921,"net":2.959,"assets":153.489,"equity":62.276,"cash":1.576,"src":[24,44],"note":"按 1 欧元兑 166.386 比塞塔折算。收入取经营收入减球员租借收入。权益取自有资金，递延收入列在权益之外。","dm":73.1,"rank":6},"1999":{"rev":84.877,"cost":99.365,"wage":42.135,"pbt":2.024,"net":1.698,"assets":195.925,"equity":63.924,"cash":1.821,"src":[24,44],"note":"按 1 欧元兑 166.386 比塞塔折算。收入取经营收入减球员租借收入。权益取自有资金，递延收入列在权益之外。","dm":82,"rank":6},"2000":{"rev":101.409,"cost":108.994,"wage":46.026,"pbt":15.328,"net":11.272,"assets":189.688,"equity":75.196,"cash":1.617,"src":[25,44],"note":"按 1 欧元兑 166.386 比塞塔折算。权益取自有资金，递延收入列在权益之外。","dm":119.6,"rank":8},"2001":{"rev":102.628,"cost":147.55,"wage":61.569,"pbt":12.176,"net":6.297,"assets":229.343,"equity":81.493,"cash":0.948,"src":[26],"note":"权益取自有资金，递延收入列在权益之外。","dm":110,"rank":12},"2002":{"rev":119.473,"cost":186.473,"wage":88.264,"pbt":4.166,"net":7.225,"assets":286.404,"equity":88.718,"cash":0.3,"src":[26],"note":"权益取自有资金，递延收入列在权益之外。","dm":139,"rank":9},"2003":{"rev":108.896,"cost":195.74,"wage":102.529,"pbt":-169.407,"net":-164.021,"assets":294.325,"equity":-75.304,"cash":0.814,"src":[27],"note":"权益取自有资金，递延收入列在权益之外。","dm":123.4,"rank":13},"2004":{"rev":155.934,"cost":162.478,"wage":88.071,"pbt":1.494,"net":1.494,"assets":315.056,"equity":-73.809,"cash":21.733,"src":[27],"note":"权益取自有资金，递延收入列在权益之外。","dm":169.2,"rank":7},"2005":{"rev":194.421,"cost":189.493,"wage":102.335,"pbt":35.216,"net":36.715,"assets":377.218,"equity":-37.094,"cash":12.296,"src":[28],"note":"权益取自有资金，递延收入列在权益之外。","dm":207.9,"rank":6},"2006":{"rev":235.871,"cost":242.305,"wage":151.984,"pbt":4.849,"net":32.981,"assets":372.269,"equity":-4.113,"cash":9.355,"src":[28],"note":"权益取自有资金，递延收入列在权益之外。","dm":259.1,"rank":2},"2007":{"rev":273.191,"cost":270.638,"wage":154.389,"pbt":8.775,"net":6.821,"assets":397.336,"equity":2.708,"cash":2.691,"src":[29],"note":"权益取自有资金，递延收入列在权益之外。","dm":290.1,"rank":3},"2008":{"rev":288.289,"cost":292.63,"wage":168.356,"pbt":8.603,"net":10.069,"assets":455.774,"equity":12.777,"cash":4.617,"src":[29],"note":"权益取自有资金，递延收入列在权益之外。","dm":308.8,"rank":3},"2009":{"rev":343.033,"cost":361.702,"wage":201.312,"pbt":8.758,"net":6.652,"assets":510.144,"equity":20.844,"cash":10.269,"cfo":99.609,"cfi":-109.554,"cff":15.597,"src":[30],"note":"成本为耗材、人工、其他经营费用及折旧摊销之和。","dm":365.9,"rank":2},"2010":{"rev":371.526,"cost":459.241,"wage":234.811,"pbt":-82.593,"net":-79.643,"assets":489.518,"equity":-59.109,"cash":2.184,"cfo":19,"cfi":-112.145,"cff":85.06,"src":[30],"note":"成本为耗材、人工、其他经营费用及折旧摊销之和。","dm":398.1,"rank":2},"2011":{"rev":417.126,"cost":425.416,"wage":240.646,"pbt":-12.404,"net":-9.322,"assets":509.467,"equity":-68.654,"cash":60.237,"cfo":104.892,"cfi":-80.821,"cff":33.982,"src":[31],"note":"成本为耗材、人工、其他经营费用及折旧摊销之和。","dm":450.7,"rank":2},"2012":{"rev":439.179,"cost":423.228,"wage":233.312,"pbt":48.781,"net":48.781,"assets":451.277,"equity":-19.969,"cash":36.844,"cfo":101.784,"cfi":-109.027,"cff":-16.15,"src":[32,33],"note":"成本为耗材、人工、其他经营费用及折旧摊销之和。","dm":483,"rank":2},"2013":{"rev":445.73,"cost":425.045,"wage":237.817,"pbt":43.539,"net":32.488,"assets":503.185,"equity":12.427,"cash":70.924,"cfo":155.402,"cfi":-91.191,"cff":-30.131,"src":[33],"note":"成本为耗材、人工、其他经营费用及折旧摊销之和。","dm":482.6,"rank":2},"2014":{"rev":437.909,"cost":451.245,"wage":247.752,"pbt":54.812,"net":41.118,"assets":493.766,"equity":53.54,"cash":48.644,"cfo":81.317,"cfi":-69.179,"cff":-34.418,"src":[34],"note":"成本为耗材、人工、其他经营费用及折旧摊销之和。","rank":4,"dm":484.8},"2015":{"rev":504.561,"cost":568.43,"wage":340.367,"pbt":18.078,"net":15.15,"assets":615.239,"equity":68.608,"cash":76.114,"cfo":129.88,"cfi":-95.802,"cff":-6.608,"src":[35],"note":"成本为耗材、人工、其他经营费用及折旧摊销之和。","dm":560.8,"rank":2},"2016":{"rev":556.78,"cost":599.757,"wage":371.735,"pbt":35.839,"net":28.769,"assets":546.484,"equity":97.295,"cash":27.111,"cfo":42.38,"cfi":-60.515,"cff":-30.868,"src":[36],"note":"成本为耗材、人工、其他经营费用及折旧摊销之和。","dm":620.2,"rank":2},"2017":{"rev":579.48,"cost":628.547,"wage":377.934,"pbt":31.385,"net":18.134,"assets":760.199,"equity":115.347,"cash":92.817,"cfo":203.6,"cfi":-148.935,"cff":11.041,"src":[36,37],"note":"成本为耗材、人工、其他经营费用及折旧摊销之和。后续年报对本季收入进行了重分类，此处采用当期列报。","dm":648.3,"rank":3},"2018":{"rev":686.471,"cost":859.722,"wage":529.121,"pbt":20.148,"net":12.93,"assets":1016.225,"equity":128.197,"cash":40.347,"cfo":0.945,"cfi":-90.51,"cff":37.095,"src":[37],"note":"成本为耗材、人工、其他经营费用及折旧摊销之和。本季净利包含球员处置收益。","dm":690.4,"rank":2},"2019":{"rev":836.73,"cost":942.697,"wage":541.92,"pbt":3.556,"net":4.527,"assets":1358.998,"equity":132.607,"cash":158.362,"cfo":116.129,"cfi":-202.85,"cff":204.438,"src":[38],"note":"成本为耗材、人工、其他经营费用及折旧摊销之和。首次采用合并报表，期初现金为 40.645 百万欧元。","dm":840.8,"rank":1},"2020":{"rev":708.257,"cost":903.23,"wage":487.12,"pbt":-128.021,"net":-97.339,"assets":1474.027,"equity":35.187,"cash":162.206,"cfo":-46.418,"cfi":-155.242,"cff":205.504,"src":[38],"note":"成本为耗材、人工、其他经营费用及折旧摊销之和。按本期年报原始列报，后续更正未追溯调整。","dm":713.4,"rank":1},"2021":{"rev":575.447,"cost":856.235,"wage":489.59,"pbt":-555.361,"net":-481.318,"assets":1030.948,"equity":-450.732,"cash":60.411,"cfo":-132.131,"cfi":-20.169,"cff":50.505,"src":[39],"note":"成本为耗材、人工、其他经营费用及折旧摊销之和。另列的固定资产减值及处置净损失不计入本项成本。","dm":582.1,"rank":4},"2022":{"rev":627.986,"cost":789.762,"wage":457.246,"pbt":124.489,"net":97.577,"assets":1401.607,"equity":-353.213,"cash":378.227,"cfo":149.61,"cfi":107.934,"cff":60.273,"src":[39],"note":"成本为耗材、人工、其他经营费用及折旧摊销之和。净利包含无形资产处置损益，现金流分项相加存在千欧元级取整差。","dm":638.2,"rank":7},"2023":{"rev":795.927,"cost":1089.783,"wage":625.723,"pbt":422.949,"net":303.711,"assets":2776.874,"equity":-0.516,"cash":310.828,"cfo":-202.893,"cfi":-699.258,"cff":834.752,"src":[40],"note":"成本为耗材、人工、其他经营费用及折旧摊销之和。按本期年报原始列报，后续更正未追溯调整。","dm":800.1,"rank":4},"2024":{"rev":743.313,"cost":961.606,"wage":471.806,"pbt":-129.258,"net":-90.542,"assets":2625.919,"equity":-94.34,"cash":505.763,"cfo":-20.732,"cfi":101.477,"cff":114.19,"src":[41,42],"note":"成本为耗材、人工、其他经营费用及折旧摊销之和。按本期年报原始列报。次年重述本期净亏损为 180.349 百万欧元。","dm":760.3,"rank":6,"tv":235.9,"day":103.2,"biz":421.1},"2025":{"rev":964.203,"cost":926.108,"wage":509.955,"pbt":-8.377,"net":-16.949,"assets":2420.182,"equity":-152.679,"cash":296.475,"cfo":367.87,"cfi":-555.586,"cff":279.748,"src":[42],"note":"成本为耗材、人工、其他经营费用及折旧摊销之和。上年报表经重述，本季期初现金为 204.443 百万欧元。","dm":974.8,"rank":2,"tv":242.8,"day":209.7,"biz":522.3},"2026":{"rev":1000.885,"cost":1000.829,"wage":573.652,"pbt":-13.572,"net":-17.775,"assets":2731.783,"equity":-168.159,"cash":204.931,"cfo":-74.426,"cfi":-371.532,"cff":354.414,"src":[43],"note":"成本为耗材、人工、其他经营费用及折旧摊销之和。"}},"mun":{"1997":{"rev":87.939,"cost":61.738,"wage":21.847,"pbt":27.577,"net":19.028,"assets":131.454,"equity":72.418,"cash":23.244,"cfo":33.151,"cfi":-13.029,"cff":10.438,"src":[54],"note":"原曼联 PLC 合并报表。成本含销售成本，转会费另计。投资现金流合并资本开支与收购处置，利息和税款单列。","dm":116.3,"rank":1},"1998":{"rev":87.875,"cost":65.602,"wage":26.897,"pbt":27.839,"net":19.628,"assets":167.339,"equity":97.132,"cash":23.955,"cfo":39.948,"cfi":-34.231,"cff":-1.582,"src":[55],"note":"原曼联 PLC 合并报表。按 1998/99 年报重述，成本含销售成本及球员摊销。投资现金流合并资本开支与收购处置，利息和税款单列。","dm":132.4,"rank":1},"1999":{"rev":110.674,"cost":90.363,"wage":36.965,"pbt":22.411,"net":15.388,"assets":187.19,"equity":107.936,"cash":5.52,"cfo":32.514,"cfi":-23.405,"cff":-1.598,"src":[55],"note":"原曼联 PLC 合并报表。成本含销售成本、摊销及特殊项目。投资现金流合并资本开支与收购处置，利息和税款单列。","dm":163.2,"rank":1},"2000":{"rev":116.005,"cost":100.324,"wage":44.791,"pbt":16.788,"net":11.95,"equity":114.95,"src":[56,61],"note":"原曼联 PLC 合并报表。成本为营收减集团营业利润。工资据业绩简报。","dm":186.1,"rank":1},"2001":{"rev":129.569,"cost":110.135,"wage":50.002,"pbt":21.778,"net":14.379,"assets":218.409,"equity":120.457,"cash":0,"cfo":50.882,"cfi":-51.238,"cff":-1.456,"src":[58,56],"note":"原曼联 PLC 合并报表。成本为营收减集团营业利润。银行透支计入负债。投资现金流合并资本开支与收购处置，利息和税款单列。","dm":217.2,"rank":1},"2002":{"rev":146.062,"cost":130.644,"wage":69.999,"pbt":32.347,"net":25.039,"assets":245.735,"equity":137.443,"cash":0.933,"cfo":42.807,"cfi":-26.006,"cff":0,"src":[58,56],"note":"原曼联 PLC 合并报表。成本为营收减集团营业利润。投资现金流合并资本开支与收购处置，利息和税款单列。","dm":228.5,"rank":1},"2003":{"rev":173.001,"cost":146.23,"wage":79.517,"pbt":39.345,"net":29.781,"assets":266.714,"equity":156.418,"cash":28.576,"cfo":57.939,"cfi":-11.089,"cff":-0.623,"src":[56],"note":"原曼联 PLC 合并报表。投资现金流合并资本开支与收购处置，利息和税款单列。","dm":251.4,"rank":1},"2004":{"rev":169.08,"cost":139.17,"wage":76.874,"pbt":27.907,"net":19.421,"assets":283.397,"equity":173.354,"cash":36.048,"cfo":58.769,"cfi":-33.399,"cff":4.024,"src":[56],"note":"原曼联 PLC 合并报表。投资现金流合并资本开支与收购处置，利息和税款单列。","dm":259,"rank":1},"2005":{"rev":157.171,"cost":148.539,"wage":77.01,"pbt":10.764,"net":6.54,"assets":286.288,"equity":180.846,"cash":65.34,"cfo":43.517,"cfi":-4.912,"cff":2.711,"src":[57],"note":"原曼联 PLC 合并报表。本期 11 个月。投资现金流合并资本开支与收购处置，利息和税款单列。","dm":246.4,"rank":2},"2006":{"rev":173.171,"cost":210.35,"wage":96.096,"pbt":-137.743,"net":-135.283,"assets":845.945,"equity":137.509,"cash":6.029,"cfo":104.448,"cfi":-655.036,"cff":581.295,"src":[59],"note":"Red Football Shareholder 合并报表。本期 14 个月，投资现金流含收购俱乐部。投资现金流合并资本开支与收购处置，利息和税款单列。","dm":242.6,"rank":4},"2007":{"rev":210.081,"cost":202.962,"wage":92.31,"pbt":-62.575,"net":-58.156,"assets":914.794,"equity":79.702,"cash":62.129,"cfo":87.594,"cfi":-25.712,"cff":32.81,"src":[60],"note":"Red Football Shareholder 合并报表。投资现金流合并资本开支与收购处置，利息和税款单列。","dm":315.2,"rank":2},"2008":{"rev":256.239,"cost":255.313,"wage":121.08,"pbt":-44.78,"net":-42.966,"assets":877.951,"equity":36.089,"cash":49.745,"cfo":88.195,"cfi":-43.942,"cff":2.3,"src":[60],"note":"Red Football Shareholder 合并报表。净亏损含少数股东损益。投资现金流合并资本开支与收购处置，利息和税款单列。","dm":324.8,"rank":2},"2009":{"rev":278.476,"cost":235.131,"wage":123.12,"pbt":6.104,"net":5.26,"assets":993.644,"equity":6.538,"cash":150.53,"cfo":70.91,"cfi":40.178,"cff":-10.303,"src":[45,53],"note":"曼联上市集团合并口径。采用上市申报文件披露的历史数据。","dm":327,"rank":3},"2010":{"rev":286.416,"cost":235.491,"wage":131.689,"pbt":-44.273,"net":-47.484,"assets":989.67,"equity":-40.941,"cash":163.833,"cfo":53.109,"cfi":-35.119,"cff":-4.687,"src":[45],"note":"曼联上市集团合并口径。采用上市申报文件披露的历史数据。","dm":349.8,"rank":3},"2011":{"rev":331.441,"cost":272.653,"wage":152.915,"pbt":12.004,"net":12.99,"assets":1017.188,"equity":220.423,"cash":150.645,"cfo":-40.773,"cfi":-18.569,"cff":46.606,"src":[45],"note":"曼联上市集团合并口径。采用上市申报文件披露的历史数据。","dm":367,"rank":3},"2012":{"rev":320.32,"cost":285.139,"wage":161.688,"pbt":-4.664,"net":23.313,"assets":947.148,"equity":235.097,"cash":70.603,"cfo":30.911,"cfi":-72.249,"cff":-38.774,"src":[45],"note":"曼联上市集团合并口径。","dm":395.9,"rank":3},"2013":{"rev":363.189,"cost":310.337,"wage":180.523,"pbt":-8.793,"net":146.419,"assets":1118.311,"equity":447.96,"cash":94.433,"cfo":57.221,"cfi":-48.847,"cff":16.071,"src":[47,46],"note":"曼联上市集团合并口径。所得税抵免 1.55 亿英镑，净利润高于税前利润。","dm":423.8,"rank":4},"2014":{"rev":433.164,"cost":372.24,"wage":214.803,"pbt":40.503,"net":23.835,"assets":1215.711,"equity":498.65,"cash":66.365,"cfo":72.791,"cfi":-89.714,"cff":-4.997,"src":[47],"note":"曼联上市集团合并口径。","dm":518,"rank":2},"2015":{"rev":395.178,"cost":387.179,"wage":202.561,"pbt":-3.567,"net":-0.895,"assets":1301.588,"equity":477.918,"cash":155.752,"cfo":143.925,"cfi":-102.263,"cff":44.589,"src":[47],"note":"曼联上市集团合并口径。","dm":519.5,"rank":3},"2016":{"rev":515.694,"cost":436.709,"wage":232.242,"pbt":49.182,"net":36.598,"assets":1451.385,"equity":460.379,"cash":229.194,"cfo":186.092,"cfi":-104.82,"cff":-20.455,"src":[49,48],"note":"曼联上市集团合并口径。按 2019/20 年报五年比较数据口径。","dm":689,"rank":1},"2017":{"rev":581.254,"cost":511.315,"wage":263.464,"pbt":56.588,"net":39.209,"assets":1533.652,"equity":480.087,"cash":290.267,"cfo":227.66,"cfi":-150.968,"cff":-23.69,"src":[49,48],"note":"曼联上市集团合并口径。按 2019/20 年报五年比较数据口径。","dm":676.3,"rank":1},"2018":{"rev":589.758,"cost":564.006,"wage":295.935,"pbt":25.833,"net":-37.629,"assets":1545.744,"equity":427.104,"cash":242.022,"cfo":95.25,"cfi":-121.269,"cff":-22.401,"src":[49],"note":"曼联上市集团合并口径。按 2019/20 年报五年比较数据口径。","rank":3,"dm":665.8},"2019":{"rev":627.122,"cost":602.936,"wage":332.356,"pbt":27.476,"net":18.881,"assets":1496.525,"equity":415.202,"cash":307.637,"cfo":244.784,"cfi":-161.342,"cff":-27.076,"src":[49],"note":"曼联上市集团合并口径。","dm":711.5,"rank":3},"2020":{"rev":509.041,"cost":522.204,"wage":284.029,"pbt":-20.818,"net":-23.233,"assets":1383.466,"equity":351.232,"cash":51.539,"cfo":-3.82,"cfi":-212.846,"cff":-46.399,"src":[51,49],"note":"曼联上市集团合并口径。","dm":580.4,"rank":4},"2021":{"rev":494.117,"cost":538.424,"wage":322.6,"pbt":-24.027,"net":-92.216,"assets":1260.31,"equity":272.512,"cash":110.658,"cfo":113.083,"cfi":-99.373,"cff":47.641,"src":[51,50],"note":"曼联上市集团合并口径。","dm":558,"rank":5},"2022":{"rev":583.201,"cost":692.52,"wage":384.141,"pbt":-149.623,"net":-115.51,"assets":1293.665,"equity":127.508,"cash":121.223,"cfo":96.371,"cfi":-93.431,"cff":5.04,"src":[51],"note":"曼联上市集团合并口径。","dm":688.6,"rank":4},"2023":{"rev":648.401,"cost":681.117,"wage":331.374,"pbt":-32.574,"net":-28.678,"assets":1317.944,"equity":103.95,"cash":76.019,"cfo":95.769,"cfi":-140.16,"cff":-1.952,"src":[51],"note":"曼联上市集团合并口径。","dm":745.8,"rank":5},"2024":{"rev":661.755,"cost":768.53,"wage":364.719,"pbt":-130.724,"net":-113.159,"assets":1344.787,"equity":144.89,"cash":73.549,"cfo":85.671,"cfi":-171.204,"cff":86.231,"src":[51],"note":"曼联上市集团合并口径。","dm":770.6,"rank":4,"tv":258.1,"day":152.1,"biz":360.4},"2025":{"rev":666.514,"cost":733.686,"wage":313.256,"pbt":-39.664,"net":-33.023,"assets":1637.733,"equity":193.733,"cash":86.105,"cfo":72.702,"cfi":-274.675,"cff":209.582,"src":[52],"note":"曼联上市集团合并口径。","dm":793.1,"rank":8,"tv":205.8,"day":190.7,"biz":396.6},"2026":{"rev":677.649,"cost":701.895,"wage":302.025,"pbt":-46.985,"net":-42.954,"assets":1548.901,"equity":150.363,"cash":67.246,"cfo":178.715,"cfi":-229.574,"cff":35.308,"src":[52],"note":"曼联上市集团合并口径。"}},"mci":{"1997":{"rev":12.727,"cost":13.665,"wage":7.2,"pbt":-3.891,"assets":33.683,"equity":-4.229,"cash":1.46,"net":-3.891,"src":[62],"note":"曼城俱乐部单体报表，按 1998 年报所列，转会净额单列。经营支出含销售成本。"},"1998":{"rev":15.272,"cost":18.581,"wage":8.794,"pbt":-6.339,"assets":34.819,"equity":-10.568,"cash":0.016,"net":-6.339,"src":[62],"note":"曼城俱乐部单体报表，按 1998 年报所列，转会净额单列。经营支出含销售成本。"},"1999":{"rev":12.731,"cost":15.051,"wage":6.887,"pbt":-3.731,"assets":36.617,"equity":-9.4,"cash":0.009,"net":-3.731,"src":[63],"note":"曼城俱乐部单体报表，资产为固定资产与流动资产合计。"},"2000":{"rev":17.513,"cost":19.114,"wage":9.484,"pbt":-1.945,"assets":42.699,"equity":-11.345,"cash":1.745,"net":-1.945,"src":[63],"note":"曼城俱乐部单体报表，资产为固定资产与流动资产合计。"},"2001":{"rev":32.363,"cost":32.571,"wage":18.095,"pbt":-0.615,"assets":54.736,"equity":-11.96,"cash":0.012,"net":-0.615,"src":[64],"note":"曼城俱乐部单体报表，资产为固定资产与流动资产合计。"},"2002":{"rev":28.006,"cost":40.946,"wage":24.386,"pbt":-13.882,"assets":64.632,"equity":-25.842,"cash":0.016,"net":-13.882,"src":[64],"note":"曼城俱乐部单体报表，资产为固定资产与流动资产合计。"},"2003":{"rev":49.028,"cost":60.293,"wage":35.371,"pbt":-14.103,"assets":93.717,"equity":-39.945,"cash":0.011,"net":-14.103,"src":[65],"note":"曼城俱乐部单体报表，资产为固定资产与流动资产合计。"},"2004":{"rev":61.932,"cost":72.741,"wage":37.744,"pbt":-13.759,"assets":194.622,"equity":22.346,"cash":0.03,"net":-13.759,"src":[65],"note":"曼城俱乐部单体报表，资产为固定资产与流动资产合计。","dm":93.5,"rank":16},"2005":{"rev":60.864,"cost":68.924,"wage":37.677,"pbt":-12.405,"assets":181.666,"equity":5.235,"cash":7.365,"net":-12.405,"src":[66],"note":"曼城俱乐部单体报表，资产为固定资产与流动资产合计。","dm":90.1,"rank":17},"2006":{"rev":61.802,"cost":63.888,"wage":34.341,"pbt":13.211,"assets":182.004,"equity":18.446,"cash":9.722,"net":13.211,"src":[66],"note":"曼城俱乐部单体报表，资产为固定资产与流动资产合计。","dm":89.4,"rank":17},"2007":{"rev":56.925,"cost":64.317,"wage":36.381,"pbt":-7.952,"assets":206.193,"equity":40.117,"cash":7.199,"net":-7.952,"src":[67],"note":"曼城俱乐部单体报表，资产为固定资产与流动资产合计。"},"2008":{"rev":82.295,"cost":109.282,"wage":54.222,"pbt":-29.657,"assets":248.505,"equity":10.46,"cash":9.556,"net":-29.657,"src":[67],"note":"曼城俱乐部单体报表，资产为固定资产与流动资产合计。","dm":104,"rank":21},"2009":{"rev":87.033,"cost":160.631,"wage":82.633,"pbt":-92.562,"assets":336.096,"equity":-30.884,"cash":18.647,"cfo":-26.632,"cfi":-97.405,"cff":139.896,"net":-92.562,"src":[68],"note":"曼城集团合并口径。投资现金流列资本开支净额，利息等投资回报和融资服务另列。","dm":102.2,"rank":19},"2010":{"rev":125.05,"cost":251.159,"wage":133.306,"pbt":-121.3,"assets":501.564,"equity":293.459,"cash":34.601,"cfo":-84.391,"cfi":-164.263,"cff":271.455,"net":-121.3,"src":[68],"note":"曼城集团合并口径。投资现金流列资本开支净额，利息等投资回报和融资服务另列。","dm":152.8,"rank":11},"2011":{"rev":153.186,"cost":348.117,"wage":173.977,"pbt":-197.491,"net":-197.491,"assets":519.116,"equity":272.66,"cash":30.33,"cfo":-15.658,"cfi":-156.812,"cff":174.567,"src":[69],"note":"曼城有限公司合并报表。投资现金流取资本开支净额，利息收支单列。","dm":169.6,"rank":12},"2012":{"rev":231.14,"cost":348.031,"wage":201.789,"pbt":-98.705,"net":-97.857,"assets":545.352,"equity":326.358,"cash":12.6,"cfo":-53.176,"cfi":-124.878,"cff":166.392,"src":[69],"note":"曼城有限公司合并报表。投资现金流取资本开支净额，利息收支单列。","dm":285.6,"rank":7},"2013":{"rev":271,"cost":369.353,"wage":233.106,"pbt":-51.621,"net":-51.621,"assets":648.94,"equity":435.262,"cash":14.045,"cfo":-26.825,"cfi":-119.376,"cff":157.077,"src":[70],"note":"曼城有限公司合并报表。投资现金流取资本开支净额，利息收支单列。","dm":316.2,"rank":6},"2014":{"rev":346.512,"cost":366.16,"wage":205.044,"pbt":-22.929,"net":-22.929,"assets":774.804,"equity":572.333,"cash":21.401,"cfo":27.427,"cfi":-175.108,"cff":159.701,"src":[70],"note":"曼城有限公司合并报表。投资现金流取资本开支净额，利息收支单列。","rank":6,"dm":416.5},"2015":{"rev":351.766,"cost":350.613,"wage":193.821,"pbt":10.369,"net":10.749,"assets":875.8,"equity":676.251,"cash":74.752,"cfo":102.892,"cfi":-128.467,"cff":83.985,"src":[71],"note":"曼城有限公司合并报表。投资现金流取资本开支净额，利息收支单列。沿用该年报原列数据。","dm":463.5,"rank":6},"2016":{"rev":391.774,"cost":389.773,"wage":197.584,"pbt":19.589,"net":20.483,"assets":939.083,"equity":677.12,"cash":55.818,"cfo":70.46,"cfi":-86.763,"cff":-0.33,"src":[72],"note":"曼城有限公司合并报表。投资现金流取资本开支净额，利息收支单列。","dm":524.9,"rank":5},"2017":{"rev":473.375,"cost":506.004,"wage":264.133,"pbt":0.104,"net":1.088,"assets":1060.786,"equity":678.208,"cash":18.706,"cfo":144.624,"cfi":-176.579,"cff":-0.348,"src":[72],"note":"曼城有限公司合并报表。投资现金流取资本开支净额，利息收支单列。本期为 13 个月。","dm":527.7,"rank":5},"2018":{"rev":500.456,"cost":525.654,"wage":259.634,"pbt":10.438,"net":10.438,"assets":1206.665,"equity":746.642,"cash":27.855,"src":[73],"note":"曼城俱乐部公司按 FRS 101 豁免披露现金流量表。","dm":568.4,"rank":5},"2019":{"rev":535.169,"cost":560.314,"wage":315.257,"pbt":10.079,"net":10.079,"assets":1182.208,"equity":756.721,"cash":129.856,"src":[73],"note":"曼城俱乐部公司按 FRS 101 豁免披露现金流量表。","dm":610.6,"rank":6},"2020":{"rev":478.359,"cost":641.179,"wage":351.412,"pbt":-125.12,"net":-126.014,"assets":1099.605,"equity":630.707,"cash":17.838,"src":[74],"note":"曼城俱乐部公司按 FRS 101 豁免披露现金流量表。","dm":549.2,"rank":6},"2021":{"rev":569.849,"cost":629.837,"wage":354.689,"pbt":5.048,"net":2.367,"assets":1177.969,"equity":667.474,"cash":45.135,"src":[74,75],"note":"曼城俱乐部公司按 FRS 101 豁免披露现金流量表。权益按 2022/23 财报附注 25 重述。","dm":644.9,"rank":1},"2022":{"rev":613.014,"cost":640.488,"wage":353.881,"pbt":41.726,"net":41.726,"assets":1287.477,"equity":709.2,"cash":77.752,"src":[75],"note":"曼城俱乐部公司按 FRS 101 豁免披露现金流量表。权益按 2022/23 财报附注 25 重述。","dm":731,"rank":1},"2023":{"rev":712.768,"cost":753.862,"wage":422.895,"pbt":80.371,"net":80.371,"assets":1521.142,"equity":790.413,"cash":79.26,"src":[75],"note":"曼城俱乐部公司按 FRS 101 豁免披露现金流量表。","dm":825.9,"rank":2},"2024":{"rev":715.019,"cost":779.971,"wage":412.573,"pbt":73.757,"net":73.757,"assets":1533.211,"equity":864.645,"cash":53.767,"src":[76],"note":"曼城俱乐部公司按 FRS 101 豁免披露现金流量表。","dm":837.8,"rank":2,"tv":343.1,"day":88,"biz":406.5},"2025":{"rev":694.094,"cost":790.231,"wage":408.403,"pbt":-9.916,"net":-9.916,"assets":1984.912,"equity":858.374,"cash":173.724,"src":[76],"note":"曼城俱乐部公司按 FRS 101 豁免披露现金流量表。","dm":829.3,"rank":6,"tv":331.5,"day":89.3,"biz":408.4}},"liv":{"1997":{"rev":39.153,"cost":24.161,"wage":15.03,"pbt":7.579,"net":4.655,"assets":41.948,"equity":13.06,"cash":11.245,"cfo":12.492,"cfi":-5.868,"src":[77],"note":"截至 1997 年 5 月 2 日的单体报表。转会费另列，经营支出仅含直接经营成本。投资流量合并资本支出、转会和收购净额。","dm":51.9,"rank":9},"1998":{"rev":45.457,"cost":52.262,"wage":30.128,"pbt":-3.753,"net":-2.535,"assets":61.258,"equity":29.675,"cash":6.566,"cfo":21.111,"cfi":-21.663,"cff":-1.4,"src":[78],"note":"按重列的 15 个月财期列示。俱乐部公司单体。经营支出为直接经营成本加球员摊销。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":68.5,"rank":10},"1999":{"rev":45.265,"cost":55.795,"wage":36.273,"pbt":-8.061,"net":-5.109,"assets":89.89,"equity":46.147,"cash":7.04,"cfo":0.789,"cfi":-35.954,"cff":35.181,"src":[78],"note":"俱乐部公司单体。经营支出为直接经营成本加球员摊销。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":66.7,"rank":11},"2000":{"rev":46.609,"cost":65.004,"wage":40.107,"pbt":2.242,"net":0.758,"assets":106.086,"equity":46.905,"cash":14.161,"cfo":-2.78,"cfi":12.348,"cff":-1.9,"src":[79],"note":"俱乐部公司单体。经营支出为直接经营成本加球员摊销。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":73.8,"rank":19},"2001":{"rev":82.155,"cost":86.734,"wage":48.88,"pbt":0.406,"net":0.277,"assets":99.003,"equity":47.182,"cash":4.074,"cfo":16.92,"cfi":-22.699,"cff":-3.4,"src":[79],"note":"俱乐部公司单体。经营支出为直接经营成本加球员摊销。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":137.6,"rank":7},"2002":{"rev":98.668,"cost":101.762,"wage":56.031,"pbt":9.092,"net":6.041,"assets":125.867,"equity":51.522,"cash":4.272,"cfo":14.642,"cfi":-18.305,"cff":9.95,"src":[80],"note":"俱乐部公司单体。经营支出含销售成本及管理费用。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":153.5,"rank":5},"2003":{"rev":102.504,"cost":100.295,"wage":54.431,"pbt":3.641,"net":2.304,"assets":115.056,"equity":53.826,"cash":2.803,"cfo":24.698,"cfi":-19.195,"cff":-8.093,"src":[80],"note":"俱乐部公司单体。经营支出含销售成本及管理费用。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":149.4,"rank":8},"2004":{"rev":91.576,"cost":112.759,"wage":54.924,"pbt":-21.903,"net":-18.22,"assets":111.431,"equity":35.606,"cash":0.254,"cfo":12.448,"cfi":-6.162,"cff":-4.796,"src":[81],"note":"俱乐部公司单体。经营支出含销售成本及管理费用。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":139.5,"rank":10},"2005":{"rev":121.054,"cost":122.999,"wage":64.233,"pbt":9.463,"net":7.533,"assets":140.785,"equity":43.139,"cash":0.678,"cfo":17.04,"cfi":-19.149,"cff":-2.275,"src":[81],"note":"俱乐部公司单体。经营支出含销售成本及管理费用。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":181.2,"rank":8},"2006":{"rev":119.499,"cost":130.127,"wage":68.868,"pbt":-4.931,"net":-4.027,"assets":143.114,"equity":40.326,"cash":0.52,"cfo":22.142,"cfi":-28.655,"cff":-4.646,"src":[82],"note":"俱乐部公司单体。经营支出含销售成本及管理费用。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":176,"rank":10},"2007":{"rev":133.91,"cost":159.577,"wage":77.589,"pbt":-21.655,"net":-20.622,"assets":168.735,"equity":19.704,"cash":0.441,"cfo":39.996,"cfi":-54.435,"cff":0.17,"src":[82],"note":"俱乐部公司单体。经营支出含销售成本及管理费用。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","rank":8,"dm":206.5},"2008":{"rev":159.052,"cost":161.763,"wage":89.729,"pbt":10.199,"net":8.368,"assets":255.474,"equity":28.072,"cash":16.284,"cfo":22.863,"cfi":-56.8,"cff":86.96,"src":[83],"note":"俱乐部公司单体。经营支出含销售成本及管理费用。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","rank":8,"dm":207.4},"2009":{"rev":177.324,"cost":185.589,"wage":100.459,"pbt":-16.084,"net":-14.033,"assets":270.656,"equity":14.039,"cash":27.157,"cfo":36.471,"cfi":-45.15,"cff":23.018,"src":[83],"note":"俱乐部公司单体。经营支出含销售成本及管理费用。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":217,"rank":7},"2010":{"rev":184.542,"cost":209.93,"wage":121.085,"pbt":-19.88,"net":-19.935,"assets":251.656,"equity":-5.896,"cash":18.928,"cfo":23.26,"cfi":-16.788,"cff":-11.59,"src":[84],"note":"俱乐部公司单体。经营支出含销售成本及管理费用。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":225.3,"rank":8},"2011":{"rev":183.64,"cost":273.36,"wage":134.768,"pbt":-49.317,"net":-49.408,"assets":274.032,"equity":45.78,"cash":2.534,"cfo":4.714,"cfi":-43.795,"cff":26.146,"src":[84],"note":"俱乐部公司单体。经营支出含销售成本及管理费用。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":203.3,"rank":9},"2012":{"rev":168.998,"cost":204.17,"wage":118.671,"pbt":-40.522,"net":-40.522,"assets":224.389,"equity":5.258,"cash":4.923,"cfo":-1.09,"cfi":-16.478,"cff":23.638,"src":[85],"note":"本财年为 10 个月。俱乐部公司单体。经营支出含销售成本及管理费用。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":233.2,"rank":9},"2013":{"rev":206.115,"cost":238.802,"wage":132.24,"pbt":-49.793,"net":-49.85,"assets":230.32,"equity":-44.592,"cash":3.071,"cfo":24.977,"cfi":-47.422,"cff":23.678,"src":[85],"note":"俱乐部公司单体。经营支出含销售成本及管理费用。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":240.6,"rank":12},"2014":{"rev":255.647,"cost":249.375,"wage":143.749,"pbt":0.92,"net":0.413,"assets":225.358,"equity":-44.179,"cash":0.488,"cfo":52.312,"cfi":-60.096,"cff":8.445,"src":[86],"note":"俱乐部公司单体。经营支出含销售成本及管理费用。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":305.9,"rank":9},"2015":{"rev":297.947,"cost":290.605,"wage":166.085,"pbt":59.974,"net":59.508,"assets":367.096,"equity":84.294,"cash":4.055,"cfo":64.647,"cfi":-98.23,"cff":39.94,"src":[86],"note":"俱乐部公司单体。经营支出含销售成本及管理费用。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":391.8,"rank":9},"2016":{"rev":301.765,"cost":359.798,"wage":208.258,"pbt":-19.779,"net":-21.27,"assets":443.808,"equity":59.458,"cash":8.176,"cfo":36.735,"cfi":-95.245,"cff":62.631,"src":[87],"note":"俱乐部公司单体。经营支出含销售成本及管理费用。","dm":403.8,"rank":9},"2017":{"rev":364.246,"cost":357.358,"wage":207.526,"pbt":39.797,"net":39.138,"assets":481.495,"equity":98.542,"cash":4.012,"cfo":71.012,"cfi":-90.776,"cff":15.6,"src":[87],"note":"俱乐部公司单体。经营支出含销售成本及管理费用。","dm":424.2,"rank":9},"2018":{"rev":455.089,"cost":447.814,"wage":263.615,"pbt":125.135,"net":106.006,"assets":666.265,"equity":208.215,"cash":10.314,"cfo":101.231,"cfi":-65.068,"cff":-29.9,"src":[88],"note":"俱乐部合并报表。经营支出含销售成本及管理费用。","dm":513.7,"rank":7},"2019":{"rev":533.022,"cost":532.45,"wage":309.917,"pbt":41.905,"net":33.392,"assets":744.539,"equity":248.227,"cash":37.525,"cfo":128.941,"cfi":-81.73,"cff":-20,"src":[88],"note":"俱乐部合并报表。经营支出含销售成本及管理费用。","dm":604.7,"rank":7},"2020":{"rev":489.86,"cost":560.105,"wage":325.572,"pbt":-46.317,"net":-39.452,"assets":748.971,"equity":208.775,"cash":149.293,"cfo":91.935,"cfi":-119.183,"cff":139.016,"src":[89],"note":"俱乐部合并报表。经营支出含销售成本及管理费用。","dm":558.6,"rank":5},"2021":{"rev":487.365,"cost":527.755,"wage":314.354,"pbt":-4.762,"net":-9.535,"assets":693.441,"equity":199.24,"cash":31.535,"cfo":19.789,"cfi":-67.177,"cff":-70.37,"src":[89],"note":"俱乐部合并报表。经营支出含销售成本及管理费用。","dm":550.4,"rank":7},"2022":{"rev":594.271,"cost":612.346,"wage":366.092,"pbt":7.469,"net":2.436,"assets":677.124,"equity":201.669,"cash":13.541,"cfo":110.446,"cfi":-88.44,"cff":-40,"src":[90],"note":"俱乐部合并报表。经营支出含销售成本及管理费用。","dm":701.7,"rank":3},"2023":{"rev":593.836,"cost":632.06,"wage":372.881,"pbt":-9.005,"net":-6.93,"assets":720.953,"equity":194.632,"cash":3.394,"cfo":84.739,"cfi":-132.886,"cff":38,"src":[90],"note":"俱乐部合并报表。经营支出含销售成本及管理费用。","dm":682.9,"rank":7},"2024":{"rev":613.764,"cost":683.439,"wage":386.086,"pbt":-57.104,"net":-43.478,"assets":828.328,"equity":151.268,"cash":7.504,"cfo":75.433,"cfi":-188.464,"cff":117.141,"src":[91],"note":"俱乐部合并报表。经营支出含销售成本及管理费用。","dm":714.7,"rank":8,"tv":240.2,"day":132,"biz":342.5},"2025":{"rev":702.722,"cost":745.121,"wage":427.727,"pbt":15.212,"net":8.273,"assets":815.608,"equity":159.541,"cash":2.541,"cfo":103.599,"cfi":-78.832,"cff":-29.73,"src":[91],"note":"俱乐部合并报表。经营支出含销售成本及管理费用。","dm":836.1,"rank":5,"tv":320.7,"day":149.8,"biz":365.7}},"ars":{"1997":{"src":[92],"note":"阿森纳足球俱乐部原报表。费用扣除其他收入，转会费单列。","rev":27.158,"cost":25.258,"wage":15.279,"pbt":-1.575,"net":-1.268,"assets":37.275,"equity":8.767,"cash":1.492,"cfo":5.003,"dm":36,"rank":20},"1998":{"src":[92],"note":"阿森纳足球俱乐部原报表。费用扣除其他收入，转会费单列。","rev":40.391,"cost":33.224,"wage":21.882,"pbt":5.932,"net":4.067,"assets":57.769,"equity":12.834,"cash":25.365,"cfo":26.17,"dm":60.8,"rank":13},"1999":{"src":[93],"note":"阿森纳足球俱乐部，费用扣除其他收入并加回球员注册摊销。采用次年重列数。","rev":48.623,"cost":48.616,"wage":26.478,"pbt":2.068,"net":1.308,"assets":76.327,"equity":26.968,"cash":13.464,"cfo":0.057,"dm":71.5,"rank":10},"2000":{"src":[93],"note":"阿森纳足球俱乐部，费用扣除其他收入并加回球员注册摊销。","rev":61.26,"cost":62.261,"wage":33.97,"pbt":21.215,"net":14.11,"assets":104.752,"equity":41.078,"cash":7.261,"cfo":10.124,"dm":97.5,"rank":11},"2001":{"src":[94],"note":"按 2002 年报的集团合并口径列示。","rev":64.689,"cost":79.89,"wage":40.651,"pbt":31.367,"net":26.272,"assets":172.625,"equity":92.765,"cash":47.553,"cfo":0.072,"dm":107,"rank":13},"2002":{"src":[94],"note":"按 2002 年报的集团合并口径列示。","rev":90.967,"cost":116.562,"wage":61.453,"pbt":-22.343,"net":-20.562,"assets":153.745,"equity":72.203,"cash":14.68,"cfo":-15.806,"dm":140.6,"rank":8},"2003":{"src":[95],"note":"集团合并收支包含房地产开发。","rev":117.831,"cost":113.786,"wage":60.569,"pbt":4.529,"net":4.008,"assets":223.781,"equity":76.211,"cash":1.351,"cfo":0.562,"dm":149.6,"rank":7},"2004":{"src":[95],"note":"集团合并收支包含房地产开发。","rev":156.887,"cost":146.631,"wage":69.889,"pbt":10.577,"net":8.152,"assets":340.662,"equity":84.363,"cash":26.003,"cfo":40.671,"dm":173.6,"rank":6},"2005":{"src":[96],"note":"集团合并收支包含房地产开发。","rev":138.395,"cost":120.757,"wage":66.012,"pbt":19.265,"net":8.293,"assets":479.198,"equity":122.656,"cash":71.629,"cfo":81.159,"dm":171.3,"rank":10},"2006":{"src":[96],"note":"集团合并收支包含房地产开发。","rev":137.237,"cost":141.176,"wage":82.965,"pbt":15.885,"net":7.902,"assets":647.593,"equity":130.558,"cash":35.598,"cfo":41.074,"dm":192.4,"rank":9},"2007":{"src":[97],"note":"集团合并收支包含房地产开发。","rev":200.843,"cost":177.467,"wage":89.703,"pbt":5.573,"net":2.816,"assets":731.295,"equity":133.374,"cash":73.857,"cfo":77.332,"dm":263.9,"rank":5},"2008":{"src":[97],"note":"集团合并收支包含房地产开发。","rev":222.97,"cost":196.237,"wage":101.302,"pbt":36.668,"net":25.726,"assets":834.313,"equity":159.1,"cash":93.264,"cfo":-21.013,"dm":264.4,"rank":6},"2009":{"src":[98],"note":"集团合并收支包含房地产开发。现金含短期存款。","rev":313.339,"cost":274.826,"wage":103.978,"pbt":45.512,"net":35.23,"assets":833.409,"equity":194.33,"cash":99.617,"cfo":62.305,"dm":263,"rank":5},"2010":{"src":[98],"note":"集团合并收支包含房地产开发。现金含短期存款。","rev":379.856,"cost":344.305,"wage":110.733,"pbt":55.968,"net":60.992,"assets":736.674,"equity":255.322,"cash":127.607,"cfo":176.56,"dm":274.1,"rank":5},"2011":{"src":[99],"note":"集团合并收支包含房地产开发。现金含短期存款。","rev":255.692,"cost":233.786,"wage":124.401,"pbt":14.776,"net":12.633,"assets":713.245,"equity":267.955,"cash":160.229,"cfo":53.142,"dm":251.1,"rank":6},"2012":{"src":[99],"note":"集团合并收支包含房地产开发。现金含短期存款。","rev":243.013,"cost":259.337,"wage":143.448,"pbt":36.588,"net":29.593,"assets":765.625,"equity":297.548,"cash":153.625,"cfo":27.694,"dm":290.3,"rank":6},"2013":{"src":[100],"note":"集团合并收支包含房地产开发。现金含短期存款。","rev":280.374,"cost":308.655,"wage":154.49,"pbt":6.654,"net":5.805,"assets":788.41,"equity":303.355,"cash":153.457,"cfo":53.359,"dm":284.3,"rank":8},"2014":{"src":[100],"note":"集团合并收支包含房地产开发。现金含短期存款。","rev":301.872,"cost":291.808,"wage":166.403,"pbt":4.668,"net":7.271,"assets":834.622,"equity":310.618,"cash":207.878,"cfo":96.169,"dm":359.3,"rank":8},"2015":{"src":[101],"note":"采用 2016 年报按 FRS 102 重列的数值。合并收支含房地产业务，经营现金流按年报单列缴税前金额。","rev":344.524,"cost":336.811,"wage":192.259,"pbt":18.192,"net":14.816,"assets":919.365,"equity":325.311,"cash":228.167,"cfo":102.395,"cfi":-59.633,"cff":-20.267,"dm":435.5,"rank":7},"2016":{"src":[101],"note":"合并收支含房地产业务，经营现金流按年报单列缴税前金额。","rev":353.539,"cost":340.35,"wage":195.387,"pbt":2.867,"net":1.649,"assets":877.513,"equity":328.061,"cash":226.459,"cfo":93.841,"cfi":-66.928,"cff":-20.29,"dm":468.5,"rank":7},"2017":{"src":[102],"note":"合并收支含房地产业务，经营现金流按年报单列缴税前金额。","rev":423.957,"cost":371.971,"wage":199.395,"pbt":44.607,"net":35.286,"assets":884.34,"equity":363.368,"cash":180.116,"cfo":109.045,"cfi":-127.289,"cff":-20.337,"dm":487.6,"rank":6},"2018":{"src":[102],"note":"合并收支含房地产业务，经营现金流按年报单列缴税前金额。","rev":403.269,"cost":445.278,"wage":240.06,"pbt":70.214,"net":56.554,"assets":1029.056,"equity":419.916,"cash":231.344,"cfo":123.279,"cfi":-39.874,"cff":-20.199,"dm":439.2,"rank":9},"2019":{"src":[103],"note":"合并收支含房地产业务，经营现金流按年报单列缴税前金额。","rev":395.559,"cost":428.201,"wage":234.922,"pbt":-32.215,"net":-27.074,"assets":922.09,"equity":392.852,"cash":166.957,"cfo":29.86,"cfi":-73.979,"cff":-20.159,"rank":11,"dm":445.2},"2020":{"src":[103],"note":"合并收支含房地产业务，经营现金流按年报单列缴税前金额。","rev":344.527,"cost":443.486,"wage":234.478,"pbt":-54.022,"net":-47.778,"assets":936.423,"equity":345.078,"cash":109.974,"cfo":22.502,"cfi":-70.4,"cff":-5.185,"dm":388,"rank":11},"2021":{"src":[104],"note":"合并收支含房地产业务，经营现金流按年报单列缴税前金额。","rev":328.222,"cost":426.096,"wage":244.438,"pbt":-127.204,"net":-107.291,"assets":787.878,"equity":237.755,"cash":18.777,"cfo":50.045,"cfi":-102.875,"cff":-41.317,"dm":366.5,"rank":11},"2022":{"src":[104],"note":"合并收支含房地产业务，经营现金流按年报单列缴税前金额。","rev":371.907,"cost":432.892,"wage":212.345,"pbt":-45.481,"net":-45.482,"assets":833.086,"equity":192.293,"cash":29.956,"cfo":90.94,"cfi":-90.381,"cff":10.621,"dm":433.5,"rank":10},"2023":{"src":[105],"note":"合并收支含房地产业务，经营现金流按年报单列缴税前金额。","rev":466.685,"cost":521.929,"wage":234.766,"pbt":-52.124,"net":-52.124,"assets":954.896,"equity":145.54,"cash":42.769,"cfo":136.936,"cfi":-166.242,"cff":41.359,"dm":532.6,"rank":10},"2024":{"src":[106],"note":"合并收支含房地产业务，经营现金流按年报单列缴税前金额。","rev":616.58,"cost":664.974,"wage":327.822,"pbt":-17.687,"net":-17.687,"assets":1049.597,"equity":127.852,"cash":66.819,"cfo":176.057,"cfi":-205.783,"cff":53.776,"dm":716.5,"rank":7,"tv":305.4,"day":153.4,"biz":257.8},"2025":{"src":[106],"note":"合并收支含房地产业务，经营现金流按年报单列缴税前金额。","rev":690.998,"cost":754.206,"wage":346.804,"pbt":-1.348,"net":-1.377,"assets":1029.502,"equity":126.465,"cash":55.994,"cfo":147.937,"cfi":-161.08,"cff":2.318,"dm":821.7,"rank":7,"tv":324.6,"day":183.1,"biz":314}},"che":{"1997":{"rev":23.7,"pbt":-0.4,"net":-0.4,"equity":48,"src":[123],"note":"Chelsea Village 集团 1998 年业绩公告所列的 1997 财年比较数，金额精确至十万英镑。"},"1998":{"rev":88.307,"cost":86.39,"wage":26.982,"pbt":2.101,"net":2.101,"assets":187.731,"equity":64.573,"cash":35.198,"cfo":1.279,"cfi":-38.196,"cff":69.792,"src":[107,123],"note":"集团收入含旅行社 EDT 的 3,310 万英镑收入。Chelsea Village 集团。经营支出按直接成本、管理费用及球员摊销合计。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":71.5,"rank":9},"1999":{"rev":91.531,"cost":92.315,"wage":31.798,"pbt":-0.507,"net":-0.713,"assets":187.955,"equity":69.517,"cash":14.463,"cfo":11.373,"cfi":-25.144,"cff":-1.38,"src":[107],"note":"Chelsea Village 集团。经营支出按直接成本、管理费用及球员摊销合计。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":87,"rank":4},"2000":{"rev":106.771,"cost":110.75,"wage":48.765,"pbt":-3.502,"net":-3.502,"assets":251.111,"equity":101.073,"cash":42.222,"cfo":21.222,"cfi":-19.607,"cff":31.732,"src":[108],"note":"Chelsea Village 集团。经营支出按直接成本、管理费用及球员摊销合计。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":122,"rank":7},"2001":{"rev":93.627,"cost":113.228,"wage":51.714,"pbt":-11.09,"net":-11.09,"assets":268.015,"equity":94.232,"cash":12.619,"cfo":14.138,"cfi":-38.93,"cff":-0.547,"src":[109],"note":"Chelsea Village 集团。经营支出按直接成本、管理费用及球员摊销合计。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":118.4,"rank":10},"2002":{"rev":115.319,"cost":129.308,"wage":57.251,"pbt":-16.451,"net":-16.451,"assets":261.604,"equity":83.353,"cash":1.984,"cfo":26.664,"cfi":-31.666,"cff":-0.347,"src":[109],"note":"Chelsea Village 集团。经营支出按直接成本、管理费用及球员摊销合计。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":143.4,"rank":7},"2003":{"rev":109.934,"cost":128.059,"wage":55.865,"pbt":-26.53,"net":-26.53,"assets":231.625,"equity":55.013,"cash":3.928,"cfo":16.694,"cfi":-2.024,"cff":-0.266,"src":[110],"note":"Chelsea Village 集团。经营支出按直接成本、管理费用及球员摊销合计。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":133.8,"rank":10},"2004":{"rev":152.123,"cost":228.812,"wage":115.565,"pbt":-87.829,"net":-87.88,"assets":366.741,"equity":67.134,"cash":13.489,"cfo":-13.118,"cfi":-141.532,"cff":171.227,"src":[111],"note":"经营支出含特殊经营项目。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":217,"rank":4},"2005":{"rev":146.572,"cost":270.181,"wage":108.887,"pbt":-140.437,"net":-140.437,"assets":382.465,"equity":61.697,"cash":23.477,"cfo":-6.857,"cfi":-140.849,"cff":161.118,"src":[112],"note":"按 2006 年报重列。经营支出含特殊经营项目。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":220.8,"rank":5},"2006":{"rev":150.016,"cost":237.607,"wage":114.002,"pbt":-80.233,"net":-80.233,"assets":423.952,"equity":81.464,"cash":2.812,"cfo":-32.277,"cfi":-94.464,"cff":108.953,"src":[112],"note":"经营支出含特殊经营项目。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":221,"rank":6},"2007":{"rev":187.54,"cost":268.05,"wage":132.817,"pbt":-74.791,"net":-74.791,"assets":370.102,"equity":6.672,"cash":9.88,"cfo":-6.221,"cfi":-61.014,"cff":77.528,"src":[113],"note":"经营支出含特殊经营项目。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":283,"rank":4},"2008":{"rev":210.186,"cost":297.21,"wage":171.62,"pbt":-66.403,"net":-65.672,"assets":430.49,"equity":-59,"cash":5.339,"cfo":-20.78,"cfi":-85.052,"cff":102.857,"src":[113],"note":"经营支出含特殊经营项目。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":268.9,"rank":5},"2009":{"rev":203.304,"cost":276.311,"wage":165.608,"pbt":-44.308,"net":-44.395,"assets":365.895,"equity":236.605,"cash":5.702,"cfo":-13.103,"cfi":-4.162,"cff":17.249,"src":[114],"note":"经营支出含特殊经营项目。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":242.3,"rank":6},"2010":{"rev":205.797,"cost":275.945,"wage":172.553,"pbt":-70.393,"net":-70.878,"assets":311.69,"equity":162.325,"cash":20.558,"cfo":-11.66,"cfi":15.455,"cff":11.024,"src":[114],"note":"经营支出含特殊经营项目。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":255.9,"rank":6},"2011":{"rev":222.262,"cost":308.466,"wage":189.539,"pbt":-67.418,"net":-67.655,"assets":378.131,"equity":95.403,"cash":17.554,"cfo":-5.522,"cfi":-66.648,"cff":69.036,"src":[115],"note":"经营支出含特殊经营项目。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","rank":5,"dm":253.1},"2012":{"rev":255.738,"cost":301.733,"wage":171.036,"pbt":1.378,"net":1.378,"assets":456.886,"equity":263.181,"cash":16.986,"cfo":-27.278,"cfi":-44.618,"cff":71.177,"src":[115],"note":"经营支出含特殊经营项目。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":322.6,"rank":5},"2013":{"rev":255.772,"cost":321.036,"wage":176.568,"pbt":-50.712,"net":-49.44,"assets":482.295,"equity":298.946,"cash":26.107,"cfo":1.234,"cfi":-76.424,"cff":84.154,"src":[116],"note":"经营支出含特殊经营项目。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":303.4,"rank":7},"2014":{"rev":319.843,"cost":366.009,"wage":190.581,"pbt":19.068,"net":18.416,"assets":573.031,"equity":370.609,"cash":19.902,"cfo":49.996,"cfi":-106.514,"cff":50.904,"src":[116],"note":"经营支出含特殊经营项目。旧准则利税另列，投资流量按资本开支、金融投资及并购净额合计。","dm":387.9,"rank":7},"2015":{"rev":314.287,"cost":377.762,"wage":215.647,"pbt":-21.308,"net":-22.032,"assets":545.534,"equity":371.608,"cash":0.83,"cfo":15.205,"cfi":-64.65,"cff":29.625,"src":[117],"note":"经营支出含销售成本、管理费用及单列特殊经营项目。","dm":420,"rank":8},"2016":{"rev":329.122,"cost":450.456,"wage":222.406,"pbt":-69.789,"net":-70.616,"assets":589.613,"equity":285.554,"cash":27.127,"cfo":29.997,"cfi":-17.611,"cff":13.903,"src":[117],"note":"经营支出含销售成本、管理费用及单列特殊经营项目。","dm":447.4,"rank":8},"2017":{"rev":361.308,"cost":414.691,"wage":219.659,"pbt":15.646,"net":15.261,"assets":664.44,"equity":305.219,"cash":32.986,"cfo":63.123,"cfi":-39.427,"cff":-17.833,"src":[118],"note":"经营支出含销售成本、管理费用及单列特殊经营项目。","dm":428,"rank":8},"2018":{"rev":443.449,"cost":490.463,"wage":244.084,"pbt":67.461,"net":62.033,"assets":755.346,"equity":392.623,"cash":31.679,"cfo":67.594,"cfi":-106.537,"cff":37.635,"src":[118],"note":"经营支出含销售成本、管理费用及单列特殊经营项目。","dm":505.7,"rank":8},"2019":{"rev":446.741,"cost":609.407,"wage":285.55,"pbt":-101.786,"net":-96.571,"assets":876.443,"equity":463.681,"cash":36.58,"cfo":-58.819,"cfi":-173.985,"cff":237.705,"src":[119],"note":"经营支出含销售成本、管理费用及单列特殊经营项目。","dm":513.1,"rank":9},"2020":{"rev":407.402,"cost":518.966,"wage":283.48,"pbt":35.652,"net":32.473,"assets":880.688,"equity":511.255,"cash":17.077,"cfo":31.58,"cfi":-34.161,"cff":-16.899,"src":[119],"note":"经营支出含销售成本、管理费用及单列特殊经营项目。","dm":469.7,"rank":8},"2021":{"rev":434.863,"cost":630.287,"wage":332.905,"pbt":-155.939,"net":-153.422,"assets":823.358,"equity":400.689,"cash":16.366,"cfo":68.878,"cfi":-95.539,"cff":25.972,"src":[120],"note":"经营支出含销售成本、管理费用及单列特殊经营项目。","dm":493.1,"rank":8},"2022":{"rev":481.278,"cost":723.707,"wage":340.249,"pbt":-121.355,"net":-121.282,"assets":874.041,"equity":440.827,"cash":54.184,"cfo":-88.395,"cfi":-5.748,"cff":131.93,"src":[120],"note":"经营支出含销售成本、管理费用及单列特殊经营项目。","dm":568.3,"rank":8},"2023":{"rev":512.467,"cost":761.055,"wage":403.962,"pbt":-90.1,"net":-89.769,"assets":1234.823,"equity":351.055,"cash":87.889,"cfo":174.078,"cfi":-565.87,"cff":425.5,"src":[121],"note":"利润含向关联公司出售酒店等固定资产的收益。经营支出含销售成本、管理费用及单列特殊经营项目。","dm":589.4,"rank":9},"2024":{"rev":468.486,"cost":682.16,"wage":338.021,"pbt":128.4,"net":129.606,"assets":1844.488,"equity":795.658,"cash":36.025,"cfo":-10.191,"cfi":-411.37,"cff":369.7,"src":[122],"note":"利润含向关联公司出售女足子公司所得的 1.987 亿英镑收益。经营支出含销售成本、管理费用及单列特殊经营项目。","dm":545.5,"rank":10,"tv":189.9,"day":93.3,"biz":262.3},"2025":{"rev":490.857,"cost":799.514,"wage":359.265,"pbt":-262.444,"net":-262.647,"assets":1540.408,"equity":872.302,"cash":49.009,"cfo":-355.204,"cfi":38.086,"cff":330,"src":[122],"note":"经营支出含销售成本、管理费用及单列特殊经营项目。","dm":584.1,"rank":10,"tv":241.8,"day":103.2,"biz":239}},"tot":{"1997":{"src":[124],"note":"7 月结账，旧准则将球员交易单列在营业费用之外。","rev":27.874,"cost":19.225,"wage":12.057,"pbt":7.573,"net":7.345,"assets":73.314,"equity":43.868,"cash":9.078,"cfo":9.852,"dm":36.8,"rank":16},"1998":{"src":[125],"note":"7 月结账，费用合计销售成本、行政费用与球员注册摊销。","rev":31.189,"cost":32.9,"wage":16.98,"pbt":-0.97,"net":-3.162,"assets":70.765,"equity":40.128,"cash":0.414,"cfo":9.971,"dm":47,"rank":18},"1999":{"src":[125],"note":"7 月结账，费用合计销售成本、行政费用与球员注册摊销。","rev":42.585,"cost":42.755,"wage":21.699,"pbt":1.293,"net":0.846,"assets":80.718,"equity":41.148,"cash":0,"cfo":13.531,"dm":62.7,"rank":15},"2000":{"src":[126],"note":"营业费用合计销售成本与行政费用。","rev":47.974,"cost":52.016,"wage":26.174,"pbt":-0.757,"net":0.058,"assets":95.608,"equity":41.244,"cash":0,"cfo":7.433,"dm":76.4,"rank":17},"2001":{"src":[126],"note":"年结日由 7 月改为 6 月，本期仅含 11 个月。","rev":48.396,"cost":50.083,"wage":25.077,"pbt":-3.471,"net":-2.363,"assets":80.058,"equity":38.881,"cash":0,"cfo":8.34,"dm":80,"rank":16},"2002":{"src":[127],"note":"营业费用合计销售成本与行政费用。","rev":65.033,"cost":69.711,"wage":36.576,"pbt":0.946,"net":0.467,"assets":83.889,"equity":37.663,"cash":0,"cfo":17.621,"dm":100.4,"rank":16},"2003":{"src":[127],"note":"营业费用合计销售成本与行政费用。","rev":66.506,"cost":74.17,"wage":38.024,"pbt":-7.118,"net":-6.425,"assets":74.874,"equity":31.238,"cash":2.401,"cfo":7.514,"dm":95.6,"rank":15},"2004":{"src":[128],"note":"净利润取扣除非权益股份财务费用前的税后损益。","rev":66.324,"cost":67.513,"wage":34.556,"pbt":-2.464,"net":-2.642,"assets":93.295,"equity":42.264,"cash":11.497,"cfo":14.892,"dm":100.1,"rank":14},"2005":{"src":[128],"note":"净利润取扣除非权益股份财务费用前的税后损益。","rev":70.55,"cost":70.479,"wage":33.142,"pbt":4.91,"net":4.203,"assets":102.699,"equity":45.813,"cash":9.976,"cfo":21.146,"dm":104.5,"rank":13},"2006":{"src":[129],"rev":74.141,"cost":83.561,"wage":40.656,"pbt":0.618,"net":-1.575,"assets":135.416,"equity":29.956,"cash":34.581,"cfo":33.65,"dm":107.2,"rank":15},"2007":{"src":[129],"rev":103.091,"cost":92.448,"wage":43.804,"pbt":27.716,"net":18.895,"assets":184.364,"equity":48.56,"cash":28.283,"cfo":8.523,"dm":153.1,"rank":10},"2008":{"src":[130],"rev":114.788,"cost":124.298,"wage":52.921,"pbt":2.987,"net":0.969,"assets":217.194,"equity":42.61,"cash":35.283,"cfo":29.569,"cfi":-37.196,"cff":14.627,"dm":145,"rank":14},"2009":{"src":[130],"rev":113.012,"cost":132.721,"wage":60.468,"pbt":33.398,"net":23.164,"assets":291.406,"equity":62.063,"cash":19.622,"cfo":25.932,"cfi":-53.477,"cff":11.884,"dm":132.7,"rank":15},"2010":{"src":[131],"rev":119.814,"cost":136.606,"wage":67.073,"pbt":-6.539,"net":-6.647,"assets":288.169,"equity":70.501,"cash":11.285,"cfo":17.466,"cfi":-50.477,"cff":24.674,"dm":146.3,"rank":12},"2011":{"src":[131],"rev":163.486,"cost":170.642,"wage":91.063,"pbt":0.402,"net":0.669,"assets":291.968,"equity":81.483,"cash":20.65,"cfo":66.388,"cfi":-58.373,"cff":1.35,"dm":181,"rank":11},"2012":{"src":[132],"rev":144.156,"cost":154.961,"wage":90.206,"pbt":-7.304,"net":-4.283,"assets":281.688,"equity":76.897,"cash":15.702,"cfo":22.14,"cfi":-35.118,"cff":8.03,"rank":14,"dm":178.2},"2013":{"src":[132],"rev":147.392,"cost":162.274,"wage":96.087,"pbt":3.682,"net":1.528,"assets":272.364,"equity":78.425,"cash":3.211,"cfo":7.073,"cfi":8.223,"cff":-27.787,"dm":172,"rank":14},"2014":{"src":[133],"rev":180.541,"cost":201.165,"wage":100.4,"pbt":80.03,"net":65.261,"assets":439.4,"equity":183.686,"cash":38.535,"cfo":79.038,"cfi":-61.081,"cff":17.367,"rank":13,"dm":215.5},"2015":{"src":[133],"rev":196.377,"cost":200.923,"wage":100.832,"pbt":12.053,"net":9.396,"assets":409.243,"equity":183.013,"cash":10.723,"cfo":38.351,"cfi":-52.253,"cff":-13.91,"dm":257.5,"rank":12},"2016":{"src":[134],"rev":209.77,"cost":194.228,"wage":100.042,"pbt":38.45,"net":33.037,"assets":625.348,"equity":206.05,"cash":172.56,"cfo":116.091,"cfi":-36.469,"cff":82.215,"dm":279.7,"rank":12},"2017":{"src":[135],"note":"按 2018 年报附注 28 重列的比较数字。","rev":309.674,"cost":276.704,"wage":126.915,"pbt":51.687,"net":36.185,"assets":840.73,"equity":222.219,"cash":200.054,"cfo":206.812,"cfi":-214.916,"cff":35.598,"rank":11,"dm":359.5},"2018":{"src":[135],"rev":380.697,"cost":296.678,"wage":147.606,"pbt":138.909,"net":112.953,"assets":1299.369,"equity":335.172,"cash":100.636,"cfo":96.015,"cfi":-474.797,"cff":279.364,"dm":428.3,"rank":10},"2019":{"src":[136],"rev":460.695,"cost":359.039,"wage":178.602,"pbt":87.356,"net":68.552,"assets":1694.5,"equity":403.724,"cash":123.484,"cfo":243.689,"cfi":-415.952,"cff":195.111,"dm":521.1,"rank":8},"2020":{"src":[136],"note":"营收取合并损益表列报的营业收入，已扣特殊调整。","rev":391.862,"cost":431.752,"wage":181.28,"pbt":-67.724,"net":-63.916,"assets":1873.029,"equity":339.808,"cash":226.176,"cfo":74.701,"cfi":-140.388,"cff":168.379,"dm":445.7,"rank":9},"2021":{"src":[137],"note":"营收取合并损益表列报的营业收入，已扣特殊调整。","rev":360.405,"cost":422.73,"wage":204.875,"pbt":-80.189,"net":-83.801,"assets":1742.949,"equity":256.007,"cash":147.569,"cfo":-17.113,"cfi":-83.744,"cff":22.25,"dm":406.2,"rank":10},"2022":{"src":[137],"note":"营收取合并损益表列报的营业收入，已扣特殊调整。","rev":443.415,"cost":483.247,"wage":209.18,"pbt":-61.328,"net":-50.117,"assets":1860.351,"equity":177.244,"cash":226.5,"cfo":83.602,"cfi":-100.646,"cff":95.975,"dm":523,"rank":9},"2023":{"src":[138],"note":"现金按现金流量表扣除资金池透支后列示。房产重估计入其他综合收益。","rev":549.633,"cost":615.054,"wage":251.121,"pbt":-94.674,"net":-86.794,"assets":2419.205,"equity":637.526,"cash":173.883,"cfo":86.529,"cfi":-219.107,"cff":79.961,"dm":631.5,"rank":8},"2024":{"src":[139],"note":"营业收入不含另列的其他收入。","rev":517.763,"cost":589.209,"wage":221.929,"pbt":-26.03,"net":-26.226,"assets":2464.824,"equity":656.045,"cash":78.974,"cfo":91.68,"cfi":-185.33,"cff":-1.259,"dm":615,"rank":9,"tv":194.7,"day":123.2,"biz":297.2},"2025":{"src":[139],"note":"营业收入不含另列的其他收入。","rev":564.881,"cost":668.229,"wage":255.811,"pbt":-120.628,"net":-94.666,"assets":2396.022,"equity":620.214,"cash":20.413,"cfo":62.301,"cfi":-153.977,"cff":33.115,"dm":672.6,"rank":9,"tv":192.4,"day":150.5,"biz":329.7}}},"sources":[["皇马 2015/16 管理报告 · 历年经营收入、现金与权益","https://static.realmadrid.com/StaticFiles/RealMadrid/img/pdf/Informe_de_Gestion_2015_16.pdf"],["皇马官方 · 2025/26 财务摘要","https://www.realmadrid.com/en-US/news/club/latest-news/el-real-madrid-cierra-la-temporada-2025-2026-con-los-mayores-ingresos-y-el-mayor-ebitda-de-su-historia-28-07-2026"],["《国家报》1996/97 会员大会财务结果","https://elpais.com/diario/1997/09/15/deportes/874274407_850215.html"],["《国家报》1997/98 财报与上年比较","https://elpais.com/diario/1998/09/12/deportes/905551212_850215.html"],["《国家报》1998/99 赛季财务结果","https://elpais.com/diario/1999/10/02/deportes/938815204_850215.html"],["欧洲央行 · 西班牙比塞塔法定换算率","https://www.ecb.europa.eu/euro/exchange/es/html/index.es.html"],["马德里自治大学 · 皇马历年税前利润（图 3.8）","https://repositorio.uam.es/bitstream/10486/2536/1/1376_alcaide_nuevos_francisco.pdf#page=166"],["皇马 2005/06 财报 · 第 138、147–150 页，含历史表","https://es.slideshare.net/slideshow/informe-econmico-real-madrid-2005-2006/52491428"],["J. M. Gay de Liébana · 皇马与巴萨历年财务比较（第 12、129 页）","https://s.libertaddigital.com/doc/madridbara-debate-economico-29865439.pdf"],["Europa Press · 皇马 2006/07 财务结果","https://www.europapress.es/economia/noticia-economia-empresas-real-madrid-cierra-mejor-ejercicio-historia-ingresos-351-millonesun-20-mas-20070903174613.html"],["Hala Madrid 案例 · 2003/04 实际业绩（附表 11）","https://www.academia.edu/32153328/Hala_Madrid_Dirigiendo_el_Club_del_siglo"],["皇马 2008/09 合并财报 · 含上年旧准则报表（附注 21.3）","https://static.realmadrid.com/StaticFiles/RealMadrid/img/pdf/InformeRmEconomica08_09_doblePAG.pdf"],["皇马 2010/11 合并财报 · 含上年比较","https://static.realmadrid.com/StaticFiles/RealMadrid/img/pdf/GroupManagementReport2011_web_021211.pdf"],["皇马 2012/13 合并财报 · 含上年比较","https://www.realmadrid.com/StaticFiles/RealMadrid/img/pdf/M_Rm_InfomeAnualEconomico_1213_eng_260913.pdf"],["皇马 2014/15 财报 · 含上年合并比较（第 28–29 页）","https://es.scribd.com/document/574759264/2014-2015"],["巴利亚多利德大学 · 皇马合并现金流量表（表 4.1.1）","https://uvadoc.uva.es/bitstream/handle/10324/27601/TFG-E-424.pdf"],["皇马 2016/17 财报 · 含上年比较","https://es.scribd.com/document/629638122/EEFF-Real-Madrid-2017-cortado"],["皇马 2018/19 财报 · 含上年比较","https://www.scribd.com/document/711093644/Management-Report-Real-Madrid-2019"],["皇马 2020/21 财报 · 含上年比较","https://es.scribd.com/document/640716187/Informe-Economico-Real-Madrid-2020-21"],["皇马 2022/23 合并财报 · 含上年比较","https://es.scribd.com/document/745282694/Informe-Economico-RealMadrid-2023"],["皇马 2024/25 合并财报 · 含上年比较（第 40–44 页）","https://www.scribd.com/document/990301327/Management-Report-Financial-Statements-Real-Madrid-2024-2025"],["皇马官网 · 逐年财报原件索引","https://www.realmadrid.com/es-ES/el-club/transparencia/informes-economicos"],["IESE 商学院 · 皇马与巴萨经营比较（图 1、附录 1 表 1）","https://www.iese.edu/media/research/pdfs/OP-06-12-E.pdf"],["巴萨 1996/97 俱乐部年报 · PDF 第 69 页起","https://www.fcbarcelona.com/fcbarcelona/document/2025/05/19/4c511106-e45f-4b84-9469-b15d9cc6b99a/ES-CAT-AHFCB-200-H-200000-1996-97-.0.pdf#page=69"],["巴萨 1998/99 俱乐部年报 · PDF 第 94 页起","https://www.fcbarcelona.com/fcbarcelona/document/2025/05/21/58bb089d-abe0-4663-826f-89cf572176c1/MEM_CLUB_1998_99_CAT.pdf#page=94"],["巴萨 2000/01 俱乐部年报 · PDF 第 110 页起","https://www.fcbarcelona.com/fcbarcelona/document/2025/05/21/1240a4f0-758d-4ebb-b2c3-f69ba2c49f58/MEM_CLUB_2000_01_CAT.pdf#page=110"],["巴萨 2001/02 俱乐部年报 · PDF 第 116 页起","https://www.fcbarcelona.com/fcbarcelona/document/2025/05/21/9a0f4858-7bf8-413b-8f16-b719738435e1/MEM_CLUB_2001_02_CAT.pdf#page=116"],["巴萨 2003/04 俱乐部年报 · PDF 第 132 页起","https://media3.fcbarcelona.com/media/asset_publics/resources/000/006/554/original/MEMORIA__CLUB_CAST_03-04.v1321547517.pdf#page=132"],["巴萨 2005/06 俱乐部年报 · PDF 第 133 页起","https://media1.fcbarcelona.com/media/asset_publics/resources/000/006/557/original/MEMORIA_CLUB_CAST_05-06.v1321547793.pdf#page=133"],["巴萨 2007/08 俱乐部年报 · PDF 第 158 页起","https://www.fcbarcelona.com/fcbarcelona/document/2025/05/22/86dc0457-85b8-4b73-8122-8de9d022c516/MEM_CLUB_CAS_2007_08.pdf#page=158"],["巴萨 2009/10 俱乐部年报 · PDF 第 163 页起","https://media4.fcbarcelona.com/media/asset_publics/resources/000/001/975/original/Memoria_Club_09-10_CASTE_BAIXA.v1312907825.pdf#page=163"],["巴萨 2010/11 俱乐部年报 · PDF 第 170 页起","https://media2.fcbarcelona.com/media/asset_publics/resources/000/006/514/original/MC_10_11_CAST_BAIXA_PER_WEB.v1321522118.pdf#page=170"],["巴萨 2011/12 俱乐部年报 · PDF 第 169 页起","https://media2.fcbarcelona.com/media/asset_publics/resources/000/029/279/original/Memoria_Club_2011-12_CAST_baixa.v1348336406.pdf#page=169"],["巴萨 2012/13 俱乐部年报 · PDF 第 164 页起","https://www.fcbarcelona.com/fcbarcelona/document/2025/05/22/dda3db5c-5d95-465a-bbb5-133717225856/MEM_CLUB_2012_13_CAS_compressed.pdf#page=164"],["巴萨 2013/14 俱乐部年报 · PDF 第 178 页起","https://www.fcbarcelona.com/fcbarcelona/document/2025/05/22/2668cba6-a256-4f0b-ac6a-204a56fd7d73/MEM_CLUB_2013_14_CAS_compressed.pdf#page=178"],["巴萨 2014/15 俱乐部年报 · PDF 第 186 页起","https://media3.fcbarcelona.com/media/asset_publics/resources/000/199/374/original/MEMORIA_CLUB_14_15_CASTELLANO.v1448467303.pdf#page=186"],["巴萨 2016/17 俱乐部年报 · PDF 第 240 页起","https://media-public.fcbarcelona.com/20157/19635353/894029/1.0/894029.pdf?t=1519319821000#page=240"],["巴萨 2017/18 俱乐部年报 · PDF 第 234 页起","https://fcbarcelona-static-files.s3.amazonaws.com/fcbarcelona/document/2019/01/09/a7e30fb3-19e4-4bb6-8a78-1b957bb25065/MEMORIA_CLUB_2017_18_CAS-opti.pdf#page=234"],["巴萨 2019/20 合并财报 · PDF 第 20 页起","https://www.fcbarcelona.com/fcbarcelona/document/2021/01/21/5b3141b5-2f06-4d02-8d10-e262df0b6063/BALANC_ECONOMIC_ENG_compressed.pdf#page=20"],["巴萨 2021/22 合并财报 · PDF 第 8 页起","https://www.fcbarcelona.com/fcbarcelona/document/2023/04/04/35255462-863a-4633-8d1e-fb4e8a74305d/3.2-Annual-Account.pdf#page=8"],["巴萨 2022/23 合并财报 · PDF 第 12 页起","https://www.fcbarcelona.com/fcbarcelona/document/2024/02/22/303cef7f-3089-4b01-87fe-22cd0fc148bc/ENG-CONSOLIDATED-ANNUAL.pdf#page=12"],["巴萨 2023/24 合并财报 · PDF 第 10 页起","https://www.fcbarcelona.com/fcbarcelona/document/2024/11/25/c8574ab3-fe4d-4a27-8b03-a500f9f003c3/Annual-accounts-EN.pdf#page=10"],["巴萨 2024/25 合并财报 · PDF 第 12 页起","https://www.fcbarcelona.com/fcbarcelona/document/2025/11/19/1df3fa17-ffd2-4c7b-a4c4-445c7b6e3ab9/Annual-accounts-and-auditing_ENG.pdf#page=12"],["巴萨 2025/26 合并财报 · PDF 第 12 页起","https://www.fcbarcelona.com/fcbarcelona/document/2026/10/15/39e277df-1bf8-4361-bcb7-942e566cb3aa/Annual-accounts-and-auditing_ENG.pdf#page=12"],["欧盟理事会 · 西班牙比塞塔法定换算率","https://eur-lex.europa.eu/legal-content/ES/TXT/PDF/?uri=CELEX%3A01998R2866-20260101#page=2"],["Manchester United plc · 2011/12 Form 20-F","https://www.sec.gov/Archives/edgar/data/1549107/000104746912009744/a2211282z20-f.htm"],["Manchester United plc · 2013/14 Form 20-F/A","https://www.sec.gov/Archives/edgar/data/1549107/000104746915001409/a2223185z20-fa.htm"],["Manchester United plc · 2015/16 Form 20-F","https://www.sec.gov/Archives/edgar/data/1549107/000104746916015489/a2229659z20-f.htm"],["Manchester United plc · 2017/18 Form 20-F","https://www.sec.gov/Archives/edgar/data/1549107/000104746918006489/a2236485z20-f.htm"],["Manchester United plc · 2019/20 Form 20-F","https://www.sec.gov/Archives/edgar/data/1549107/000110465920117718/tm2023793-1_20f.htm"],["Manchester United plc · 2021/22 Form 20-F","https://www.sec.gov/Archives/edgar/data/1549107/000110465922102671/manu-20220630x20f.htm"],["Manchester United plc · 2023/24 Form 20-F","https://www.sec.gov/Archives/edgar/data/1549107/000110465924099826/manu-20240630x20f.htm"],["Manchester United plc · 2025/26 Form 20-F","https://www.sec.gov/Archives/edgar/data/1549107/000110465926110384/manu-20260630x20f.htm"],["Manchester United · 2012 Form F-1/A","https://www.sec.gov/Archives/edgar/data/1549107/000104746912007537/a2210287zf-1a.htm"],["Manchester United PLC · 1997/98 财报","https://find-and-update.company-information.service.gov.uk/company/02570509/filing-history/NzA2MTU3OTFhZGlxemtjeA/document"],["Manchester United PLC · 1998/99 财报","https://find-and-update.company-information.service.gov.uk/company/02570509/filing-history/MTMxMjk0NjQxYWRpcXprY3g/document"],["Manchester United PLC · 2003/04 财报","https://find-and-update.company-information.service.gov.uk/company/02570509/filing-history/ODcyMjAzNjZhZGlxemtjeA/document"],["Manchester United PLC · 2004/05 财报","https://find-and-update.company-information.service.gov.uk/company/02570509/filing-history/NTI3MzcyMjhhZGlxemtjeA/document"],["Manchester United PLC · 2001/02 财报","https://catarina.udlap.mx/u_dl_a/tales/documentos/lcp/garcia_v_j/apendiceD.pdf"],["Red Football Shareholder Ltd · 2006/07 财报","https://find-and-update.company-information.service.gov.uk/company/05321162/filing-history/MjAwNDMyNTIwMGFkaXF6a2N4/document"],["Red Football Shareholder Ltd · 2007/08 财报","https://find-and-update.company-information.service.gov.uk/company/05321162/filing-history/MjAyOTkwNzE3NWFkaXF6a2N4/document"],["Manchester United PLC · 2000/01 业绩简报第 12 页","https://www.slideserve.com/albert/click-to-download"],["Manchester City FC · 1998 年报","https://find-and-update.company-information.service.gov.uk/company/00040946/filing-history/NzI2NDcxNDlhZGlxemtjeA/document"],["Manchester City FC · 2000 年报","https://find-and-update.company-information.service.gov.uk/company/00040946/filing-history/MTk4MTUyMDBhZGlxemtjeA/document"],["Manchester City FC · 2002 年报","https://find-and-update.company-information.service.gov.uk/company/00040946/filing-history/MTkwODU0OThhZGlxemtjeA/document"],["Manchester City FC · 2004 年报","https://find-and-update.company-information.service.gov.uk/company/00040946/filing-history/MTIzMjExMTQzYWRpcXprY3g/document"],["Manchester City FC · 2006 年报","https://find-and-update.company-information.service.gov.uk/company/00040946/filing-history/MTczOTg2MTU3YWRpcXprY3g/document"],["Manchester City FC · 2008 年报","https://find-and-update.company-information.service.gov.uk/company/00040946/filing-history/MjAzMDEzMDMwOGFkaXF6a2N4/document"],["Manchester City Group · 2010 年报","https://find-and-update.company-information.service.gov.uk/company/02989498/filing-history/MzAzMjg0OTk5MWFkaXF6a2N4/document"],["Manchester City Ltd · 2011/12 财报","https://find-and-update.company-information.service.gov.uk/company/02989498/filing-history/MzA3Mzk4NjQ3MmFkaXF6a2N4/document"],["Manchester City Ltd · 2013/14 财报","https://www.mancity.com/meta/media/wmjphjp2/2014-mancity-annual-and-financial-report.pdf"],["Manchester City Ltd · 2014/15 财报","https://www.mancity.com/meta/media/xjjjtsix/2015-mancity-annual-and-financial-report.pdf"],["Manchester City Ltd · 2016/17 财报","https://www.mancity.com/meta/media/frnny0dk/2017-mancity-annual-and-financial-report.pdf"],["Manchester City FC Ltd · 2018/19 财报","https://www.mancity.com/meta/media/fffhltwo/2019-mancity-financial-report.pdf"],["Manchester City FC Ltd · 2020/21 财报","https://www.mancity.com/meta/media/4mgbqcvt/2021-mancity-financial-report.pdf"],["Manchester City FC Ltd · 2022/23 财报","https://www.mancity.com/meta/media/uirfn4d4/2023-mancity-financial-report.pdf"],["Manchester City FC Ltd · 2024/25 财报","https://www.mancity.com/meta/media/segc5nti/mcfc_-financial_-report_2025.pdf"],["Liverpool FC 1997 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/00035668/filing-history/Mjk1OTk0NjlhZGlxemtjeA/document"],["Liverpool FC 1999 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/00035668/filing-history/NTg5MjkxNjlhZGlxemtjeA/document"],["Liverpool FC 2001 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/00035668/filing-history/Njk1ODA5ODZhZGlxemtjeA/document"],["Liverpool FC 2003 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/00035668/filing-history/MTE2ODMwNzcyYWRpcXprY3g/document"],["Liverpool FC 2005 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/00035668/filing-history/MTU3NDA3MTkxYWRpcXprY3g/document"],["Liverpool FC 2007 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/00035668/filing-history/MjAwNTYyMzk3OWFkaXF6a2N4/document"],["Liverpool FC 2009 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/00035668/filing-history/MzAxNDkxNzc1N2FkaXF6a2N4/document"],["Liverpool FC 2011 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/00035668/filing-history/MzA1Njg3MjAzM2FkaXF6a2N4/document"],["Liverpool FC 2013 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/00035668/filing-history/MzA5NTYyMTIwOWFkaXF6a2N4/document"],["Liverpool FC 2015 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/00035668/filing-history/MzE0MzE3NzAwOWFkaXF6a2N4/document"],["Liverpool FC 2017 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/00035668/filing-history/MzE5OTQ1MTcyM2FkaXF6a2N4/document"],["Liverpool FC 2019 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/00035668/filing-history/MzI1ODU3MzgwN2FkaXF6a2N4/document"],["Liverpool FC 2021 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/00035668/filing-history/MzMzMTQ3NTI1NGFkaXF6a2N4/document"],["Liverpool FC 2023 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/00035668/filing-history/MzQxMzIyNTA2NWFkaXF6a2N4/document"],["Liverpool FC 2025 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/00035668/filing-history/MzUwNzg0MzI1NmFkaXF6a2N4/document"],["Arsenal FC · 1998 年报","https://find-and-update.company-information.service.gov.uk/company/00109244/filing-history/NjQ5Mzc4NTlhZGlxemtjeA/document"],["Arsenal FC · 2000 年报","https://find-and-update.company-information.service.gov.uk/company/00109244/filing-history/NjIxNzcwNTBhZGlxemtjeA/document"],["Arsenal Holdings · 2002 年报","https://find-and-update.company-information.service.gov.uk/company/04250459/filing-history/MTIxMzEyNzA5YWRpcXprY3g/document"],["Arsenal Holdings · 2004 年报","https://find-and-update.company-information.service.gov.uk/company/04250459/filing-history/MTUxNTgzMzI0YWRpcXprY3g/document"],["Arsenal Holdings · 2006 年报","https://find-and-update.company-information.service.gov.uk/company/04250459/filing-history/MTczNjUyOTg3YWRpcXprY3g/document"],["Arsenal Holdings · 2008 年报","https://www.arsenal.com/media/93452/download"],["Arsenal Holdings · 2010 年报","https://www.arsenal.com/sites/default/files/documents/Arsenal_Holdings_plc_-_Annual_09_10.pdf"],["Arsenal Holdings · 2012 年报","https://www.arsenal.com/sites/default/files/documents/Arsenal_Holdings_plc_-_Annual_11_12.pdf"],["Arsenal Holdings · 2014 年报","https://www.arsenal.com/sites/default/files/documents/Arsenal_Holdings_plc_-_Annual_13_14.pdf"],["Arsenal Holdings · 2016 年报","https://www.arsenal.com/sites/default/files/documents/Arsenal_Holdings_plc_Annual_Review_201516_0.pdf"],["Arsenal Holdings · 2018 年报","https://www.arsenal.com/sites/default/files/documents/Arsenal%20Holdings%20Limited%20-%20Group%20Annual%20Report%20ye%2031-5-18%20final.pdf"],["Arsenal Holdings · 2020 年报","https://www.arsenal.com/media/284069/download"],["Arsenal Holdings · 2022 年报","https://www.arsenal.com/media/359811/download"],["Arsenal Holdings · 2024 年报","https://www.arsenal.com/media/472382/download"],["Arsenal Holdings · 2025 年报","https://find-and-update.company-information.service.gov.uk/company/04250459/filing-history/MzUwNzE0ODU1NmFkaXF6a2N4/document"],["Chelsea 1999 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/02536231/filing-history/MTUyNjQyODA0YWRpcXprY3g/document"],["Chelsea 2000 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/02536231/filing-history/MTUyODA0NDZhZGlxemtjeA/document"],["Chelsea 2002 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/02536231/filing-history/NTY4MTU5MzlhZGlxemtjeA/document"],["Chelsea 2003 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/02536231/filing-history/ODI4MzQwNzlhZGlxemtjeA/document"],["Chelsea 2005 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/02536231/filing-history/ODMyMDc3NTdhZGlxemtjeA/document"],["Chelsea 2006 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/02536231/filing-history/MTc2NjYzNjUyYWRpcXprY3g/document"],["Chelsea 2008 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/02536231/filing-history/MjAyNjE2Nzg5NGFkaXF6a2N4/document"],["Chelsea 2010 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/02536231/filing-history/MzAzMTU0MDYzOGFkaXF6a2N4/document"],["Chelsea 2012 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/02536231/filing-history/MzA3MDcyNjIxOGFkaXF6a2N4/document"],["Chelsea 2014 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/02536231/filing-history/MzExNDY3NzI3MmFkaXF6a2N4/document"],["Chelsea 2016 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/02536231/filing-history/MzE2NjMwNjg5MWFkaXF6a2N4/document"],["Chelsea 2018 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/02536231/filing-history/MzIyMzk3MDA5OGFkaXF6a2N4/document"],["Chelsea 2020 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/02536231/filing-history/MzI5MTA2NDMxM2FkaXF6a2N4/document"],["Chelsea 2022 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/02536231/filing-history/MzM3NDg3MzQ5MGFkaXF6a2N4/document"],["Chelsea 2023 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/02536231/filing-history/MzQxNzE0MTU2NWFkaXF6a2N4/document"],["Chelsea 2025 年报 · Companies House","https://find-and-update.company-information.service.gov.uk/company/02536231/filing-history/MzUxNDEyMjMwN2FkaXF6a2N4/document"],["Chelsea Village PLC 1998 年度业绩公告 · ADVFN","https://uk.advfn.com/stock-market/london/cavendish-CAV/share-news/Chelsea-Village-PLC-Final-Results/836421"],["Tottenham Hotspur · 1997 年报","https://find-and-update.company-information.service.gov.uk/company/01706358/filing-history/MTUwNjkwOTE1YWRpcXprY3g/document"],["Tottenham Hotspur · 1999 年报","https://find-and-update.company-information.service.gov.uk/company/01706358/filing-history/MTI0Nzk2Nzg0YWRpcXprY3g/document"],["Tottenham Hotspur · 2001 年报","https://find-and-update.company-information.service.gov.uk/company/01706358/filing-history/MTI3OTc0NTIxYWRpcXprY3g/document"],["Tottenham Hotspur · 2003 年报","https://find-and-update.company-information.service.gov.uk/company/01706358/filing-history/MjM2NzIwNTFhZGlxemtjeA/document"],["Tottenham Hotspur · 2005 年报","https://find-and-update.company-information.service.gov.uk/company/01706358/filing-history/MTE4NTgxMjEzYWRpcXprY3g/document"],["Tottenham Hotspur · 2007 年报","https://www.tottenhamhotspur.com/media/1559/2007-tottenham-hotspur-plc-annual-report.pdf?mobilev2=true"],["Tottenham Hotspur · 2009 年报","https://www.tottenhamhotspur.com/media/1561/2009-tottenham-hotspur-plc-annual-report.pdf"],["Tottenham Hotspur · 2011 年报","https://www.tottenhamhotspur.com/media/1563/2011-tottenham-hotspur-plc-annual-report.pdf?mobilev2=true"],["Tottenham Hotspur · 2013 年报","https://www.tottenhamhotspur.com/media/1565/2013-tottenham-hotspur-plc-annual-report.pdf"],["Tottenham Hotspur · 2015 年报","https://find-and-update.company-information.service.gov.uk/company/01706358/filing-history/MzE0NTY1NDc5MGFkaXF6a2N4/document"],["Tottenham Hotspur · 2017 年报","https://www.tottenhamhotspur.com/media/10293/tottenham-hotspur-limited-300617-annual-report-2017.pdf"],["Tottenham Hotspur · 2018 年报","https://www.tottenhamhotspur.com/media/16757/tottenham-hotspur-limited-30-6-18.pdf"],["Tottenham Hotspur · 2020 年报","https://www.tottenhamhotspur.com/media/33788/financial-results-year-end-30-june-2020.pdf"],["Tottenham Hotspur · 2022 年报","https://www.tottenhamhotspur.com/media/4hodwa2a/tottenham-hotspur-limited-300622-signed.pdf"],["Tottenham Hotspur · 2023 年报","https://www.tottenhamhotspur.com/media/v24hfkyo/tottenham-hotspur-limited-300623.pdf"],["Tottenham Hotspur · 2025 年报","https://resources.thfc.pulselive.com/thfc/document/2026/04/02/7909b5bc-9c0d-439a-bca9-c2f27b9c9f4d/AR-2025.pdf"]],"fx":{"1997":[1.323458,1.4499],"1998":[1.50645,1.511],"1999":[1.47205,1.5374],"2000":[1.592242,1.5882],"2001":[1.626858,1.6434],"2002":[1.610783,1.5515],"2003":[1.516175,1.4234],"2004":[1.4582,1.505],"2005":[1.4607,1.4952],"2006":[1.461133,1.456],"2007":[1.480375,1.4805],"2008":[1.365683,1.2636],"2009":[1.172883,1.1682],"2010":[1.138742,1.2082],"2011":[1.167175,1.1261],"2012":[1.184683,1.2416],"2013":[1.212717,1.174],"2014":[1.199017,1.2436],"2015":[1.314683,1.3879],"2016":[1.337267,1.2646],"2017":[1.1637,1.1403],"2018":[1.128992,1.1378],"2019":[1.134683,1.1225],"2020":[1.140233,1.1123],"2021":[1.129142,1.1639],"2022":[1.180575,1.165],"2023":[1.150258,1.165],"2024":[1.164442,1.1811],"2025":[1.189858,1.1768],"2026":[1.150558,1.1577]}};
+
+'use strict';
+const $=id=>document.getElementById(id), qsa=(s,el=document)=>[...el.querySelectorAll(s)];
+const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paths={
+ book:'M12 6Q7 3 2 5v15q5-2 10 0 5-2 10 0V5q-5-2-10 1v14',
+ download:'M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4',
+ calendar:'M6 5h12q3 0 3 3v10q0 3-3 3H6q-3 0-3-3V8q0-3 3-3ZM3 10h18M8 3v4m8-4v4',
+ down:'m6 9 6 6 6-6',close:'M5 5l14 14M19 5 5 19',
+ uptrend:'M3 17 10 10l4 4 7-8m-7 0h7v7',downtrend:'M3 7l7 7 4-4 7 8m-7 0h7v-7',
+ assets:'M2 9 12 3l10 6H2zm2 12h16m-15-3v-6m5 6v-6m4 6v-6m5 6v-6',
+ debt:'M3 7h17q1 0 1 2v10q0 1-2 1H5q-2 0-2-2V6q0-1 2-1l12-2v4m4 5h-6v4h6m-3-2h.2',
+ coins:'M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0',
+ bars:'M4 20v-6h3v6zm7 0V8h3v12zm7 0V3h3v17z',
+ zoom:'M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5',small:'M8 3v5H3m18 0h-5V3m0 18v-5h5M3 16h5v5',
+ link:'M10 5H5q-2 0-2 2v12q0 2 2 2h12q2 0 2-2v-5M14 3h7v7M10 14 21 3',
+ compare:'M7 20V4L3 8m14-4v16l4-4',higher:'M12 20V4m-6 6 6-6 6 6',lower:'M12 4v16m-6-6 6 6 6-6',
+ next:'m9 5 7 7-7 7',sheet:'M14 3H5v18h14V8l-5-5Zm0 0v6h5M9 13h6m-6 4h4',
+ rise:'M6 18 18 6H8m10 0v10',fall:'m6 6 12 12H8m10 0V8',
+ play:'M6 3.8Q6 2 7.8 3L21 11q1.5 1 0 2L7.8 21Q6 22 6 20Z',pause:'M5 4h4v16H5ZM15 4h4v16h-4Z'
+};
+const ico=n=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="${['play','pause'].includes(n)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${paths[n]}"/></svg>`;
+qsa('[data-ico]').forEach(el=>el.innerHTML=ico(el.dataset.ico));
+const CLUBS={
+ rma:['皇马','皇家马德里','#7952e8','#fdfdfd','#c89b3c','#29386e'],
+ bar:['巴萨','巴塞罗那','#c72777','#153e91','#ac1643','#edbc3e'],
+ mun:['曼联','曼联','#ef4940','#df202e','#171f2d','#f8c640'],
+ mci:['曼城','曼城','#21ace2','#79c6ee','#f9fcff','#1d4c8d'],
+ liv:['利物浦','利物浦','#009b77','#bf0a27','#f8e5bf','#eeae35'],
+ ars:['阿森纳','阿森纳','#f09516','#e32430','#ffffff','#f5b743'],
+ che:['切尔西','切尔西','#265ee1','#1655bd','#ffffff','#efbd46'],
+ tot:['热刺','托特纳姆热刺','#4a5f76','#fefefe','#182a50','#12294f']
+};
+const IDS=Object.keys(CLUBS),nameOf=k=>CLUBS[k][0],color=k=>CLUBS[k][2];
+const shirt=k=>{
+ let [label,,c,base,trim,badge]=CLUBS[k],outline=base.startsWith('#f')?'#b5c3c8':'#082a252b';
+ return `<svg class="jersey" viewBox="0 0 40 40" aria-hidden="true">
+ <path d="M14 3.5 8 5.6 1.5 16.3l7.2 4 2.1-3.4L9.6 36c7.4 1.4 13.4 1.4 20.8 0l-1.2-19.1 2.1 3.4 7.2-4L32 5.6 26 3.5Q20 6 14 3.5Z" fill="${base}" stroke="${outline}" stroke-linejoin="round" stroke-width="1.1"/>
+ ${k==='bar'?`<path fill="${trim}" d="M12 4.5h4V37l-4.5-.6zM20 5h4v32h-4zM28 4l3.5 1.8-2.4 10.5 1.4 19.6-2.5.6Z"/>`:''}
+ ${k==='ars'?'<path fill="white" d="M8 5.6 1.5 16.3l7.2 4 2.1-3.4L12 8zm24 0 6.5 10.7-7.2 4-2.1-3.4L28 8Z"/>':''}
+ ${k==='tot'?'<path fill="#17284a" d="M8 5.6 1.5 16.3l7.2 4 2.1-3.4L12 8zm24 0 6.5 10.7-7.2 4-2.1-3.4L28 8Z"/>':''}
+ <path fill="#001122" opacity=".08" d="M10.8 16.9 12 11l1 22 12 2-13 .5zm18.4 0L28 12l-2 24h4z"/>
+ <path fill="#fff" opacity=".12" d="M11 6.8 16 6 26 8l2 4-14 12Z"/>
+ <path fill="${trim}" d="M13.5 3.5h13Q25 9 20 10.1q-5-1.1-6.5-6.6ZM2.8 14.3l7.1 4.1-1.2 1.9-7.2-4zm34.4 0-7.1 4.1 1.2 1.9 7.2-4z"/>
+ <path fill="#1c2a3e" d="M16 4.2h8Q20 11 16 4.2Z"/>
+ <path fill="none" stroke="${trim}" stroke-width="1.3" d="m8 6 6-2m12 0 6 2"/>
+ <path d="M22.9 12.5h4v3l-2 1.7-2-1.7z" fill="${badge}" stroke="${trim}" stroke-width=".55"/><path d="m13.5 14.5 3.4-.8" stroke="${k==='rma'?badge:trim}" stroke-width="1.35"/>
+ </svg>`;
+};
+// Architectural line drawing of a stadium, projected from nested oval tiers.
+function stadium(){
+ const rad=Math.PI/180;
+ const pt=(a,r=1,h=0)=>{let t=a*rad,x=Math.cos(t)*r,z=Math.sin(t)*r;return [Math.round((530+350*x+70*z)*10)/10,Math.round((156+24*x+75*z-h)*10)/10]};
+ const points=(a,b,r,h)=>Array.from({length:b-a+1},(_,i)=>pt(a+i,r,h)).join(' ');
+ const path=(s,stroke=.6,op=1,f='none')=>`<path d="M${s}" stroke-width="${stroke}" opacity="${op}" fill="${f}"/>`;
+ let s='';
+ for(let i=0;i<18;i++)s+=path(points(179,367,.57+.017*i,2+3.4*i),i%6?.55:1.8,.8);
+ for(let i=180;i<360;i+=6)s+=path(`${pt(i,.56,2)}L${pt(i,.86,61)}`,.8);
+ for(let i=0;i<9;i++)s+=path(points(175,365,.89+.014*i,63+i*1.4),i===0||i===8?1.9:.65);
+ for(let a=176;a<366;a+=4)s+=path(`${pt(a,.88,63)}L${pt(a+2,1,74)}L${pt(a+4,.88,63)}`,.7);
+ for(let a=0;a<360;a+=6)s+=path(`${pt(a,1,74)}L${pt(a,.89,-9)}`,.6,.5);
+ const p=(x,z)=>[(530+146*x+25*z).toFixed(1),(140+12*x+31*z).toFixed(1)];
+ const box=(x,z,x1,z1)=>path([p(x,z),p(x1,z),p(x1,z1),p(x,z1)].join('L')+'Z',1.3,.8);
+ s+=box(-1,-1,1,1)+path(`${p(0,-1)}L${p(0,1)}`,1.2);
+ s+=path(Array.from({length:65},(_,i)=>p(.18*Math.cos(i*Math.PI/32),.29*Math.sin(i*Math.PI/32))).join('L'),1.15);
+ for(let e of [-1,1])s+=box(e,-.55,.71*e,.55)+box(e,-.26,.91*e,.26);
+ const front=(r,h)=>points(-1,181,r,h);
+ s+=path(front(.89,62)+'L'+front(1,75).split(' ').reverse().join('L')+'Z',2,1,'#095442');
+ for(let i=1;i<6;i++)s+=path(front(.89+i*.018,62+2.15*i),.7);
+ for(let i=0;i<180;i+=3)s+=path(`${pt(i,.89,62)}L${pt(i+1.5,1,75)}L${pt(i+3,.89,62)}`,.7);
+ for(let i of [205,242,310,345]){
+  let [x,y]=pt(i,1.02,69);
+  s+=path(`${x-2} ${y}l0 -33h4v33M${x-15} ${y-33}l30 1v-10l-30 -1z`,1.4);
+  for(let j=0;j<8;j++)s+=path(`${x-14+j*4} ${y-34}v-8`,1.7);
+ }
+ $('ground').innerHTML=`<svg viewBox="0 0 1060 260" fill="none" stroke="#75dfaa" opacity=".34">${s}</svg>`
+}
+stadium();
+
+const PAGES=[
+ ['overview','财务总览','欧洲豪门财务全景',['dm','cost','assets','liab'],['dm','rev','cost','net','assets','liab','equity','ratio']],
+ ['income','收支分析','俱乐部收支分析',['rev','cost','wage','net'],['rev','cost','wage','wr','pbt','net','margin']],
+ ['balance','资产负债','资产负债表',['assets','liab','equity','ratio'],['assets','liab','equity','ratio','cash']],
+ ['cash','现金流量','现金流量表',['cfo','cfi','cff','cash'],['cfo','cfi','cff','cash']],
+ ['reports','财报明细','历年财报明细',[],[]]
+];
+const M={
+ dm:['足球收入','营收','德勤足球财富榜的比赛日、转播和商业收入合计，剔除球员转会等项目。'],
+ rev:['营业收入','营业收入','报表所列营业额。部分俱乐部含多项目、地产等业务，范围以年报为准。'],
+ cost:['经营支出','经营支出','正数列示经营成本及费用，通常包含员工成本、折旧和球员注册权摊销。'],
+ wage:['员工成本','员工成本','含球员及其他员工的薪酬和雇主费用，按各期财报列示。'],
+ wr:['薪资占比','薪资占比','员工成本 ÷ 营业收入。汇总时按相同样本的总数计算。'],
+ pbt:['税前利润','税前利润','计入球员处置、利息等损益后，扣除所得税前的结果。'],
+ net:['净利润','净利润','税后利润。负数表示发生净亏损。'],
+ margin:['净利率','净利率','净利润 ÷ 营业收入。汇总时按相同样本的总数计算。'],
+ assets:['总资产','总资产','资产负债表中的资产合计，包括流动与非流动资产。'],
+ liab:['总负债','总负债','总资产减去净资产，含应付款项、递延收入等。与借款或净债务口径有别。'],
+ equity:['净资产','净资产','权益合计，出现负数时负债已超过总资产。'],
+ ratio:['资产负债率','负债率','总负债 ÷ 总资产。汇总使用相同样本的负债合计与资产合计。'],
+ cash:['期末现金','期末现金','资产负债表中的现金及现金等价物或银行存款和库存现金，按披露口径列示。'],
+ cfo:['经营现金流','经营现金流','经营活动的现金净流量。各地会计准则对利息、税款有不同分类。'],
+ cfi:['投资现金流','投资现金流','投资活动的现金净流量，含球员注册权、球场等资本项目。'],
+ cff:['筹资现金流','筹资现金流','筹资活动的现金净流量，含借款、偿还及股东注资等。'],
+ tv:['转播收入','转播收入','德勤财富榜收入分项，本页收录 2023/24、2024/25 两季。'],
+ day:['比赛日收入','比赛日收入','德勤财富榜比赛日收入，包含门票及比赛日相关收入。'],
+ biz:['商业收入','商业收入','德勤财富榜商业收入，包括赞助、商品销售等。']
+};
+const dmKeys=['dm','tv','day','biz'],stockKeys=['assets','liab','equity','cash'],ratios={ratio:['liab','assets'],wr:['wage','rev'],margin:['net','rev']};
+const ALL=Object.keys(M),years=Array.from({length:30},(_,i)=>1997+i);
+const seasons=y=>y-1+'/'+String(y).slice(-2),short=y=>seasons(y).slice(2),row=(id,y)=>BOOK.teams[id][y]||{};
+const state={page:0,y:2025,key:'dm',selected:new Set(IDS),limit:30,unit:'EUR',speed:1,team:'rma',report:'all',sort:'dm',asc:false};
+const findPage=()=>Math.max(0,PAGES.findIndex(p=>location.hash==='#'+p[0]));
+state.page=findPage();state.key=PAGES[state.page][3][0]||'dm';state.sort=state.key;
+const clubset=()=>IDS.filter(id=>state.selected.has(id));
+const finite=Number.isFinite,isPercent=k=>k in ratios,unitName=()=>state.unit==='EUR'?'欧元':'英镑',unitFor=k=>isPercent(k)?'%':'百万'+unitName(),mark=()=>state.unit==='EUR'?'€':'£';
+const num=(n,d=1)=>finite(n)?(Math.abs(n)<.5*10**-d?0:n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}).replace('-','−'):'—';
+const fmt=(n,k,d=1)=>!finite(n)?'—':num(n,d)+(isPercent(k)?'%':'');
+function rawValue(id,y,k){
+ const r=row(id,y);
+ if(k==='liab')return finite(r.assets)&&finite(r.equity)?r.assets-r.equity:null;
+ if(isPercent(k)){
+  const [a,b]=ratios[k].map(j=>rawValue(id,y,j));
+  return finite(a)&&b>0?a/b*100:null;
+ }
+ return r[k]??null
+}
+function value(id,y,k,unit=state.unit){
+ const x=rawValue(id,y,k);
+ if(!finite(x)||isPercent(k))return x;
+ let euro=dmKeys.includes(k)||['rma','bar'].includes(id);
+ if(euro===(unit==='EUR'))return x;
+ let fx=BOOK.fx[y][stockKeys.includes(k)?1:0];
+ return euro?x/fx:x*fx
+}
+function aggregate(k,y,items=clubset()){
+ let ids=items.filter(id=>finite(value(id,y,k)));
+ if(!ids.length)return {v:null,ids};
+ const sum=key=>ids.reduce((s,id)=>s+value(id,y,key),0);
+ return {v:isPercent(k)?sum(ratios[k][0])/sum(ratios[k][1])*100:sum(k),ids};
+}
+function delta(a,b,k){
+ if(!finite(a)||!finite(b))return '';
+ let d=a-b,change=isPercent(k)?num(Math.abs(d))+' 个百分点':b>0?num(Math.abs(d/b*100))+'%':num(Math.abs(d)/100,2)+' 亿';
+ if(Math.abs(d)<.00001)return '<span class="delta">持平</span>';
+ return `<span class="delta ${d<0?'loss':''}">${ico(d<0?'fall':'rise')}${change}</span>`
+}
+function choice(id,label,options,cur){return `<label class="choicer"><select id="${id}" aria-label="${label}">${options.map(([v,t])=>`<option value="${v}"${v===cur?' selected':''}>${t}</option>`).join('')}</select><span data-ico="down">${ico('down')}</span></label>`}
+function options(vals,current){return vals.map(([v,t])=>`<option value="${v}"${v===current?' selected':''}>${t}</option>`).join('')}
+const seasonsList=[...years].reverse().map(y=>[y,seasons(y)+' 赛季']);
+$('season').innerHTML=options(seasonsList,state.y);$('unit').value=state.unit;
+$('nav').innerHTML=PAGES.map((v,i)=>`<button data-page="${i}">${v[1]}</button>`).join('');
+const PALETTE=['#009568','#ef882c','#3679e4','#8662da'];
+const ICONS={dm:'uptrend',rev:'uptrend',cost:'downtrend',wage:'coins',net:'bars',assets:'assets',liab:'debt',equity:'coins',ratio:'bars',cfo:'uptrend',cfi:'downtrend',cff:'bars',cash:'debt'};
+function smooth(points){
+ if(!points.length)return '';
+ let d='M'+points[0].join(',');
+ for(let j=1;j<points.length;j++){
+  const [x0,y0]=points[j-1],[x1,y1]=points[j];
+  const slope=(a,b)=>a*b<=0?0:2*a*b/(a+b);
+  let dy=y1-y0,lo=j===1?dy:slope(y0-points[j-2][1],dy),hi=j===points.length-1?dy:slope(dy,points[j+1][1]-y1);
+  let span=(x1-x0)/3;
+  d+=`C${x0+span} ${y0+lo/3} ${x1-span} ${y1-hi/3} ${x1} ${y1}`;
+ }
+ return d
+}
+function spark(k,ids,i){
+ const list=years.filter(y=>y<=state.y).slice(-13).map(y=>{let a=aggregate(k,y,ids);return a.ids.length===ids.length?a.v:null});
+ const vs=list.filter(finite);if(vs.length<2)return '';
+ const min=Math.min(...vs),max=Math.max(...vs);let segments=[],seg=[];
+ list.forEach((v,j)=>{if(finite(v))seg.push([+(j/(list.length-1)*100).toFixed(2),+(38-(v-min)/(max-min||1)*33).toFixed(2)]);else if(seg.length){segments.push(seg);seg=[]}});
+ if(seg.length)segments.push(seg);
+ return `<svg class="micro" viewBox="0 0 100 48" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="grad${i}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".2"/><stop offset="100%" stop-color="currentColor" stop-opacity=".01"/></linearGradient></defs><g color="var(--c)">${segments.map(s=>`<path fill="url(#grad${i})" d="${smooth(s)}L${s.at(-1)[0]} 48H${s[0][0]}Z"/><path d="${smooth(s)}" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`).join('')}</g></svg>`
+}
+function kpis(){
+ let keys=[...PAGES[state.page][3]];
+ if(state.y===2026&&keys[0]==='dm')keys[0]='rev';
+ $('kpis').innerHTML=keys.map((k,i)=>{
+  const {v,ids}=aggregate(k,state.y),prev=aggregate(k,state.y-1,ids);
+  const yoy=prev.ids.length===ids.length?delta(v,prev.v,k):'';
+  const show=ids.length<state.selected.size,header=(k==='dm'?'足球收入':M[k][0])+(isPercent(k)||ids.length===1?'':'合计');
+  const title=header+' · '+M[k][2]+' 点击查看走势';
+  return `<button data-key="${k}" title="${title}" class="kpi" style="--c:${PALETTE[i]}"><span class="k-label"><span class="kico">${ico(ICONS[k])}</span>${header}${show?`<small>${ids.length}/${state.selected.size} 队</small>`:''}</span><span class="k-num"><b>${finite(v)?(isPercent(k)?num(v)+'%':num(v/100,2)):'—'}</b><span>${isPercent(k)?'':'亿'+unitName()}</span></span><span class="change">${yoy?yoy+'<span>同比</span>':finite(v)?'上季数据不足':'暂无数据'}</span>${spark(k,ids,i)}</button>`
+ }).join('')
+}
+function legend(){
+ $('legend').innerHTML=IDS.map(id=>`<button data-id="${id}" aria-pressed="${state.selected.has(id)}" title="显示或隐藏${CLUBS[id][1]}" class="${state.selected.has(id)?'':'off'}"><i class="swatch" style="--c:${color(id)}"></i>${nameOf(id)}</button>`).join('')+(state.selected.size<8?'<button class="all" data-act="reset">全选</button>':'')
+}
+function ranking(){
+ let k=state.key, y=state.y;
+ let list=clubset().map(id=>({id,v:value(id,y,k)})).sort((a,b)=>(b.v??-1e9)-(a.v??-1e9));
+ let max=Math.max(...list.map(o=>o.v||0),0),min=Math.min(...list.map(o=>o.v||0),0),range=max-min||1,zero=-min/range*100;
+ const now=$('ranks'),prev=new Map(qsa('.rankline',now).map(el=>[el.dataset.club,el.getBoundingClientRect().top]));
+ $('rankName').innerHTML=M[k][1]+'排行'+`<span class="rankunit">${unitFor(k)}</span>`;
+ $('rankWhen').textContent=seasons(y);
+ now.style.setProperty('--rows',String(Math.max(8,list.length)));
+ now.innerHTML=list.map(({id,v},i)=>{
+  let n=finite(v),len=n?100*Math.abs(v)/range:0,position=v<0?zero-len:zero;
+  return `<button class="rankline ${n?'':'absent'}" data-club="${id}" title="查看${CLUBS[id][1]}财报"><span class="rankind">${n?i+1:'–'}</span><span class="rshirt">${shirt(id)}</span><span class="rankinfo"><span class="rankclub"><span>${CLUBS[id][1]}</span><b class="${v<0?'neg':''}">${fmt(v,k)}</b></span><span class="bar" style="--c:${color(id)}"><i style="width:${len}%;left:${position}%;transform-origin:${v<0?'right':'left'}"></i>${min<0&&max>0?`<em style="left:${zero}%"></em>`:''}</span></span></button>`
+ }).join('');
+ if(!reduced)qsa('.rankline',now).forEach(el=>{let top=prev.get(el.dataset.club);if(!finite(top))return;let diff=top-el.getBoundingClientRect().top;if(diff&&Math.abs(diff)<380)el.animate([{transform:'translateY('+diff+'px)'},{transform:'translateY(0)'}],{duration:420,easing:'ease-out'})});
+}
+
+
+let axes=null,focusYear=null,playing=false,timer=null,restoreDM=false;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hideTip(){$('tip').hidden=true;$('cross').innerHTML='';focusYear=null}
+function draw(){
+ if(state.page===4)return;
+ hideTip();
+ let w=$('plot').clientWidth,h=$('plot').clientHeight;if(w<40||h<80)return;
+ const k=state.key,tight=w<510,ids=clubset(),first=1997;
+ let end=state.limit===30?(dmKeys.includes(k)?2025:2026):Math.min(dmKeys.includes(k)?2025:2026,Math.max(state.y,first+state.limit-1));
+ let start=Math.max(first,end-state.limit+1);
+ const domain=years.filter(y=>y>=start&&y<=end),series=ids.map(id=>({id,points:domain.map(y=>[y,value(id,y,k)])}));
+ const vals=series.flatMap(s=>s.points.map(p=>p[1])).filter(finite);
+ if(!vals.length){$('chart').innerHTML='<div class="empty">这个区间暂无可核对数据<br>可切换指标、球队或时间范围</div>';axes=null;return}
+ let hi=Math.max(0,...vals),lo=Math.min(0,...vals),target=(hi-lo||1)/(tight?4.5:5.5);
+ let power=Math.pow(10,Math.floor(Math.log10(target))),step=([1,1.5,2,2.5,3,4,5,6,8,10].find(v=>v*power>=target)||10)*power;
+ hi=Math.ceil(hi/step)*step;lo=Math.floor(lo/step)*step;if(hi===lo)hi+=step;
+ const L=tight?40:51,R=tight?14:18,T=30,B=28;
+ const x=y=>+(L+(y-start)/(end-start)*(w-L-R)).toFixed(2),py=v=>+(T+(hi-v)/(hi-lo)*(h-T-B)).toFixed(2);
+ axes={w,h,x,py,start,end,L,R,T,B,k};
+ let svg=`<svg viewBox="0 0 ${w} ${h}" width="100%" height="100%" aria-hidden="true" font-size="${tight?11:12}" fill="#73837d"><text x="3" y="14">${unitFor(k)}</text>`;
+ for(let j=0;j<=Math.round((hi-lo)/step);j++){
+  let v=lo+j*step,pos=py(v),round=step%1?1:0;
+  svg+=`<path d="M${L} ${pos}H${w-R}" stroke="${v===0?'#d3ded9':'#e1e9e5'}" stroke-dasharray="${v===0?'0':'4 4'}"/><text x="${L-10}" y="${pos+4}" text-anchor="end">${num(v,round)}</text>`;
+ }
+ const tickCount=Math.min(domain.length,Math.floor((w-L-R)/(tight?65:85))+1);
+ for(let i=0;i<tickCount;i++){
+  let year=start+Math.round(i*(end-start)/Math.max(1,tickCount-1));
+  svg+=`<text x="${x(year)}" y="${h-5}" text-anchor="middle">${short(year)}</text>`
+ }
+ let cursor=Math.min(end,Math.max(start,state.y)),pos=x(cursor);
+ if(cursor<end)svg+=`<path d="M${pos} ${T-6}V${h-B}" stroke="#80a894" stroke-dasharray="4 4"/>`;
+ for(const {id,points} of [...series].reverse()){
+  const c=color(id);let d='',segment=[],singles='';
+  function flush(){if(segment.length===1)singles+=`<circle cx="${segment[0][0]}" cy="${segment[0][1]}" r="3" fill="${c}"/>`;else d+=smooth(segment);segment=[]}
+  for(let [year,v] of points){if(!finite(v)){flush();continue}segment.push([x(year),py(v)])}flush();
+  svg+=`<g data-line="${id}"><g stroke="${c}" stroke-width="${tight?2:2.65}" stroke-linecap="round" stroke-linejoin="round" fill="none">${cursor<end?`<path d="${d}" opacity=".12"/>`:''}<path d="${d}" clip-path="url(#past)"/></g><g clip-path="url(#past)">${singles}</g>`;
+  let last=points.filter(a=>a[0]<=cursor&&finite(a[1])).at(-1);
+  if(last)svg+=`<circle cx="${x(last[0])}" cy="${py(last[1])}" r="${tight?3:4}" fill="${c}" stroke="white" stroke-width="1.5"/>`;
+  svg+='</g>';
+ }
+ svg+=`<defs><clipPath id="past"><rect x="0" y="0" width="${pos+2}" height="${h}"/></clipPath></defs></svg>`;
+ $('chart').innerHTML=svg;
+}
+function pointYear(e){
+ let a=axes;if(!a)return null;
+ const r=$('plot').getBoundingClientRect(),f=(e.clientX-r.left-a.L)/(a.w-a.L-a.R);
+ return Math.min(a.end,Math.max(a.start,Math.round(a.start+f*(a.end-a.start))))
+}
+function showTip(y){
+ if(!axes||!finite(y))return;
+ const {x,py,k,w,h,T,B}=axes;
+ focusYear=y;
+ let px=x(y),rows=clubset().map(id=>[id,value(id,y,k)]).sort((a,b)=>(b[1]??-1e9)-(a[1]??-1e9));
+ $('cross').innerHTML=`<svg width="${w}" height="${h}"><path d="M${px} ${T}V${h-B}" stroke="#a2b3ac" stroke-dasharray="4 3"/>${rows.filter(([,v])=>finite(v)).map(([id,v])=>`<circle cx="${px}" cy="${py(v)}" r="4.5" stroke="white" stroke-width="1.6" fill="${color(id)}"/>`).join('')}</svg>`;
+ let tip=$('tip');tip.innerHTML=`<strong>${seasons(y)} · ${unitFor(k)}</strong>`+rows.map(([id,v])=>`<p><i class="swatch" style="--c:${color(id)}"></i>${nameOf(id)}<b>${fmt(v,k)}</b></p>`).join('');
+ tip.hidden=false;tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,px+tip.offsetWidth+17>w?px-tip.offsetWidth-15:px+15))+'px';tip.style.top=Math.max(0,(h-tip.offsetHeight)/2)+'px';
+}
+$('plot').addEventListener('pointermove',e=>{if(e.pointerType!=='touch'&&!playing)showTip(pointYear(e))});
+$('plot').addEventListener('pointerleave',hideTip);
+$('plot').addEventListener('blur',hideTip);
+$('plot').addEventListener('click',e=>{let y=pointYear(e);if(y){stop();setYear(y);if(e.pointerType==='touch')showTip(y)}});
+$('plot').addEventListener('keydown',e=>{
+ if(!axes)return;
+ if(e.key==='Escape')hideTip();
+ if(e.key==='Enter'&&focusYear){stop();setYear(focusYear)}
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){
+  e.preventDefault();stop();showTip(Math.max(axes.start,Math.min(axes.end,(focusYear??state.y)+(e.key==='ArrowLeft'?-1:1))));
+ }
+});
+$('legend').addEventListener('pointerover',e=>{let id=e.target.closest('button')?.dataset.id;if(id&&state.selected.has(id))qsa('[data-line]').forEach(el=>el.style.opacity=el.dataset.line===id?1:.1)});
+$('legend').addEventListener('pointerout',()=>qsa('[data-line]').forEach(el=>el.style.opacity=1));
+new ResizeObserver(()=>draw()).observe($('plot'));
+const themes=['#008d72','#4176d9','#e49731'];
+function breakdown(){
+ let y=state.y,ids=clubset().filter(id=>finite(row(id,y).tv)).sort((a,b)=>value(b,y,'dm')-value(a,y,'dm'));
+ let keys=['biz','tv','day'];
+ if(![0,1].includes(state.page)||!ids.length){$('secondary').innerHTML='';return}
+ $('secondary').innerHTML=`<section class="card"><div class="paneltop"><h2>足球收入构成</h2><div class="breaklabel">${keys.map((k,i)=>`<span><i class="swatch" style="--c:${themes[i]}"></i>${M[k][0]}</span>`).join('')}</div></div><div class="stacks">${ids.map(id=>{
+ let total=keys.reduce((s,k)=>s+value(id,y,k),0);
+ return `<button class="breakrow" data-club="${id}">${shirt(id)}<b>${nameOf(id)}</b><span class="stack">${keys.map((k,i)=>{let v=value(id,y,k),p=v/total*100;return `<i style="width:${p}%;background:${themes[i]}" title="${M[k][0]} ${num(v)} ${unitFor(k)}">${Math.round(p)}%</i>`}).join('')}</span></button>`
+ }).join('')}</div><div class="endnote">德勤足球财富榜 · ${seasons(y)} 赛季。百分比按三项收入之和计算，四舍五入后可能不等于 100%。</div></section>`;
+}
+function tableKeys(){
+ return state.page<4?PAGES[state.page][4]:state.report==='all'?ALL:PAGES[Number(state.report)][4]
+}
+const cell=(v,k,d=1)=>`<td class="${v<0?'neg':''}">${fmt(v,k,d)}</td>`;
+function table(){
+ const report=state.page===4,y=state.y,keys=tableKeys();
+ $('tableName').textContent=report?'逐季财报':state.page===0?'俱乐部财务对比':PAGES[state.page][1]+'明细';
+ $('tableUnit').textContent=(report?'':seasons(y)+' · ')+'百万'+unitName();
+ $('tableOptions').innerHTML=report?choice('clubPick','查阅球队',IDS.map(id=>[id,CLUBS[id][1]]),state.team)+choice('repPick','报表类型',[['all','所有指标'],['1','利润表'],['2','资产负债表'],['3','现金流量表']],state.report):`<button class="textbtn" data-act="reports">查看历年财报 ${ico('sheet')}</button>`;
+ let list=report?years.map(year=>[state.team,year]):clubset().map(k=>[k,y]);
+ if(!report&&!keys.includes(state.sort))state.sort=keys[0];
+ let sorted=report&&state.sort!=='y'&&!keys.includes(state.sort)?'y':state.sort;
+ list.sort(([a,i],[b,j])=>{
+  let av=sorted==='y'?i:value(a,i,sorted),bv=sorted==='y'?j:value(b,j,sorted);
+  if(!finite(av))return finite(bv)?1:0;if(!finite(bv))return -1;
+  return (av-bv)*(state.asc?1:-1)
+ });
+ const sortHead=(k,title)=>`<button data-sort="${k}" title="按${title}排序">${title}${ico(sorted===k?(state.asc?'higher':'lower'):'compare')}</button>`;
+ $('sheet').innerHTML=`<table><thead><tr><th>${report?sortHead('y','赛季'):'俱乐部'}</th>${keys.map(k=>`<th title="${M[k][2]}">${sortHead(k,M[k][0])}</th>`).join('')}<th>来源</th></tr></thead><tbody>${list.map(([id,year])=>`<tr data-club="${id}" data-season="${year}" class="${report&&year===y?'chosen':''}"><td><button>${report?seasons(year):shirt(id)+CLUBS[id][1]}</button></td>${keys.map(k=>cell(value(id,year,k),k,report?2:1)).join('')}<td><button class="textbtn" aria-label="${nameOf(id)} ${seasons(year)} 赛季报表与来源">查阅 ${ico('book')}</button></td></tr>`).join('')}</tbody></table>`;
+ $('tableFoot').innerHTML=`<span>${report?'选中赛季可查阅原始报表。':'点击球队查看当季报表和来源。'}“—” 表示该项未收录。${keys.includes('dm')?'足球收入采用德勤口径。':''}</span><button class="textbtn" data-act="export">${ico('download')} 导出 CSV</button>`;
+}
+
+
+const refs={
+ wiki:['足球财富榜历届排名与分项 · 历年汇编','https://en.wikipedia.org/wiki/Deloitte_Football_Money_League'],
+ dm:['德勤 · Football Money League 2026','https://www.deloitte.com/uk/en/services/financial-advisory/analysis/deloitte-football-money-league.html'],
+ first:['布达佩斯考文纽斯大学 · 首届收入排名，表 5.11','https://phd.lib.uni-corvinus.hu/150/2/andras_krisztina_en.pdf#page=126'],
+ ons:['英国国家统计局 · 英镑兑欧元月均汇率 XUMAERS','https://www.ons.gov.uk/economy/nationalaccounts/balanceofpayments/timeseries/thap/mret']
+};
+const link=([t,u])=>`<a class="source" href="${safe(u)}" rel="noopener noreferrer" target="_blank">${safe(t)}${ico('link')}</a>`;
+function sourcesFor(id,y){
+ const r=row(id,y);
+ return [...(r.src||[]).map(n=>BOOK.sources[n]),...(r.dm?[refs.wiki,...(y===1997?[refs.first]:[]),...(y===2025?[refs.dm]:[])]:[])];
+}
+function modal(title,inside){
+ stop();let dialog=$('dialog');
+ $('modalBody').innerHTML=`<div class="modalhead"><h2>${title}</h2><button data-act="close" class="square" aria-label="关闭">${ico('close')}</button></div><div class="modalinner">${inside}</div>`;
+ if(!dialog.open)dialog.showModal();dialog.scrollTop=0
+}
+function help(){
+ const [annual,end]=BOOK.fx[state.y];
+ modal('数据来源与口径',`<h3>30 个赛季，8 家俱乐部</h3>
+ <p>1996/97 至 2025/26 赛季按财年结束年份归类。初始选择 2024/25，这是八家俱乐部都收录了收入与资产负债数据的最近完整赛季。2025/26 仅收录已核对的皇马、巴萨和曼联数据，部分指标仍有缺项。</p>
+ <p>各年数据来自俱乐部财报、英国 Companies House、美国 SEC 备案和公开资料。点击排行或表格中的球队，查看当季的来源链接、原币金额与口径说明。不同报告主体、会计准则或财年长度会影响比较。原始资料有时会重述往年数据，本站列明采用的版本。</p>
+ <h3>足球收入与营业收入</h3>
+ <p>足球收入采用德勤足球财富榜口径，主要包括比赛日、转播、商业收入，不包括球员转会。按历年榜单收录，首届英镑金额按当季平均汇率折算。营业收入取自报表，可能包含集团其他业务。两项收入不可相加。</p>
+ <p>经营支出以正数列示，包含已计入费用的员工成本。净利润还受球员交易、其他损益、利息和税项影响，不能直接用两列收支相减得出。</p>
+ ${link(refs.dm)}${link(refs.wiki)}${link(refs.first)}
+ <h3>负债、现金与比率</h3>
+ <p>总负债 ＝ 总资产 − 净资产。总负债包含经营性应付款等项目，不等于金融借款或净债务。资产负债率超过 100% 表明净资产为负。薪资占比和净利率分别以员工成本、净利润除以营业收入。</p>
+ <p>现金流以净额列示，负数代表流出。早年英国报表的利息、税项和资本开支分类与现行准则有别。汇率变动等也可能使三类净额之和与现金变动不同。曼城 2017/18 起采用俱乐部公司口径，按 FRS 101 豁免披露现金流量表。</p>
+ <h3>货币换算</h3>
+ <p>金额为名义值，未剔除通胀。英格兰俱乐部年报使用英镑，西班牙俱乐部统一为欧元。流量按当季 7 月至次年 6 月的月均汇率算术平均值换算，资产负债和现金余额按结束年 6 月均值换算。为便于横向比较，5 月结账的球队也采用同一窗口。1996/97 流量采用历届榜单列示的季均折算率。</p>
+ <p class="annotation">${seasons(state.y)} 赛季，每英镑折合 ${num(annual,6)} 欧元。期末换算采用 ${num(end,4)} 欧元。</p>${link(refs.ons)}
+ <h3>合计与缺失值</h3>
+ <p>上方指标汇总当前勾选球队的有效值。小图展示截至所选赛季最多 13 季的同组趋势。同比只比较当季有值且上季数据齐全的同组球队，上期为负或零时显示金额变化。比率按分母加权。“—” 或断线表示未收录、未披露或不适用，不作零值和插值处理。排行只比较选中的球队。</p>
+ <p>数据快照截至 2026 年 12 月 14 日。图表运算和导出均在本地浏览器中完成。</p>`)
+}
+let detailId=null,detailYear=null;
+function detail(id,y){
+ detailId=id;detailYear=y;
+ const r=row(id,y),origin=['rma','bar'].includes(id)?'EUR':'GBP';
+ const links=sourcesFor(id,y);
+ const sections=[['利润表',['rev','cost','wage','wr','pbt','net','margin']],['资产负债表',['assets','liab','equity','ratio','cash']],['现金流量表',['cfo','cfi','cff']],['德勤足球财富榜',dmKeys]];
+ modal(shirt(id)+CLUBS[id][1],`<div class="flex">${choice('detailPick','切换报表赛季',seasonsList,y)}<button class="textbtn" data-act="clubhistory">历年财报 ${ico('sheet')}</button></div>
+ <p class="annotation">${safe(r.note||(links.length?'收录项目及具体口径见下方来源。':'本季尚未收录该俱乐部的公开财报。'))}</p>
+ <div class="modaltable">${sections.map(([title,keys])=>{
+ let native=keys[0]==='dm'?'EUR':origin,diff=state.unit!==native;
+ return `<h3>${title}${keys[0]==='dm'&&r.rank?' · 全球第 '+r.rank+' 名':''}</h3><table><thead><tr><th>指标</th><th>${seasons(y)} · 百万${unitName()}</th>${diff?`<th>原币 · 百万${native==='GBP'?'英镑':'欧元'}</th>`:''}<th>上季</th></tr></thead><tbody>${keys.map(k=>`<tr title="${M[k][2]}"><td>${M[k][0]}</td>${cell(value(id,y,k),k,2)}${diff?cell(rawValue(id,y,k),k,2):''}${cell(value(id,y-1,k),k,2)}</tr>`).join('')}</tbody></table>`;
+ }).join('')}</div>
+ <h3>数据来源</h3>${links.length?links.map(link).join('')+link(refs.ons):'<p>本季暂无来源。可在上方选择其他赛季。</p>'}
+ <p>原始报表可能以千为单位。总负债由总资产减去净资产计算。金额转换及缺项处理见<button data-act="help" class="textbtn">数据说明</button>。</p>`)
+}
+function exportPanel(){
+ const tab=state.page===4;
+ const opts=[[0,'当前视图',tab?CLUBS[state.team][1]+' · 30 季 · 当前表格指标':seasons(state.y)+' 赛季 · 选中的 '+state.selected.size+' 家俱乐部 · 当前报表指标'],[1,'所有赛季',tab?CLUBS[state.team][1]+' · 30 季 · 全部指标':'选中的 '+state.selected.size+' 家俱乐部 · 30 季 · 全部指标'],[2,'完整数据集','8 家俱乐部 · 30 季 · 全部指标及来源']];
+ modal('导出 CSV',`<p>使用当前货币（百万${unitName()}），比率以百分数列出。空白表示缺项。每行保留原始来源链接和口径说明。</p>${opts.map(([v,a,b])=>`<label class="exportopt"><input type="radio" name="dataset" value="${v}" ${v===0?'checked':''}><span><b>${a}</b><small>${b}</small></span></label>`).join('')}<button class="primary" data-act="save">${ico('download')} 下载 CSV</button>`);
+}
+function saveCsv(){
+ const code=Number(document.querySelector('input[name=dataset]:checked').value);
+ const teamIds=code===2?IDS:state.page===4?[state.team]:clubset();
+ let keys=code===0?tableKeys():ALL,ys=(code||state.page===4)?years:[state.y];
+ const table=[['俱乐部','赛季','显示币种',...keys.map(k=>M[k][0]+(isPercent(k)?'(%)':'(百万)')),'年报币种','季均 EUR/GBP','6 月 EUR/GBP','说明','来源','汇率来源']];
+ for(let id of teamIds)for(let y of ys){
+ let r=row(id,y),src=sourcesFor(id,y);
+ table.push([CLUBS[id][1],seasons(y),state.unit,...keys.map(k=>{let v=value(id,y,k);return finite(v)?Number(v.toFixed(4)):''}),['bar','rma'].includes(id)?'EUR':'GBP',...BOOK.fx[y],r.note||(src.length?'':'未收录'),src.map(s=>s.join(' ')).join(' | '),refs.ons[1]])
+ }
+ function esc(v){let str=String(v);if(typeof v==='string'&&/^\s*[+=@-]/.test(v))str="'"+str;return '"'+str.replaceAll('"','""')+'"'}
+ const blob=new Blob(['\ufeff'+table.map(r=>r.map(esc).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8;'});
+ const href=URL.createObjectURL(blob),a=document.createElement('a');a.href=href;a.download=`球会账本_${ys.length>1?'1996-2026':state.y}_${state.unit}.csv`;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),5000);$('dialog').close();notify('已生成 '+(table.length-1)+' 行 CSV 数据')
+}
+let tmsg;
+function notify(s){clearTimeout(tmsg);$('toast').textContent=s;$('toast').hidden=false;tmsg=setTimeout(()=>$('toast').hidden=true,2400)}
+function drawHeader(){
+ const i=state.page;
+ qsa('#nav button').forEach((b,j)=>{b.classList.toggle('on',j===i);if(j===i)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ $('title').textContent=PAGES[i][2];document.title=PAGES[i][2]+' · 球会账本';
+ $('dashboard').hidden=i===4;document.body.classList.toggle('records',i===4);
+ $('season').value=state.y;
+}
+function render(){
+ drawHeader();
+ if(state.page!==4){
+ let y=state.y,k=state.key;
+ if(y===2026&&dmKeys.includes(k)){restoreDM=true;state.key='rev';k='rev'}
+ const opts=[...new Set([...PAGES[state.page][3],...PAGES[state.page][4],...(state.page<2?ALL.slice(0,8):[])])].filter(x=>!(y===2026&&dmKeys.includes(x)));
+ $('metric').innerHTML=options(opts.map(v=>[v,v==='dm'?'足球收入（德勤）':M[v][0]]),k);
+ $('chartName').textContent=M[k][1]+'趋势';$('chartName').title=M[k][2];
+ let partial=clubset().filter(id=>!finite(value(id,y,k)));
+ const msg=y===2026?'2025/26 为部分披露赛季，已收录皇马、巴萨与曼联的公开数据。足球收入榜尚缺，本季以年报为准。':partial.length?seasons(y)+' 赛季，'+partial.map(nameOf).join('、')+'的'+M[k][0]+'暂无数据。合计仅含已有数据的球队。':'';
+ $('notice').textContent=msg;$('notice').hidden=!msg;
+ $('scrub').value=y;$('scrub').style.setProperty('--p',((y-1997)*100/29)+'%');$('scrub').setAttribute('aria-valuetext',seasons(y)+' 赛季');
+ $('when').textContent=seasons(y);$('speed').textContent=state.speed+'×';
+ qsa('#period button').forEach(b=>{let on=+b.dataset.range===state.limit;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ kpis();legend();ranking();draw();breakdown();
+ }
+ table();
+}
+function setYear(y){
+ let before=state.y;state.y=Math.min(2026,Math.max(1997,y));
+ if(before===2026&&state.y<2026&&restoreDM&&state.key==='rev'){state.key='dm';restoreDM=false}
+ render()
+}
+function page(i,write=true){
+ stop();zoom(false);
+ if($('dialog').open)$('dialog').close();
+ restoreDM=false;state.page=i;state.key=PAGES[i][3][0]||'rev';
+ state.sort=i===4?'y':state.key;state.asc=false;
+ if(write&&location.hash!=='#'+PAGES[i][0])history.pushState(null,'','#'+PAGES[i][0]);
+ render();$('sheet').scrollTop=0;$('sheet').scrollLeft=0;window.scrollTo(0,0)
+}
+function playIcon(){
+ $('play').innerHTML=ico(playing?'pause':'play');
+ let label=playing?'暂停播放':'播放赛季';$('play').setAttribute('aria-label',label);$('play').title=label;
+}
+function stop(){clearTimeout(timer);playing=false;playIcon()}
+function step(){
+ clearTimeout(timer);if(!playing)return;
+ let last=state.key==='dm'?2025:2026;
+ if(state.y>=last){stop();return}
+ timer=setTimeout(()=>{setYear(state.y+1);step()},1150/state.speed)
+}
+function play(){
+ if(playing){stop();return}
+ playing=true;playIcon();
+ let last=state.key==='dm'?2025:2026;
+ if(state.y>=last||state.y===2025){restoreDM=false;setYear(Math.max(1997,last-state.limit+1))}
+ step()
+}
+function zoom(on){
+ document.body.classList.toggle('zoom',on);$('zoom').innerHTML=ico(on?'small':'zoom');
+ const label=on?'关闭放大':'放大趋势图';$('zoom').setAttribute('aria-label',label);$('zoom').title=label
+}
+function switchMetric(key){
+ stop();restoreDM=false;state.key=key;
+ if(tableKeys().includes(key)){state.sort=key;state.asc=false}render()
+}
+document.addEventListener('click',e=>{
+ let el=e.target.closest('[data-act],[data-id],[data-page],[data-range],[data-sort],[data-key],[data-club]');
+ if(!el)return;let d=el.dataset;
+ if(d.page!==undefined)return page(+d.page);
+ if(d.key)return switchMetric(d.key);
+ if(d.range){stop();state.limit=+d.range;render();return}
+ if(d.id){
+  stop();let set=state.selected;
+  if(set.has(d.id)&&set.size===1){state.selected=new Set(IDS)}else if(set.has(d.id))set.delete(d.id);else set.add(d.id);
+  render();return
+ }
+ if(d.club)return detail(d.club,+(d.season||state.y));
+ if(d.sort){state.asc=state.sort===d.sort?!state.asc:false;state.sort=d.sort;table();return}
+ switch(d.act){
+ case 'close':$('dialog').close();break;
+ case 'zoom':zoom(!document.body.classList.contains('zoom'));break;
+ case 'play':play();break;
+ case 'speed':state.speed=state.speed===1?2:state.speed===2?0.5:1;$('speed').textContent=state.speed+'×';if(playing)step();break;
+ case 'reset':stop();state.selected=new Set(IDS);render();break;
+ case 'help':help();break;
+ case 'export':exportPanel();break;
+ case 'save':saveCsv();break;
+ case 'reports':state.team=clubset()[0];state.report=state.page?String(state.page):'all';page(4);break;
+ case 'clubhistory':state.team=detailId;state.y=detailYear;state.report='all';page(4);break;
+ }
+});
+$('scrub').addEventListener('input',e=>{stop();setYear(+e.target.value)});
+function scrollToYear(){
+ let tr=$('sheet').querySelector('.chosen');if(!tr)return;
+ const area=$('sheet');
+ area.scrollTop+=tr.getBoundingClientRect().top-area.getBoundingClientRect().top-64
+}
+document.addEventListener('change',e=>{
+ const el=e.target;
+ switch(el.id){
+ case 'season':stop();setYear(+el.value);if(state.page===4)scrollToYear();break;
+ case 'unit':stop();state.unit=el.value;render();break;
+ case 'metric':switchMetric(el.value);break;
+ case 'detailPick':detail(detailId,+el.value);break;
+ case 'clubPick':state.team=el.value;table();break;
+ case 'repPick':state.report=el.value;state.sort='y';state.asc=false;table();$('sheet').scrollLeft=0;break;
+ }
+});
+$('dialog').addEventListener('click',e=>{if(e.target===$('dialog'))$('dialog').close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dialog').open)zoom(false)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+window.addEventListener('popstate',()=>page(findPage(),false));
+document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();state.y=2025;state.limit=30;state.selected=new Set(IDS);page(0)});
+if(state.page===4)state.sort='y';
+playIcon();zoom(false);render();
+
+</script>
+</body>
+</html>
